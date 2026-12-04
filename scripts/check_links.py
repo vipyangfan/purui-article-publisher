@@ -115,6 +115,14 @@ def urls_from_json(path, keys=("url", "link")):
 PLACEHOLDER = re.compile(r"(xxx|\.\.\.|…|example\.com|your-?domain)", re.I)
 
 
+def short_name(p):
+    """稿件可能在别的盘符（如 C:\\Users\\...\\Doubao），relpath 会抛 ValueError，退回绝对路径。"""
+    try:
+        return os.path.relpath(p, ROOT)
+    except ValueError:
+        return os.path.abspath(p)
+
+
 def collect(args):
     urls = {}
 
@@ -127,14 +135,14 @@ def collect(args):
     if args.files:
         for f in args.files:
             for u in urls_from_file(f):
-                add(u, os.path.relpath(f, ROOT))
+                add(u, short_name(f))
     if args.all:
         for f in (glob.glob(os.path.join(ROOT, "output", "*", "article.html"))
                   + glob.glob(os.path.join(ROOT, "templates", "**", "*.html"), recursive=True)
                   + glob.glob(os.path.join(ROOT, "templates", "*.md"))
                   + glob.glob(os.path.join(ROOT, "references", "*.md"))):
             for u in urls_from_file(f):
-                add(u, os.path.relpath(f, ROOT))
+                add(u, short_name(f))
     if args.all or args.citations:
         for f in [os.path.join(ROOT, "data", "citations.json")]:
             if os.path.exists(f):

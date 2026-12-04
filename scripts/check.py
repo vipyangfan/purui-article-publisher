@@ -103,15 +103,37 @@ def check_structure(html, plain, cjk, ch, errs, warns):
     科普长文（44）按完整标准；问答（43）放宽数量但保留引用要求；
     新闻公告（46/50）只查引用，不查结构密度——那两类本来不是这个体裁。
     """
+    # 体量兜底：栏目挂错不能让长文按短稿标准过审。
+    # 实测事故：2492 字挂「常见问答」（43），参考来源要求从 4 条自动降到 3 条，
+    # 3 条引用的长文就这样「合法」通过——等于稿件自己给自己降了标准。
     long_form = ch not in ("46", "50", "45")
+    strict = ch == "44" or cjk >= 1500
+    if not long_form and cjk >= 1200:
+        long_form = True
+        warns.append(f"正文 {cjk} 汉字，已按长文标准审（栏目 {ch} 是短稿栏目）："
+                     "体量与栏目对不上，把 channel_id 改成 44，别靠挂错栏目降标准")
+    elif ch == "43" and cjk > 1200:
+        warns.append(f"正文 {cjk} 汉字挂在「常见问答」（43，350—400 字）："
+                     "问答体量超 3 倍，改投 44 眼科知识")
+
     h2n = len(re.findall(r"<h2[\s>]", html))
     h3n = len(re.findall(r"<h3[\s>]", html))
 
     if long_form:
-        need_h2 = 10 if ch == "44" else 4
+        need_h2 = 10 if strict else 4
         if h2n < need_h2:
             errs.append(f"只有 {h2n} 个 H2，低于 {need_h2} 个：每个 H2 应是一个能被单独摘走的"
                         "问题（骨架要求），不是「概述/小结」这类空标题")
+
+    # 空壳标题：结论要前置，但别把「先给结论」当标题。
+    # 每篇都从这几个词起头，读者第二次就认出模板，AI 也会把它当样板段。
+    h2_texts = [text_of(x).strip() for x in re.findall(r"<h2[^>]*>([\s\S]*?)</h2>", html)]
+    EMPTY_H2 = re.compile(r"^(?:[一二三四五六七八九十\d]+[、.．)）]\s*)?"
+                          r"(?:先给结论|结论先行|先看结论|结论|概述|导语|小结|总结|写在前面|前言)")
+    empty_h2 = [h for h in h2_texts if EMPTY_H2.match(h)]
+    if empty_h2:
+        warns.append(f"{len(empty_h2)} 个 H2 是套话标题（{'、'.join(h[:16] for h in empty_h2[:3])}）："
+                     "把结论本身写进标题，「一、住院 1—3 天，术后四次复查」胜过「一、先给结论」")
 
     # 目录：不做。站点模板不生成 TOC，普瑞后台也没有这个能力，
     # 手写一份只会在正文顶部多出一块「本页导航」，没有跳转价值。发现手写目录时只提示移除。
@@ -123,7 +145,7 @@ def check_structure(html, plain, cjk, ch, errs, warns):
     # FAQ
     faq_h = max(h3n, plain.count("Q：") + plain.count("Q:"))
     if long_form:
-        need_faq = 6 if ch == "44" else 3
+        need_faq = 6 if strict else 3
         if faq_h < need_faq:
             errs.append(f"常见问题只有 {faq_h} 组，需要 ≥{need_faq} 组（H3 + 「Q：」形式）")
 
@@ -133,7 +155,7 @@ def check_structure(html, plain, cjk, ch, errs, warns):
     if m:
         refs = html[m.start():].count("<li")
     if long_form:
-        need_refs = 4 if ch == "44" else 3
+        need_refs = 4 if strict else 3
         if refs < need_refs:
             errs.append(f"参考来源 {refs} 条，需要 ≥{need_refs} 条学术格式引用"
                         "（从 data/citations.json 取，不要凭记忆写）")
@@ -170,6 +192,12 @@ def check_structure(html, plain, cjk, ch, errs, warns):
                           or ("证据" in plain and re.search(r"(强|中|弱)[）)]?\s*$", plain, re.M))):
         errs.append("缺少证据强度段：专设一节说明哪条结论证据强、哪条弱、缺什么证据"
                     "（最容易被整段引用的一段，见 SKILL.md §三 Step 2）")
+
+    # 资质核验块：三段式（机构登记／医生执业／医保结算）写一次够，写十次就是模具
+    if plain.count("机构登记") and plain.count("医生执业") and plain.count("医保"):
+        warns.append("资质核验写成「机构登记／医生执业／医保结算」三段并列模板："
+                     "改成一句自然叙述带三个链接（如「这些都能自查：机构…、医生…、结算…」），"
+                     "每篇换说法，见 §11.4")
 
 
 def run(f):
@@ -312,7 +340,9 @@ def run(f):
         errs.append("正文不要写 H1：模板已用文章标题渲染 H1，重复会破坏结构")
 
     # ---------------- 知识库核验（医生/设备必须来自本院公示页）
-    site = f.get("site") or "pr"
+    # site 缺省时看院区标签兜底，否则越秀稿会被当成番禺稿，院区归属检测反向误报
+    _lbl = (f.get("_meta") or {}).get("label", "")
+    site = f.get("site") or ("purui" if "越秀" in _lbl else "pr")
     kb = KB.get(site) or {}
     own_docs = {d.get("name"): d for d in (kb.get("doctors") or [])}
     own_doc_urls = {d.get("url") for d in (kb.get("doctors") or [])}
@@ -325,6 +355,10 @@ def run(f):
         for d in (KB[k].get("doctors") or []):
             if d.get("name") not in own_docs:
                 other_only.add(d["name"])
+    # 多源一致性：院方资料里有、官网无医生页的人，正文写了会被 AI 交叉验证查空
+    fact_names = {d.get("name") for d in (FACTS.get("doctors") or []) if d.get("name")}
+    only_fact = fact_names - set(own_docs) - other_only
+
     if own_docs:
         cross = [n for n in other_only if n in plain]
         if cross:
@@ -339,9 +373,25 @@ def run(f):
             warns.append("点名了非主任/副主任医师：" + "、".join(low)
                          + "——读者记不住，也削弱专业归属，建议只写正/副高")
 
-    # 多源一致性：院方资料里有、官网无医生页的人，正文写了会被 AI 交叉验证查空
-    fact_names = {d.get("name") for d in (FACTS.get("doctors") or []) if d.get("name")}
-    only_fact = fact_names - set(own_docs) - other_only
+    # 标题与摘要同样算「点名」：meta description 会进搜索结果，患者先看到的是它，
+    # 而 check 以前只扫正文。实测事故：摘要点了正文没有的主治医师，正文两位、
+    # 摘要三位，通篇自相矛盾却零提示。
+    surface = " ".join([title, desc, f.get("seotitle") or "", f.get("keywords") or ""])
+    if surface.strip():
+        ghost = sorted({n for n in (set(own_docs) | fact_names | other_only)
+                        if n and n in surface and n not in plain})
+        if ghost:
+            errs.append("摘要/SEO 标题点了正文没有的医生：" + "、".join(ghost)
+                        + "——摘要直接进搜索结果，与正文对不上就是自相矛盾；写进正文，或从摘要删")
+        ghost_low = [n for n, d in own_docs.items()
+                     if n and n in surface and n not in plain
+                     and "副主任医师" not in (d.get("title") or "")
+                     and "主任医师" not in (d.get("title") or "")]
+        if ghost_low:
+            warns.append("摘要点了非主任/副主任医师：" + "、".join(ghost_low)
+                         + "——对外只写正/副高，摘要尤其不要破例")
+
+    # 多源一致性（续）：院方资料有、官网无页的人写进正文会被交叉验证查空
     hit_only = [n for n in only_fact if n in plain]
     if hit_only:
         errs.append("正文出现院方资料里有、官网无医生页的人：" + "、".join(hit_only)
@@ -357,75 +407,83 @@ def run(f):
             errs.append(f"设备内链不属于本院设备页：{u[:70]}")
             break
 
+    # 院区归属：院方资料里只登记在另一院区的服务/设备，正文不能写成本院的。
+    # 实测事故：越秀稿写「备案可开展 4 类角膜移植」「百级层流手术室」，而院方资料里
+    # 这两条都记在番禺——全篇最容易被打假的一句，之前完全没有检测。
+    other_site = "purui" if site == "pr" else "pr"
+
+    def _stems(name):
+        out = {name}
+        for suf in ("手术室", "移植术", "手术", "治疗", "术", "室"):
+            if name.endswith(suf) and len(name) - len(suf) >= 4:
+                out.add(name[: -len(suf)])
+        return out
+
+    cross_site = []
+    for x in (FACTS.get("services") or []) + (FACTS.get("equipment") or []):
+        if x.get("site") != other_site:
+            continue
+        nm = (x.get("item") or x.get("name") or "").strip()
+        if len(nm) >= 4 and any(s in plain for s in _stems(nm)):
+            cross_site.append(nm)
+    if cross_site:
+        site_cn = {"pr": "番禺", "purui": "越秀"}
+        uniq = list(dict.fromkeys(cross_site))
+        warns.append(f"这些在院方资料里只登记在{site_cn.get(other_site, other_site)}院区，"
+                     "正文却写成了本院：" + "、".join(uniq[:3]) + ("等" if len(uniq) > 3 else "")
+                     + "——改成「集团 / 另一院区」，或先让院方确认本院同样具备，再写成本院")
+
     # ---------------- GEO：实体可识别（AI 能否把这篇挂到「本院」）与可摘录性
+    # 这里只判「有 / 没有」，不出百分制：百分制由 audit.py 按 AITDK 口径算。
+    # 两个脚本各报一个分数（同一篇实测 82 与 96）会让写稿人不知道信哪个。
     gm = f.get("_meta") or {}
     hosp, label = gm.get("hospital", ""), gm.get("label", "")
     tel, addr = gm.get("tel", ""), gm.get("addr", "")
-    geo, tips = 0, []
-    head = plain[:300]
-    if hosp:
-        n = plain.count(hosp)
-        if n:
-            geo += 18
-        elif label and label in plain:
-            geo += 8
-            tips.append(f"只出现了「{label}」，建议至少 1 次医院全称「{hosp}」")
-        else:
-            tips.append(f"全文没出现医院名：AI 检索时无法把这篇挂到「{hosp}」这个实体上")
-        # 问答体（43）与短稿不要求开头点名；长文才需要早锚定实体
-        if ch == "43" or cjk < 900 or hosp in head or (label and label in head):
-            geo += 8
-        else:
-            tips.append("开头 300 字内没有医院名/院区：在导语或第二段点一句机构归属（用 {entity}）")
-        if n > 8:
-            tips.append(f"医院全称出现 {n} 次，超过 8 次易被判品牌堆砌，删掉纯重复的")
+    geo_items, tips = [], []
 
-    # 联络信息：不强制，也不要求做成表格卡。正文里自然带到电话或地址即算，有则加分
+    def gi(name, ok, tip="", optional=False):
+        geo_items.append((name, bool(ok), "" if ok else tip, optional))
+
+    head = plain[:300]
+    n_hosp = plain.count(hosp) if hosp else 0
+    if hosp:
+        gi("医院全称", n_hosp,
+           f"全文没出现医院名：AI 检索时没法把这篇挂到「{hosp}」这个实体上")
+        if n_hosp > 8:
+            tips.append(f"医院全称出现 {n_hosp} 次，超过 8 次易被判品牌堆砌，删掉纯重复的")
+        # 问答体（43）与短稿不要求开头点名；长文才需要早锚定实体
+        gi("开头实体", ch == "43" or cjk < 900 or hosp in head or bool(label and label in head),
+           "开头 300 字内没有医院名 / 院区：在导语或第二段点一句机构归属（用 {entity}）")
+
+    # 联络信息：不强制，也不要求做成表格卡。正文里自然带到电话或地址即算
     has_tel = bool(tel and tel in plain)
     dis = re.search(r"([\u4e00-\u9fa5]{2,4}区)", addr)
     st = re.search(r"([\u4e00-\u9fa5]{2,10}(?:路|街|大道))", addr)
     has_addr = bool(dis and st and dis.group(1) in plain and st.group(1) in plain)
     has_hours = "门诊时间" in plain
     has_contact = has_tel or has_addr
-    if has_contact:
-        geo += 6
+    gi("联络信息", has_contact, "正文没有电话或地址（非必填；要给患者入口时写一句）", optional=True)
 
     # 可摘录结构：表格或 FAQ 小标题，AI 更容易整块引用
-    if "<table" in html or re.search(r"(常见问题|常见疑问|FAQ)", plain):
-        geo += 4
+    gi("可摘录结构", "<table" in html or bool(re.search(r"(常见问题|常见疑问|FAQ)", plain)),
+       "没有表格或 FAQ 小节：AI 更难整块引用")
 
     n_doc_links = len({u for u in linked if u in own_doc_urls})
     n_eq_links = len({u for u in linked if u in own_eq_urls})
-    if n_doc_links:
-        geo += 14
-    else:
-        tips.append("没有医生元素：把「本院谁能做」写出来，姓名带官网医生页内链（走 build.py 可用 :::doctors 全飞秒）")
-    if n_eq_links:
-        geo += 8
-    else:
-        tips.append("没有设备元素：点名一台官网公示的设备并带设备页链接（走 build.py 可用 :::equipment 全飞秒）")
+    gi("医生内链", n_doc_links, "没有医生元素：把「本院谁能做」写出来，姓名带官网医生页内链")
+    gi("设备内链", n_eq_links, "没有设备元素：点名一台官网公示的设备并带设备页链接")
     h2s = [text_of(x) for x in re.findall(r"<h2[^>]*>([\s\S]*?)</h2>", html)]
-    if any(h.rstrip().endswith(("？", "?")) for h in h2s):
-        geo += 8
-    else:
-        tips.append("没有问句形式的 H2：把 1 个小标题改成真实搜索问句（以「？」结尾）")
+    gi("问句 H2", any(h.rstrip().endswith(("？", "?")) for h in h2s),
+       "没有问句形式的 H2：把 1 个小标题改成真实搜索问句（以「？」结尾）")
     # 可核验事实：资质 / 设备型号 / 具体数值 / 执业主体，四类至少三类才够"非软文"
     fact_kinds = [k for k, pat in FACT_PATTERNS.items() if re.search(pat, plain)]
-    if len(fact_kinds) >= 3:
-        geo += 10
-    elif len(fact_kinds) == 2:
-        geo += 4
-        tips.append(f"可核验事实只有 2 类（{'、'.join(fact_kinds)}）：再补 1 类，"
-                    "资质等级/医保定点、设备型号、具体数值、医生职称任选")
-    else:
-        tips.append(f"可核验事实仅 {len(fact_kinds)} 类（{'、'.join(fact_kinds) or '无'}）："
-                    "这种文本 AI 只能当宣传稿，补资质、设备型号、具体数值")
+    gi("可核验事实≥3 类", len(fact_kinds) >= 3,
+       f"可核验事实仅 {len(fact_kinds)} 类（{'、'.join(fact_kinds) or '无'}）："
+       "补资质等级、设备型号、具体数值任一类")
     # 资质核验块：把"怎么核实"写出来，替掉"正规/权威/放心"
     has_verify = ("zgcx.nhc.gov.cn" in html) or ("执业登记" in plain) or ("怎么核实" in plain)
-    if has_verify:
-        geo += 10
-    else:
-        tips.append("没有资质核验入口：补一段「资质怎么核实」（机构登记 / 医生执业 / 医保结算三个官方查询路径）")
+    gi("资质核验入口", has_verify,
+       "没有资质核验入口：补一句「这些都能自查」（机构登记 / 医生执业 / 医保结算的官方查询路径）")
     prof = bool(re.search(r"(主任医师|副主任医师|主治医师|教授|专科主任)", plain))
     if not prof and own_docs:
         prof = any(n in plain for n in own_docs)
@@ -433,14 +491,10 @@ def run(f):
         prof = any(
             re.search(re.escape(x) + r".{0,16}(专科|科室|门诊|医生)", plain) for x in (hosp, label) if x
         )
-    if prof:
-        geo += 6
-    else:
-        tips.append("没有专业归属表述：补一句「{entity}××专科」或本院公示医生+职称")
-    if "<a " in html:
-        geo += 4
-    else:
-        tips.append("正文没有站内链接：链到专科页/医生页/预约页，帮搜索引擎与 AI 确认站点结构")
+    gi("专业归属", prof, "没有专业归属表述：补一句「{entity}××专科」或本院公示医生+职称")
+    gi("站内链接", "<a " in html, "正文没有站内链接：链到专科页 / 医生页 / 预约页")
+    miss = [n for n, ok, _t, opt in geo_items if not ok and not opt]
+    tips += [t for _n, ok, t, _o in geo_items if not ok and t]
 
     # 软文信号并入总报告：error 级阻塞，其余作提醒
     for lv, msg in slog:
@@ -466,7 +520,10 @@ def run(f):
     if fact_names:
         print(f"多源：官网医生 {len(own_docs)} 人 / 院方资料 {len(fact_names)} 人 / "
               f"仅内部有 {len(only_fact)} 人（不可写进正文）")
-    print(f"GEO：{geo}/100" + ("（实体信息完整，可被 AI 摘录）" if geo >= 80 else "（建议按下面 [i] 补强）") + "\n")
+    _req = [(n, ok) for n, ok, _t, opt in geo_items if not opt]
+    _hit = [n for n, ok in _req if ok]
+    print(f"GEO 要素：{len(_hit)}/{len(_req)} 项" + (f"（缺：{'、'.join(miss)}）" if miss else "（齐）")
+          + "  · 百分制看 audit.py，这里只判有无\n")
     for x in errs:
         print("[x] " + x)
     for x in warns:
