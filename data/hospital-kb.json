@@ -1,0 +1,666 @@
+{
+  "_meta": {
+    "scraped_at": "2026-12-04",
+    "source": "官网 sitemap + 医生页 schema.org Physician + /equipment 列表，只读抓取",
+    "note": "职称与擅长照抄官网，不改写、不补官网未公示的信息；名单随官网更新，定期 refresh"
+  },
+  "pr": {
+    "name": "广州番禺普瑞眼科医院",
+    "label": "番禺院区",
+    "base": "https://www.pr020.com",
+    "doctors": [
+      {
+        "name": "刘影",
+        "title": "主治医师/屈光科副主任/硕士",
+        "note": "",
+        "dept": "屈光手术专科",
+        "dept_page": "https://www.pr020.com/Refractive-Surgery",
+        "url": "https://www.pr020.com/Refractive-Surgery/17",
+        "knows": "从事屈光临床工作10余年，临床经验扎实。擅长全飞秒3.0/4.0、爱尔康个性化微飞秒、全激光等各类激光屈光手术的术前评估、个性化设计与手术实施，尤其精通全飞秒4.0的精准分析与应用，以及EVOICL晶体植入的专业术前方案规划。可处理高度近视、散光、老花、角膜薄等疑难屈光病例，熟练开展视网膜激光治疗各类眼底疾病，为不同眼部条件的患者提供安全、精准的一站式屈光矫正方案。",
+        "tags": [
+          "全飞秒",
+          "ICL",
+          "老视",
+          "眼底病",
+          "角膜病"
+        ]
+      },
+      {
+        "name": "邓一鹏",
+        "title": "集团带教专家/副主任医师/屈光科主任",
+        "note": "",
+        "dept": "屈光手术专科",
+        "dept_page": "https://www.pr020.com/Refractive-Surgery",
+        "url": "https://www.pr020.com/Refractive-Surgery/18",
+        "knows": "擅长：深耕屈光手术近20年，完成手术近5万台，精通术式有全飞秒4.0、个性化半飞秒、ICL/龙晶晶体植入术。尤其擅长高度近视、大散光、薄角膜等复杂病例矫治。依托SCI论文、多项核心期刊研究与5项国家专利，将精准定位、拱高控制、眩光模拟等科研成果用于临床，手术更安全、视觉质量更优。以严谨术前评估与个性化方案，为患者提供稳定、舒适、长效的摘镜体验。",
+        "tags": [
+          "全飞秒",
+          "半飞秒",
+          "ICL",
+          "角膜病"
+        ]
+      },
+      {
+        "name": "刘泉",
+        "title": "院长/主任医师/教授",
+        "note": "",
+        "dept": "屈光手术专科",
+        "dept_page": "https://www.pr020.com/Refractive-Surgery",
+        "url": "https://www.pr020.com/Refractive-Surgery/19",
+        "knows": "屈光手术完整解决方案--全飞秒手术、ICL晶体植入术、飞秒ICL晶体植入术、半飞秒手术、老视手术、优化相差引导的个性化手术、二次增效手术、个性化角膜交联手术等",
+        "tags": [
+          "全飞秒",
+          "半飞秒",
+          "ICL",
+          "老视",
+          "角膜病"
+        ]
+      },
+      {
+        "name": "朱斯平",
+        "title": "副院长/白内障科专家/副教授/副主任医师",
+        "note": "",
+        "dept": "白内障专科",
+        "dept_page": "https://www.pr020.com/Cataract-Specialist",
+        "url": "https://www.pr020.com/Cataract-Specialist/22",
+        "knows": "白内障超声乳化摘除术、人工晶体植入术、复杂性白内障手术",
+        "tags": [
+          "ICL",
+          "白内障"
+        ]
+      },
+      {
+        "name": "马海智",
+        "title": "副院长/副主任医师/眼底病专科主任",
+        "note": "",
+        "dept": "眼底病专科",
+        "dept_page": "https://www.pr020.com/Retinal-Specialist",
+        "url": "https://www.pr020.com/Retinal-Specialist/23",
+        "knows": "眼底、葡萄膜及眼外伤疾病的内外科。黄斑病变、视网膜脱离、糖尿病视网膜病变等的综合。视网膜疾病的激光光凝，YAG激光飞蚊症、后发性白内障、青光眼。",
+        "tags": [
+          "白内障",
+          "眼底病",
+          "青光眼"
+        ]
+      },
+      {
+        "name": "冯雁婷",
+        "title": "主治医师/医学硕士/角膜与眼表疾病科副主任",
+        "note": "",
+        "dept": "眼表专科",
+        "dept_page": "https://www.pr020.com/Ocular-Surface-Specialist",
+        "url": "https://www.pr020.com/Ocular-Surface-Specialist/128",
+        "knows": "擅长干眼症、结膜炎、角膜疾病、翼状胬肉、睑内翻倒睫、上睑下垂等眼表疾病，及白内障、青光眼、眼底疾病的诊治，在青少年近视防控、角膜塑形镜验配和小儿斜弱视治疗等有丰富的临床经验。",
+        "tags": [
+          "白内障",
+          "眼底病",
+          "青光眼",
+          "角膜病",
+          "干眼",
+          "斜弱视",
+          "近视防控"
+        ]
+      },
+      {
+        "name": "聂昊辉",
+        "title": "视光及儿童眼病专科主任/主治医师",
+        "note": "",
+        "dept": "视光及小儿眼科",
+        "dept_page": "https://www.pr020.com/Medical-Refraction",
+        "url": "https://www.pr020.com/Medical-Refraction/129",
+        "knows": "医学验光配镜、青少年近视防控、小儿斜弱视诊治、视疲劳与双眼视功能异常诊治、视功能训练",
+        "tags": [
+          "斜弱视",
+          "近视防控",
+          "验光配镜"
+        ]
+      },
+      {
+        "name": "刘斌",
+        "title": "院长/白内障专科主任/主任医师",
+        "note": "",
+        "dept": "白内障专科",
+        "dept_page": "https://www.pr020.com/Cataract-Specialist",
+        "url": "https://www.pr020.com/Cataract-Specialist/130",
+        "knows": "有丰富的眼科疾病诊疗经验，擅长白内障超声乳化术、手法小切口白内障手术、各类青光眼手术，能熟练处理白内障常见病例和晶体半脱位、抗青光眼术后、玻璃体切除术后等复杂白内障病例。",
+        "tags": [
+          "白内障",
+          "眼底病",
+          "青光眼"
+        ]
+      },
+      {
+        "name": "李卓君",
+        "title": "白内障科副主任/副主任医师",
+        "note": "",
+        "dept": "白内障专科",
+        "dept_page": "https://www.pr020.com/Cataract-Specialist",
+        "url": "https://www.pr020.com/Cataract-Specialist/131",
+        "knows": "从事眼科临床工作十多年，具有丰富全面的眼科理论知识，尤其在白内障、青光眼的临床冶疗方面积累了丰富的临床经验，尤其擅长白内障及青光眼的手术治疗，目前已独立开展各类型白内障手术超万台，在屈光性白内障规划设计及手术方面具有丰富的经验。",
+        "tags": [
+          "白内障",
+          "青光眼"
+        ]
+      },
+      {
+        "name": "于强",
+        "title": "大湾区总院长/教授/主任医师/医学博士/博士研究生导师",
+        "note": "",
+        "dept": "眼底病专科",
+        "dept_page": "https://www.pr020.com/Retinal-Specialist",
+        "url": "https://www.pr020.com/Retinal-Specialist/134",
+        "knows": "各种疑难眼病诊治、特别是各种难治性眼底病、糖尿病视网膜病变、视神经病变和青光眼的诊治",
+        "tags": [
+          "眼底病",
+          "青光眼"
+        ]
+      },
+      {
+        "name": "王静",
+        "title": "视光及儿童眼病专科医生/副主任医师",
+        "note": "",
+        "dept": "视光及小儿眼科",
+        "dept_page": "https://www.pr020.com/Medical-Refraction",
+        "url": "https://www.pr020.com/Medical-Refraction/304",
+        "knows": "青少年近视防控、斜弱视诊治、角膜塑形镜（OK镜）、RGP验配等。",
+        "tags": [
+          "角膜病",
+          "斜弱视",
+          "近视防控"
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "name": "德国蔡司全飞秒",
+        "desc": "蔡司 VisuMax 全飞秒",
+        "url": "https://www.pr020.com/equipment/142",
+        "tags": [
+          "全飞秒"
+        ]
+      },
+      {
+        "name": "爱尔康鹰视EX500准分子激光设备",
+        "desc": "多模式定制矫正，适配屈光矫正需求",
+        "url": "https://www.pr020.com/equipment/7",
+        "tags": [
+          "半飞秒"
+        ]
+      },
+      {
+        "name": "UBM超声生物显微镜",
+        "desc": "无创动态超声检查，评估眼前节各类眼病",
+        "url": "https://www.pr020.com/equipment/2",
+        "tags": [
+          "青光眼"
+        ]
+      },
+      {
+        "name": "术中OCT导航显微镜",
+        "desc": "术中 OCT 导航显微镜",
+        "url": "https://www.pr020.com/equipment/11",
+        "tags": []
+      },
+      {
+        "name": "德国Zeiss IOL-Master 700人工晶体生物测量仪",
+        "desc": "非接触式光学生物测量，测算人工晶体度数与眼部关键参数",
+        "url": "https://www.pr020.com/equipment/4",
+        "tags": [
+          "白内障"
+        ]
+      },
+      {
+        "name": "德国蔡司 Humphrey第三代视野计",
+        "desc": "监测视野变化",
+        "url": "https://www.pr020.com/equipment/5",
+        "tags": [
+          "青光眼"
+        ]
+      },
+      {
+        "name": "OCT-ZEISS CIRRUS HD-OCT 5000",
+        "desc": "无创无接触",
+        "url": "https://www.pr020.com/equipment/6",
+        "tags": [
+          "眼底病",
+          "青光眼"
+        ]
+      },
+      {
+        "name": "蔡司 VISULAS 532s 瀑式飞点激光光凝仪",
+        "desc": "视网膜安全加固诊疗设备",
+        "url": "https://www.pr020.com/equipment/8",
+        "tags": [
+          "眼底病"
+        ]
+      },
+      {
+        "name": "蔡司 Cirrus HD-OCT 光学相干断层扫描仪",
+        "desc": "呈现眼部细微组织状态",
+        "url": "https://www.pr020.com/equipment/9",
+        "tags": []
+      }
+    ],
+    "dept_pages": {
+      "屈光手术专科": "https://www.pr020.com/Refractive-Surgery",
+      "白内障专科": "https://www.pr020.com/Cataract-Specialist",
+      "眼底病专科": "https://www.pr020.com/Retinal-Specialist",
+      "青光眼专科": "https://www.pr020.com/Glaucoma-Specialist",
+      "角膜病专科": "https://www.pr020.com/Corneal-Specialist",
+      "眼表专科": "https://www.pr020.com/Ocular-Surface-Specialist",
+      "斜视与小儿眼科": "https://www.pr020.com/Specialist-in-Strabismus-and-Amblyopia",
+      "视光及小儿眼科": "https://www.pr020.com/Medical-Refraction",
+      "综合眼病专科": "https://www.pr020.com/General-Ophthalmologist",
+      "泪道专科": "https://www.pr020.com/Lacrimal-System-Specialist"
+    }
+  },
+  "purui": {
+    "name": "广州普瑞眼科医院",
+    "label": "越秀院区",
+    "base": "https://www.purui020.com",
+    "doctors": [
+      {
+        "name": "郑江",
+        "title": "住院医师",
+        "note": "",
+        "dept": "综合眼病专科",
+        "dept_page": "https://www.purui020.com/General-Ophthalmologist",
+        "url": "https://www.purui020.com/General-Ophthalmologist/13",
+        "knows": "擅长项目：白内障、青光眼、眼表疾病及眼底病等常见眼部疾病的诊治。",
+        "tags": [
+          "白内障",
+          "眼底病",
+          "青光眼",
+          "干眼"
+        ]
+      },
+      {
+        "name": "罗光伟",
+        "title": "眼底内科主任/功能检查科主任",
+        "note": "眼底病专家",
+        "dept": "眼底病专科",
+        "dept_page": "https://www.purui020.com/Retinal-Specialist",
+        "url": "https://www.purui020.com/Retinal-Specialist/14",
+        "knows": "擅长黄斑病、眼底病诊治及眼底荧光血管造影、脉络膜血管造影和视觉生理功能检查等",
+        "tags": [
+          "眼底病"
+        ]
+      },
+      {
+        "name": "禹斐",
+        "title": "视光及儿童眼病医生",
+        "note": "",
+        "dept": "视光及小儿眼科",
+        "dept_page": "https://www.purui020.com/Medical-Refraction",
+        "url": "https://www.purui020.com/Medical-Refraction/15",
+        "knows": "擅长：屈光不正及青少年近视防控等眼部常见疾病的诊治",
+        "tags": [
+          "近视防控"
+        ]
+      },
+      {
+        "name": "岳以英",
+        "title": "主任医师/副教授",
+        "note": "",
+        "dept": "视光及小儿眼科",
+        "dept_page": "https://www.purui020.com/Medical-Refraction",
+        "url": "https://www.purui020.com/Medical-Refraction/16",
+        "knows": "擅长各类眼科常见多发病的治疗，尤其在小儿斜弱视诊疗及近视防控方面积累了丰富的临床经验",
+        "tags": [
+          "斜弱视",
+          "近视防控"
+        ]
+      },
+      {
+        "name": "李晓莉",
+        "title": "屈光手术科副主任",
+        "note": "",
+        "dept": "屈光手术专科",
+        "dept_page": "https://www.purui020.com/Refractive-Surgery",
+        "url": "https://www.purui020.com/Refractive-Surgery/17",
+        "knows": "擅长：全飞秒手术、半飞秒激光手术、全激光术、ICL晶体植入术、像差优化的个性化手术、老视手术、角膜胶原交联术",
+        "tags": [
+          "全飞秒",
+          "半飞秒",
+          "ICL",
+          "老视",
+          "角膜病"
+        ]
+      },
+      {
+        "name": "刘泉",
+        "title": "主任医师/教授/博士生导师",
+        "note": "",
+        "dept": "屈光手术专科",
+        "dept_page": "https://www.purui020.com/Refractive-Surgery",
+        "url": "https://www.purui020.com/Refractive-Surgery/18",
+        "knows": "屈光手术完整解决方案—-全飞秒手术、ICL晶体植入术、个性化半飞秒手术、老视手术、优化相差引导的个性化手术、二次增效手术、个性化角膜交联手术等",
+        "tags": [
+          "全飞秒",
+          "半飞秒",
+          "ICL",
+          "老视",
+          "角膜病"
+        ]
+      },
+      {
+        "name": "沙翔垠",
+        "title": "主任医师/教授/博士生导师",
+        "note": "近视手术、白内障眼底病专家",
+        "dept": "屈光手术专科",
+        "dept_page": "https://www.purui020.com/Refractive-Surgery",
+        "url": "https://www.purui020.com/Refractive-Surgery/19",
+        "knows": "拥有全面的手术能力，尤其擅长白内障超声乳化手术、激光治疗近视手术、icl晶体植入手术、玻璃体视网膜手术、角膜移植手术等。率先将TECNISPureSee臻无极EDOF景深延长型人工晶体引入临床并完成全国首批植入。",
+        "tags": [
+          "半飞秒",
+          "ICL",
+          "白内障",
+          "眼底病",
+          "角膜病"
+        ]
+      },
+      {
+        "name": "文晔",
+        "title": "副主任医师/博士研究生",
+        "note": "白内障眼底病专家",
+        "dept": "白内障专科",
+        "dept_page": "https://www.purui020.com/Cataract-Specialist",
+        "url": "https://www.purui020.com/Cataract-Specialist/22",
+        "knows": "擅长干眼和眼表疾病的诊治，穿透性角膜移植、板层角膜移植等各种类型的角膜移植手术；白内障超声乳化手术；视网膜脱离、糖尿病视网膜病变、黄斑病变等眼底手术、感染性眼内炎、眼外伤的救治",
+        "tags": [
+          "白内障",
+          "眼底病",
+          "角膜病",
+          "干眼"
+        ]
+      },
+      {
+        "name": "林丽勉",
+        "title": "中山大学中山眼科中心医学博士",
+        "note": "",
+        "dept": "屈光手术专科",
+        "dept_page": "https://www.purui020.com/Refractive-Surgery",
+        "url": "https://www.purui020.com/Refractive-Surgery/23",
+        "knows": "擅长全飞秒手术、半飞秒激光手术、全激光术、ICL晶体植入术、像差优化的个性化手术、老视手术、角膜胶原交联术",
+        "tags": [
+          "全飞秒",
+          "半飞秒",
+          "ICL",
+          "老视",
+          "角膜病"
+        ]
+      },
+      {
+        "name": "姚瑶",
+        "title": "主治医师，眼科学硕士",
+        "note": "",
+        "dept": "视光及小儿眼科",
+        "dept_page": "https://www.purui020.com/Medical-Refraction",
+        "url": "https://www.purui020.com/Medical-Refraction/125",
+        "knows": "擅长:各类屈光不正、老视、弱视的诊治，青少年近视防控，RGP及角膜塑形镜的验配，眼科常见病多发病的诊治。",
+        "tags": [
+          "老视",
+          "角膜病",
+          "斜弱视",
+          "近视防控"
+        ]
+      },
+      {
+        "name": "黄新华",
+        "title": "眼底外科主任",
+        "note": "眼底病专家",
+        "dept": "眼底病专科",
+        "dept_page": "https://www.purui020.com/Retinal-Specialist",
+        "url": "https://www.purui020.com/Retinal-Specialist/126",
+        "knows": "-视网膜脱离类（孔源/牵拉/渗出性）-黄斑疾病类（裂孔/前膜/老年性黄斑病变）-糖尿病视网膜病变-视网膜血管疾病（静脉阻塞等）-玻璃体积血/眼外伤眼底病变/眼内炎（急诊）",
+        "tags": [
+          "眼底病"
+        ]
+      },
+      {
+        "name": "王佳琦",
+        "title": "住院医师",
+        "note": "",
+        "dept": "综合眼病专科",
+        "dept_page": "https://www.purui020.com/General-Ophthalmologist",
+        "url": "https://www.purui020.com/General-Ophthalmologist/127",
+        "knows": "擅长项目：眼表疾病、白内障、青光眼、眼底病、眼外伤、斜弱视等常见眼部疾病的诊治。",
+        "tags": [
+          "白内障",
+          "眼底病",
+          "青光眼",
+          "干眼",
+          "斜弱视"
+        ]
+      },
+      {
+        "name": "李云彤",
+        "title": "屈光手术科医生",
+        "note": "",
+        "dept": "屈光手术专科",
+        "dept_page": "https://www.purui020.com/Refractive-Surgery",
+        "url": "https://www.purui020.com/Refractive-Surgery/128",
+        "knows": "擅长眼底病、白内障、青光眼、斜弱视、屈光不正等眼部常见疾病的诊治。",
+        "tags": [
+          "白内障",
+          "眼底病",
+          "青光眼",
+          "斜弱视"
+        ]
+      },
+      {
+        "name": "张祺恩",
+        "title": "住院医师",
+        "note": "",
+        "dept": "屈光手术专科",
+        "dept_page": "https://www.purui020.com/Refractive-Surgery",
+        "url": "https://www.purui020.com/Refractive-Surgery/129",
+        "knows": "擅长：白内障、青光眼、眼底病、眼外伤、眼表疾病、眼眶病等常见眼部疾病的诊治",
+        "tags": [
+          "白内障",
+          "眼底病",
+          "青光眼",
+          "干眼"
+        ]
+      },
+      {
+        "name": "戴慧",
+        "title": "角膜及眼表疾病科副主任",
+        "note": "",
+        "dept": "角膜病专科",
+        "dept_page": "https://www.purui020.com/Corneal-Specialist",
+        "url": "https://www.purui020.com/Corneal-Specialist/130",
+        "knows": "擅长项目：干眼，角结膜炎，白内障，眼睑病及常见眼底病的诊治",
+        "tags": [
+          "白内障",
+          "眼底病",
+          "角膜病",
+          "干眼"
+        ]
+      },
+      {
+        "name": "朱斯平",
+        "title": "副主任医师/副教授",
+        "note": "白内障专家",
+        "dept": "白内障专科",
+        "dept_page": "https://www.purui020.com/Cataract-Specialist",
+        "url": "https://www.purui020.com/Cataract-Specialist/131",
+        "knows": "擅长：白内障超声乳化摘除术、人工晶体植入术、复杂性白内障手术",
+        "tags": [
+          "ICL",
+          "白内障"
+        ]
+      },
+      {
+        "name": "蒋琴",
+        "title": "住院医师",
+        "note": "",
+        "dept": "综合眼病专科",
+        "dept_page": "https://www.purui020.com/General-Ophthalmologist",
+        "url": "https://www.purui020.com/General-Ophthalmologist/132",
+        "knows": "擅长项目：白内障，胬肉，干眼，屈光不正等常见眼部疾病的诊治。",
+        "tags": [
+          "白内障",
+          "干眼"
+        ]
+      },
+      {
+        "name": "杨为中",
+        "title": "主任医师/教授",
+        "note": "白内障青光眼专家",
+        "dept": "白内障专科",
+        "dept_page": "https://www.purui020.com/Cataract-Specialist",
+        "url": "https://www.purui020.com/Cataract-Specialist/134",
+        "knows": "擅长各类复杂白内障、难治性青光眼、视网膜脱离及眼眶眼表肿瘤手术，可处置超高龄、硬核、晶体半脱位、多次术后等疑难白内障病例；开展飞秒激光辅助白内障手术、人工晶体植入术、青光眼合并白内障联合手术，以及小儿眼科诊疗、斜弱视诊治、眼部整形美容等。",
+        "tags": [
+          "ICL",
+          "白内障",
+          "眼底病",
+          "青光眼",
+          "干眼",
+          "斜弱视"
+        ]
+      },
+      {
+        "name": "周之杭",
+        "title": "住院医师",
+        "note": "",
+        "dept": "综合眼病专科",
+        "dept_page": "https://www.purui020.com/General-Ophthalmologist",
+        "url": "https://www.purui020.com/General-Ophthalmologist/136",
+        "knows": "擅长项目：白内障、青光眼、常见眼底病、眼表疾病等常见眼部疾病的诊治。",
+        "tags": [
+          "白内障",
+          "眼底病",
+          "青光眼",
+          "干眼"
+        ]
+      },
+      {
+        "name": "费文雷",
+        "title": "主任医师/教授",
+        "note": "白内障青光眼专家",
+        "dept": "青光眼专科",
+        "dept_page": "https://www.purui020.com/Glaucoma-Specialist",
+        "url": "https://www.purui020.com/Glaucoma-Specialist/304",
+        "knows": "擅长：角膜病，干眼病、白内障、青光眼、葡萄膜炎、视神经炎、斜视以及免疫相关眼病等复杂疾病的诊治",
+        "tags": [
+          "白内障",
+          "青光眼",
+          "角膜病",
+          "干眼",
+          "斜弱视"
+        ]
+      },
+      {
+        "name": "林英",
+        "title": "副主任医师",
+        "note": "",
+        "dept": "视光及小儿眼科",
+        "dept_page": "https://www.purui020.com/Medical-Refraction",
+        "url": "https://www.purui020.com/Medical-Refraction/392",
+        "knows": "擅长近视防控及儿童斜视，弱视，屈光矫正",
+        "tags": [
+          "斜弱视",
+          "近视防控"
+        ]
+      },
+      {
+        "name": "高月",
+        "title": "屈光手术科副主任",
+        "note": "",
+        "dept": "屈光手术专科",
+        "dept_page": "https://www.purui020.com/Refractive-Surgery",
+        "url": "https://www.purui020.com/Refractive-Surgery/1864",
+        "knows": "擅长：全飞秒手术、半飞秒激光手术、全激光术、ICL晶体植入术、像差优化的个性化手术",
+        "tags": [
+          "全飞秒",
+          "半飞秒",
+          "ICL"
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "name": "新一代蔡司全飞秒VISUMAX800",
+        "desc": "VISUMAX 800 机器人全飞秒",
+        "url": "https://www.purui020.com/equipment/143",
+        "tags": [
+          "全飞秒"
+        ]
+      },
+      {
+        "name": "德国蔡司全飞秒",
+        "desc": "蔡司 VisuMax 全飞秒",
+        "url": "https://www.purui020.com/equipment/142",
+        "tags": [
+          "全飞秒"
+        ]
+      },
+      {
+        "name": "爱尔康第三代LenSx手术设备",
+        "desc": "白内障飞秒激光设备",
+        "url": "https://www.purui020.com/equipment/1989",
+        "tags": [
+          "白内障"
+        ]
+      },
+      {
+        "name": "UBM超声生物显微镜",
+        "desc": "无创动态超声检查，评估眼前节各类眼病",
+        "url": "https://www.purui020.com/equipment/2",
+        "tags": [
+          "青光眼"
+        ]
+      },
+      {
+        "name": "术中OCT导航显微镜",
+        "desc": "术中 OCT 导航显微镜",
+        "url": "https://www.purui020.com/equipment/11",
+        "tags": []
+      },
+      {
+        "name": "德国Zeiss IOL-Master人工晶体生物测量仪",
+        "desc": "非接触式光学生物测量，测算人工晶体度数与眼部关键参数",
+        "url": "https://www.purui020.com/equipment/4",
+        "tags": [
+          "白内障"
+        ]
+      },
+      {
+        "name": "蔡司CALLISTO eye手术导航系统",
+        "desc": "",
+        "url": "https://www.purui020.com/equipment/1990",
+        "tags": []
+      },
+      {
+        "name": "德国ZEISS全自动电脑视野计",
+        "desc": "监测视野变化",
+        "url": "https://www.purui020.com/equipment/5",
+        "tags": [
+          "青光眼"
+        ]
+      },
+      {
+        "name": "千频阿玛仕1050RS准分子激光设备",
+        "desc": "千频准分子领航，适配全品类近视手术",
+        "url": "https://www.purui020.com/equipment/7",
+        "tags": [
+          "半飞秒"
+        ]
+      }
+    ],
+    "dept_pages": {
+      "屈光手术专科": "https://www.purui020.com/Refractive-Surgery",
+      "白内障专科": "https://www.purui020.com/Cataract-Specialist",
+      "眼底病专科": "https://www.purui020.com/Retinal-Specialist",
+      "青光眼专科": "https://www.purui020.com/Glaucoma-Specialist",
+      "角膜病专科": "https://www.purui020.com/Corneal-Specialist",
+      "眼表专科": "https://www.purui020.com/Ocular-Surface-Specialist",
+      "斜视与小儿眼科": "https://www.purui020.com/Specialist-in-Strabismus-and-Amblyopia",
+      "视光及小儿眼科": "https://www.purui020.com/Medical-Refraction",
+      "综合眼病专科": "https://www.purui020.com/General-Ophthalmologist",
+      "泪道专科": "https://www.purui020.com/Lacrimal-System-Specialist"
+    }
+  }
+}

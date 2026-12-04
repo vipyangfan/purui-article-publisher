@@ -1,0 +1,99 @@
+{
+  "_meta": {
+    "purpose": "可核验引用池。写文章时从这里取，不要凭记忆写文献。",
+    "rules": [
+      "只收录能打开原文的条目（PubMed / 指南 PDF / 官方站）",
+      "finding 只写摘要里明确写了的结论，不推断、不外推",
+      "level: A=指南/系统综述/RCT，B=队列或观察性研究，C=综述或机制推断",
+      "池里没有的主题，先用 PubMed esearch/efetch 查证，再把结果补进来",
+      "正文引用必须带链接，且链接指向本文档 url 字段"
+    ],
+    "updated": "2026-12-04",
+    "verify_cmd": "curl 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=<PMID>&retmode=json'"
+  },
+  "cataract": {
+    "name": "白内障",
+    "refs": [
+      {
+        "key": "cochrane-daycare-2015",
+        "short": "Cochrane 2015",
+        "cite": "Lawrence D, Fedorowicz Z, van Zuuren EJ. Day care versus in-patient surgery for age-related cataract. Cochrane Database Syst Rev. 2015;(11):CD004242.",
+        "pmid": "26524611",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26524611/",
+        "level": "A",
+        "finding": "纳入 2 项 RCT（美国 1981 年 250 人、西班牙 2001 年 1,034 人）。术后 4 个月视力提升两组相同（各 4.1 行，P=0.74）；日间组术后第 1 天高眼压风险更高（RR 3.33，95%CI 1.21–9.16），4 个月时无差异；住院组费用高 20%；日间组 4 个月内 2 例眼内炎，住院组 0 例。",
+        "usable_for": ["住院要不要住", "日间手术", "术后首日观察"]
+      },
+      {
+        "key": "cn-cataract-guideline-2023",
+        "short": "中国指南 2023",
+        "cite": "中华医学会眼科学分会白内障及人工晶状体学组. 中国成人白内障摘除手术指南（2023年）. 中华眼科杂志, 2023.",
+        "pmid": "",
+        "url": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguochengrenbaineizhangzhaichushoushuzhinan-2023nian.pdf",
+        "level": "A",
+        "finding": "推荐分级标注（1A/1B/2C）。明确：常规建议避免双眼同时手术（2C），因存在双眼同时眼内炎致全盲风险；第二眼术前应明确第一眼屈光状态（1B）；术前生物测量用于计算 IOL 度数；非球面 IOL 可降低球差（1A）。",
+        "usable_for": ["双眼手术间隔", "术前检查项目", "IOL 选择"]
+      },
+      {
+        "key": "aao-ppp-cataract-2022",
+        "short": "AAO PPP 2022",
+        "cite": "Miller KM, et al. Cataract in the Adult Eye Preferred Practice Pattern. Ophthalmology. 2022.",
+        "pmid": "34780842",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34780842/",
+        "level": "A",
+        "finding": "美国眼科学会成人白内障临床指南（PPP），覆盖术前评估、手术指征、IOL 选择与术后随访。",
+        "usable_for": ["手术指征", "术前评估", "术后随访"]
+      },
+      {
+        "key": "grzybowski-day1-2019",
+        "short": "Grzybowski 2019",
+        "cite": "Grzybowski A, et al. Do we need day-1 postoperative follow-up after cataract surgery? Graefes Arch Clin Exp Ophthalmol. 2019.",
+        "pmid": "30569320",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30569320/",
+        "level": "C",
+        "finding": "讨论白内障术后第 1 天复查的必要性（综述性讨论，非 RCT）。",
+        "usable_for": ["复查节奏", "术后首日观察"]
+      },
+      {
+        "key": "melles-iol-formula-2018",
+        "short": "Melles 2018",
+        "cite": "Melles RB, Holladay JT, Chang WJ. Accuracy of Intraocular Lens Calculation Formulas. Ophthalmology. 2018.",
+        "pmid": "28951074",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28951074/",
+        "level": "B",
+        "finding": "比较多种人工晶状体度数计算公式的准确性。",
+        "usable_for": ["IOL 度数计算", "生物测量"]
+      },
+      {
+        "key": "cox-volume-2019",
+        "short": "Cox 2019",
+        "cite": "Cox JT, et al. Visual Acuity Outcomes after Cataract Surgery: High-Volume versus Low-Volume Surgeons. Ophthalmology. 2019.",
+        "pmid": "30974182",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30974182/",
+        "level": "B",
+        "finding": "比较高手术量与低手术量术者的术后视力结果。",
+        "usable_for": ["术者经验", "手术量"]
+      }
+    ]
+  },
+  "refractive": {
+    "name": "屈光手术",
+    "refs": []
+  },
+  "dryeye": {
+    "name": "干眼",
+    "refs": []
+  },
+  "glaucoma": {
+    "name": "青光眼",
+    "refs": []
+  },
+  "myopia": {
+    "name": "近视防控",
+    "refs": []
+  },
+  "_todo": [
+    "屈光（全飞秒/半飞秒/ICL）、干眼、青光眼、近视防控四组为空，写对应主题前先用 PubMed 查证补入",
+    "补入时保持字段一致，finding 只写摘要中明确出现的结论"
+  ]
+}

@@ -1,0 +1,505 @@
+# -*- coding: utf-8 -*-
+"""
+check.py —— 发布前自检：格式 / 合规 / SEO 三项，一次跑完。
+
+用法：
+    python check.py output/<slug>/fields.json
+    python check.py output/<slug>/article.html
+
+退出码：0 = 通过（可能有 warning）；1 = 有 error，不允许发布。
+"""
+
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+
+
+def _load(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+# 官网公示的医生/设备名录（scripts/refresh_kb.py 生成）
+KB = _load(os.path.join(ROOT, "data", "hospital-kb.json"), {})
+# 院方内部整理的事实底稿（scripts/import_facts.py 生成）：只用于补细节与查冲突
+FACTS = _load(os.path.join(ROOT, "data", "hospital-facts.json"), {})
+
+# 《广告法》《医疗广告管理办法》常见违规表述（眼科高频）
+BANNED = [
+    "保证治愈", "包治", "根治", "彻底治愈", "药到病除", "立竿见影", "永不复发",
+    "无痛无风险", "安全无副作用", "零风险", "绝对安全", "百分百", "100%有效",
+    "最好", "最佳", "最强", "第一品牌", "全国第一", "顶级", "唯一", "独家技术",
+    "无效退款", "一次见效", "效果神奇", "国家级", "世界级",
+]
+# 软性承诺：出现即提醒（可能是正常语境，如「不能保证」）
+SOFT = ["保证", "一定能", "绝对", "永久", "不会复发", "无任何风险"]
+# 宣传形容词：软文感的直接来源。按「X的」形式匹配，避免误伤「更先进 / 舒适度 / 专业方向」
+PUFF = [
+    "领先的", "顶尖的", "权威的", "一流的", "卓越的", "优质的", "高端的", "雄厚的",
+    "资深的", "著名的", "知名的", "贴心的", "温馨的", "舒适的", "便捷的", "高效的",
+    "先进的", "专业的", "精湛的", "精良的", "完善的", "国际化的", "现代化的",
+    "全方位的", "一站式的", "个性化的", "人性化的", "先进的设备",
+    "实力雄厚", "深受信赖", "值得信赖", "广受好评", "口碑载道", "行业标杆",
+    "行业领先", "技术领先", "领先水平", "不二之选", "规模最大", "主打",
+    "倾力打造", "竭力打造", "竭诚", "仁心仁术", "医者仁心",
+]
+# 可核验事实：用来替代形容词的四类硬信息
+FACT_PATTERNS = {
+    "资质": r"(三级专科|二级|三级|医保定点|执业许可|卫生健康委|定点医疗机构|三级医院)",
+    "设备型号": r"[A-Z]{2,}[ \-]?\d{1,4}(?:\.\d+)?",
+    "数值": r"\d+(?:\.\d+)?\s*(?:微米|毫米|mm|D|度|天|周|个月|岁|次|小时|分钟|元|%|％)",
+    "执业主体": r"(主任医师|副主任医师|主治医师|教授|专科|门诊时间)",
+}
+BAD_TAGS = ["script", "iframe", "style", "form", "object", "embed", "link", "meta"]
+PLACEHOLDER = ["TODO", "XXX", "待补", "占位", "{{", "}}", "lorem"]
+
+
+def text_of(html):
+    t = re.sub(r"<(script|style)[\s\S]*?</\1>", "", html)
+    t = re.sub(r"<[^>]+>", "", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+# 权威来源白名单：只有这些域名算"可核验出处"。写文章时从这里以外的地方找依据，
+# 就等于把自己拉回"官网或软文"那一档。
+# 权威外链白名单＝「国家官方发布 + 国际同行评审」。与 audit.py 的 AUTH 保持同步。
+AUTH_DOMAINS = (
+    # 国家部委与直属机构（gov.cn 覆盖各级政务域名）
+    "gov.cn", "nhc.gov.cn", "nhsa.gov.cn", "nmpa.gov.cn", "chinacdc.cn",
+    "samr.gov.cn", "moe.gov.cn", "most.gov.cn", "stats.gov.cn",
+    # 全国性学会与期刊平台
+    "cma.org.cn", "yiigle.com", "medjournals.cn", "cma-cmc.com.cn", "gzzoc.org.cn",
+    # 国际组织与同行评审文献
+    "who.int", "pubmed.ncbi.nlm.nih.gov", "ncbi.nlm.nih.gov", "cochranelibrary.com",
+    "nice.org.uk", "aao.org", "bmj.com", "nejm.org", "thelancet.com",
+    "sciencedirect.com", "link.springer.com", "nature.com", "jamanetwork.com",
+    # 国家官方媒体（政策与官方科普口径）
+    "news.cn", "xinhuanet.com", "people.com.cn", "cctv.com",
+)
+OWN_DOMAINS = ("pr020.com", "purui020.com")
+
+# 非官方信源：百科 / 自媒体 / 问答平台 / 健康门户 / 文档站。
+# 这类链接出现即 error——它们既不能当引用，也会让 AI 把整页判成「来源不可核验」。
+BAD_SOURCES = (
+    "baike.baidu.com", "wikipedia.org", "zhihu.com", "xiaohongshu.com", "weibo.com",
+    "baijiahao.baidu.com", "sohu.com", "toutiao.com", "douyin.com", "bilibili.com",
+    "39.net", "xywy.com", "120ask.com", "jbk.cn", "familydoctor.com.cn",
+    "chunyuyisheng.com", "guahao.com", "wenku.baidu.com", "docin.com", "doc88.com",
+)
+
+
+def check_structure(html, plain, cjk, ch, errs, warns):
+    """长文骨架硬检测：H2 密度 / FAQ / 参考来源 / 权威外链 / 证据等级。
+
+    不做目录（站点无 TOC 组件）；正文若出现 #sN 锚点只提醒删除。
+
+    科普长文（44）按完整标准；问答（43）放宽数量但保留引用要求；
+    新闻公告（46/50）只查引用，不查结构密度——那两类本来不是这个体裁。
+    """
+    long_form = ch not in ("46", "50", "45")
+    h2n = len(re.findall(r"<h2[\s>]", html))
+    h3n = len(re.findall(r"<h3[\s>]", html))
+
+    if long_form:
+        need_h2 = 10 if ch == "44" else 4
+        if h2n < need_h2:
+            errs.append(f"只有 {h2n} 个 H2，低于 {need_h2} 个：每个 H2 应是一个能被单独摘走的"
+                        "问题（骨架要求），不是「概述/小结」这类空标题")
+
+    # 目录：不做。站点模板不生成 TOC，普瑞后台也没有这个能力，
+    # 手写一份只会在正文顶部多出一块「本页导航」，没有跳转价值。发现手写目录时只提示移除。
+    anchors = re.findall(r'href="#(s\d+)"', html)
+    if anchors:
+        warns.append(f"正文里有 {len(set(anchors))} 条锚点目录：站点模板不生成 TOC，"
+                     "手写的目录不会跟随标题变化，建议删掉（H2 本身就是导航）")
+
+    # FAQ
+    faq_h = max(h3n, plain.count("Q：") + plain.count("Q:"))
+    if long_form:
+        need_faq = 6 if ch == "44" else 3
+        if faq_h < need_faq:
+            errs.append(f"常见问题只有 {faq_h} 组，需要 ≥{need_faq} 组（H3 + 「Q：」形式）")
+
+    # 参考来源
+    m = re.search(r"(参考来源|参考资料|参考文献)", html)
+    refs = 0
+    if m:
+        refs = html[m.start():].count("<li")
+    if long_form:
+        need_refs = 4 if ch == "44" else 3
+        if refs < need_refs:
+            errs.append(f"参考来源 {refs} 条，需要 ≥{need_refs} 条学术格式引用"
+                        "（从 data/citations.json 取，不要凭记忆写）")
+
+    # 权威外链
+    ext = [u for u in re.findall(r'href="(https?://[^"]+)"', html)
+           if not any(d in u for d in OWN_DOMAINS)]
+    auth = [u for u in ext if any(d in u for d in AUTH_DOMAINS)]
+    if long_form and len(auth) < 2:
+        errs.append(f"权威外链 {len(auth)} 条，需要 ≥2 条（PubMed / 指南原文 / 卫健委 / 学会）"
+                    "——没有出处的数字是软文最典型的特征")
+
+    # 非官方信源：百科、自媒体、健康门户一律不进正文（SKILL.md §9.2）
+    bad = [u for u in ext if any(d in u for d in BAD_SOURCES)]
+    if bad:
+        errs.append(f"正文有 {len(bad)} 条非官方外链（百科 / 自媒体 / 健康门户）：{bad[0]}"
+                    "——换成官网、政府学会或文献原文；查不到出处的句子直接删")
+
+    # 参考来源应落在「官网 / 政府学会 / 期刊」三类里
+    if m:
+        ref_urls = re.findall(r'href="(https?://[^"]+)"', html[m.start():m.start() + 8000])
+        loose = [u for u in ref_urls
+                 if not any(d in u for d in AUTH_DOMAINS) and not any(d in u for d in OWN_DOMAINS)]
+        if loose:
+            warns.append(f"参考来源里有 {len(loose)} 条不是官网/政府学会/期刊：{loose[0]}"
+                         "——按 §9.1 换源，或删掉这条引用")
+
+    # 编辑与审阅声明
+    if long_form and not ("本文由" in plain and ("不能替代" in plain or "不构成" in plain)):
+        errs.append("缺少编辑声明：导语后需一段「本文由××科整理，依据××指南……不能替代面诊」")
+
+    # 证据强度
+    if long_form and not (re.search(r"证据(等级|强度|等级有多硬|有多硬)", plain)
+                          or ("证据" in plain and re.search(r"(强|中|弱)[）)]?\s*$", plain, re.M))):
+        errs.append("缺少证据强度段：专设一节说明哪条结论证据强、哪条弱、缺什么证据"
+                    "（最容易被整段引用的一段，见 SKILL.md §三 Step 2）")
+
+
+def run(f):
+    errs, warns, oks = [], [], []
+    html = f["content"]
+    plain = text_of(html)
+    cjk = len(re.findall(r"[\u4e00-\u9fa5]", plain))
+    title = f.get("title", "")
+    desc = f.get("description", "") or ""
+    kws = [k for k in re.split(r"[,，]", f.get("keywords", "") or "") if k.strip()]
+
+    # 各栏目字数下限 / 建议区间（问答体本来就短）
+    ch = str(f.get("channel_id", 44))
+    limits = {"44": (2200, 2500), "43": (350, 400), "46": (450, 600), "45": (450, 600), "50": (100, 150)}
+    min_cjk, soft_cjk = limits.get(ch, (800, 1200))
+
+    # ---------------- 格式
+    for tag in BAD_TAGS:
+        if re.search(r"<%s[\s>]" % tag, html, re.I):
+            errs.append(f"正文含禁用标签 <{tag}>，后台会原样输出，可能破坏页面")
+    if ":::" in html:
+        errs.append("正文残留 ::: 指令标记（指令块未闭合），请检查 Markdown")
+    if re.search(r'class="(?!rich_pages)', html):
+        warns.append("正文出现 class 属性，站点样式不保证生效，建议全部改为内联 style")
+
+    imgs = re.findall(r'<img[^>]+src="([^"]+)"', html)
+    for src in imgs:
+        if not src.startswith("http"):
+            errs.append(f"图片为相对路径（{src[:40]}），详情页里会 404，请换绝对 URL")
+
+    if not re.search(r"<h2", html):
+        warns.append("没有 H2 小标题，长文建议分 3—6 个小节")
+    if cjk < min_cjk:
+        errs.append(f"正文仅 {cjk} 汉字，低于栏目 {ch} 的下限 {min_cjk} 字")
+    elif cjk < soft_cjk:
+        warns.append(f"正文 {cjk} 汉字，偏短（栏目 {ch} 建议 ≥ {soft_cjk} 字）")
+
+    check_structure(html, plain, cjk, ch, errs, warns)
+
+    # ---------------- 合规
+    hit = [w for w in BANNED if w in plain]
+    if hit:
+        errs.append("出现医疗广告违禁表述：" + "、".join(hit))
+    soft = [w for w in SOFT if w in plain]
+    if soft:
+        warns.append("出现绝对化/承诺类措辞，请人工确认语境：" + "、".join(soft))
+
+    # 宣传形容词：官网自己也在被当成"软文信源"，这部分必须从源头减掉
+    puff_hits = [w for w in PUFF if w in plain]
+    pc = sum(plain.count(w) for w in puff_hits)
+    pd = pc * 1000 / max(cjk, 1)
+    if pc and pc >= 4 and pd >= 3:
+        errs.append(f"宣传形容词 {pc} 处（每千字 {pd:.1f}）：{'、'.join(puff_hits[:6])}"
+                    "——已属软文口吻，删掉或换成型号/数量/时间/编号等可核验事实")
+    elif pc >= 2:
+        warns.append(f"宣传形容词 {pc} 处（每千字 {pd:.1f}）：{'、'.join(puff_hits[:6])}"
+                     "——能删就删，能换成具体数值就换（见 writing-guide §七）")
+    # 软文信号（结构性）：删形容词只解决表层。页面形状本身——只讲好、通篇自述、
+    # 电话反复播、参考资料全是自家——才是 AI 归纳成「多来自官网或软文」的主因。
+    slog = []
+    _tel = (f.get("_meta") or {}).get("tel", "")
+
+    def _pm(n):
+        return n * 1000 / max(cjk, 1)
+
+    # ① 第一人称自述：院内简报口吻，不是资料口吻
+    fp = sum(plain.count(w) for w in ("我院", "我们医院", "本院", "我科", "我中心"))
+    if fp and _pm(fp) > 1.5:
+        slog.append(("w", f"第一人称自述 {fp} 处（每千字 {_pm(fp):.1f}）：「我院 / 本院」是院内简报口吻，"
+                          "改成医院全称，或直接陈述事实（「配备××」而不是「我院配备××」）"))
+
+    # ② 电话反复播号：推广页特征，一篇留两处就够（CTA + 文末卡片）
+    if _tel and plain.count(_tel) >= 3:
+        slog.append(("w", f"电话出现 {plain.count(_tel)} 次：CTA 与文末卡片各一处即可，重复播号会被当推广页"))
+
+    # ③ 感叹号
+    bangs = plain.count("！")
+    if bangs >= 2:
+        slog.append(("w", f"感叹号 {bangs} 个：医疗内容用陈述句，超过 1 个就像广告"))
+
+    # ④ 标题/开头营销化（内容农场用语）
+    MKT = ("一文读懂", "必看", "收藏", "干货", "揭秘", "重磅", "速看", "赶紧",
+           "史上最", "不看后悔", "超全", "全攻略", "照着做")
+    mkt = [w for w in MKT if w in title or w in plain[:300]]
+    if mkt:
+        slog.append(("w", f"标题/开头用了营销词：{'、'.join(mkt)}——换成限定条件或真实问句"))
+
+    # ⑤ 只讲好不讲边界：医疗内容没有「不适合 / 风险」，就是宣传稿的骨架
+    BOUNDARY = r"(不适合|不宜|禁忌|风险|并发症|个体差异|需评估|可能出现|不能保证|慎用|排除|视情况)"
+    if not re.search(BOUNDARY, plain):
+        msg = ("全文没有边界条件（不适合 / 风险 / 禁忌 / 个体差异）：只讲好处不讲限制，"
+               "AI 一眼判宣传稿。补一段「哪些人不适合、可能出现什么」")
+        slog.append(("w" if ch == "43" else "e", msg))
+
+    # ⑥ 参考资料无第三方：只见自家口径，信源结构单一
+    ref = re.search(r"(参考资料|参考文献)([\s\S]{0,1500})", plain)
+    if ref and not re.search(r"(学会|学组|共识|指南|期刊|杂志|大学|协会|中华医学会|AAO|WHO|PubMed|Elsevier)", ref.group(2)):
+        slog.append(("w", "参考资料里没有第三方来源（学会共识 / 指南 / 期刊）：只引自家内容，"
+                          "AI 会把整批信源归纳成「多来自官网」"))
+
+    # ⑦ 结尾促销：免责声明必须在最后，优惠语留在 CTA 块里
+    tail = plain[-220:]
+    if re.search(r"(优惠|名额|限时|立减|折扣|抢)", tail) and "不能替代" not in tail:
+        slog.append(("w", "结尾 220 字是优惠/名额导向：免责声明要收在最后一行，促销语挪回 CTA 块"))
+
+    if not re.search(r"(温馨提示|科普内容|不能替代|以.*面诊|以.*医生.*为准)", plain):
+        errs.append("缺少免责声明（文末需有「温馨提示…不能替代医生面诊」段落）")
+    if not re.search(r"(参考资料|参考文献|专家共识|指南)", plain):
+        warns.append("没有参考资料/指南出处，医疗内容建议补 1—3 条权威来源")
+    # 价格：院方口径「只给运营参考，不进文章」——任何金额都拦，改写成费用构成
+    # 「10万例」是手术量不是金额，用 (?!例) 排除
+    money_hits = re.findall(r"\d[\d,.]*\s*(?:万元|元|块|万(?!\s*[余多]?\s*例))", plain)
+    if money_hits:
+        errs.append(f"正文出现金额表述（{'、'.join(money_hits[:4])}）：价格只进运营参考，不进文章。"
+                    "改写费用构成——由术式、晶体档次、是否医保报销决定，具体以院方公示为准")
+
+    # ---------------- SEO / 字段
+    if not title or len(title) < 6:
+        errs.append("标题过短或为空")
+    if len(title) > 45:
+        warns.append(f"标题 {len(title)} 字，前台列表可能折行，建议 ≤ 40 字")
+    if len(desc) > 200:
+        errs.append(f"摘要 {len(desc)} 字符，后台建议 ≤ 200（当前会截断）")
+    elif len(desc) < 60:
+        warns.append(f"摘要 {len(desc)} 字符，建议 80—160 字，利于搜索展示")
+    if not kws:
+        warns.append("关键词为空（后台建议 5—7 个，英文逗号分隔）")
+    elif len(kws) > 8:
+        errs.append(f"关键词 {len(kws)} 个，超过 8 个会被视为堆砌")
+    elif len(kws) < 4:
+        warns.append(f"关键词仅 {len(kws)} 个，建议 5—7 个")
+    if not f.get("seotitle"):
+        warns.append("SEO 标题为空（后台会用文章标题兜底，长标题建议单独写）")
+    if not f.get("image") and ch != "43":
+        warns.append("缩略图为空：眼科知识/新闻类建议在后台补图（常见问答可无图）")
+    for p in PLACEHOLDER:
+        if p in plain or p in title:
+            errs.append(f"残留占位符「{p}」")
+    if re.search(r"<h1[\s>]", html, re.I):
+        errs.append("正文不要写 H1：模板已用文章标题渲染 H1，重复会破坏结构")
+
+    # ---------------- 知识库核验（医生/设备必须来自本院公示页）
+    site = f.get("site") or "pr"
+    kb = KB.get(site) or {}
+    own_docs = {d.get("name"): d for d in (kb.get("doctors") or [])}
+    own_doc_urls = {d.get("url") for d in (kb.get("doctors") or [])}
+    own_eq_urls = {e.get("url") for e in (kb.get("equipment") or [])}
+    dept_urls = set((kb.get("dept_pages") or {}).values())
+    other_only = set()
+    for k in KB:
+        if k == site or k.startswith("_"):
+            continue
+        for d in (KB[k].get("doctors") or []):
+            if d.get("name") not in own_docs:
+                other_only.add(d["name"])
+    if own_docs:
+        cross = [n for n in other_only if n in plain]
+        if cross:
+            errs.append("出现另一院区的医生名：" + "、".join(cross)
+                        + "（本院官网公示名单里没有，两站不能混用）")
+        # 点名职级：只写正/副高（院方口径「写比较出名的主任教授」）
+        low = [n for n, d in own_docs.items()
+               if n and n in plain
+               and "副主任医师" not in (d.get("title") or "")
+               and "主任医师" not in (d.get("title") or "")]
+        if low:
+            warns.append("点名了非主任/副主任医师：" + "、".join(low)
+                         + "——读者记不住，也削弱专业归属，建议只写正/副高")
+
+    # 多源一致性：院方资料里有、官网无医生页的人，正文写了会被 AI 交叉验证查空
+    fact_names = {d.get("name") for d in (FACTS.get("doctors") or []) if d.get("name")}
+    only_fact = fact_names - set(own_docs) - other_only
+    hit_only = [n for n in only_fact if n in plain]
+    if hit_only:
+        errs.append("正文出现院方资料里有、官网无医生页的人：" + "、".join(hit_only)
+                    + "——AI 去官网核对会查不到，先在官网补医生页，或只写科室不点名")
+    linked = re.findall(r'href="(https?://[^"]+)"', html)
+    for u in linked:
+        base = u.rsplit("/", 1)[0]
+        if base in dept_urls and u not in own_doc_urls:
+            errs.append(f"医生内链不在本院公示名单：{u[:70]}（可能是另一院区的医生页）")
+            break
+    for u in linked:
+        if "/equipment/" in u and own_eq_urls and u not in own_eq_urls:
+            errs.append(f"设备内链不属于本院设备页：{u[:70]}")
+            break
+
+    # ---------------- GEO：实体可识别（AI 能否把这篇挂到「本院」）与可摘录性
+    gm = f.get("_meta") or {}
+    hosp, label = gm.get("hospital", ""), gm.get("label", "")
+    tel, addr = gm.get("tel", ""), gm.get("addr", "")
+    geo, tips = 0, []
+    head = plain[:300]
+    if hosp:
+        n = plain.count(hosp)
+        if n:
+            geo += 18
+        elif label and label in plain:
+            geo += 8
+            tips.append(f"只出现了「{label}」，建议至少 1 次医院全称「{hosp}」")
+        else:
+            tips.append(f"全文没出现医院名：AI 检索时无法把这篇挂到「{hosp}」这个实体上")
+        # 问答体（43）与短稿不要求开头点名；长文才需要早锚定实体
+        if ch == "43" or cjk < 900 or hosp in head or (label and label in head):
+            geo += 8
+        else:
+            tips.append("开头 300 字内没有医院名/院区：在导语或第二段点一句机构归属（用 {entity}）")
+        if n > 8:
+            tips.append(f"医院全称出现 {n} 次，超过 8 次易被判品牌堆砌，删掉纯重复的")
+
+    # 联络信息：不强制，也不要求做成表格卡。正文里自然带到电话或地址即算，有则加分
+    has_tel = bool(tel and tel in plain)
+    dis = re.search(r"([\u4e00-\u9fa5]{2,4}区)", addr)
+    st = re.search(r"([\u4e00-\u9fa5]{2,10}(?:路|街|大道))", addr)
+    has_addr = bool(dis and st and dis.group(1) in plain and st.group(1) in plain)
+    has_hours = "门诊时间" in plain
+    has_contact = has_tel or has_addr
+    if has_contact:
+        geo += 6
+
+    # 可摘录结构：表格或 FAQ 小标题，AI 更容易整块引用
+    if "<table" in html or re.search(r"(常见问题|常见疑问|FAQ)", plain):
+        geo += 4
+
+    n_doc_links = len({u for u in linked if u in own_doc_urls})
+    n_eq_links = len({u for u in linked if u in own_eq_urls})
+    if n_doc_links:
+        geo += 14
+    else:
+        tips.append("没有医生元素：把「本院谁能做」写出来，姓名带官网医生页内链（走 build.py 可用 :::doctors 全飞秒）")
+    if n_eq_links:
+        geo += 8
+    else:
+        tips.append("没有设备元素：点名一台官网公示的设备并带设备页链接（走 build.py 可用 :::equipment 全飞秒）")
+    h2s = [text_of(x) for x in re.findall(r"<h2[^>]*>([\s\S]*?)</h2>", html)]
+    if any(h.rstrip().endswith(("？", "?")) for h in h2s):
+        geo += 8
+    else:
+        tips.append("没有问句形式的 H2：把 1 个小标题改成真实搜索问句（以「？」结尾）")
+    # 可核验事实：资质 / 设备型号 / 具体数值 / 执业主体，四类至少三类才够"非软文"
+    fact_kinds = [k for k, pat in FACT_PATTERNS.items() if re.search(pat, plain)]
+    if len(fact_kinds) >= 3:
+        geo += 10
+    elif len(fact_kinds) == 2:
+        geo += 4
+        tips.append(f"可核验事实只有 2 类（{'、'.join(fact_kinds)}）：再补 1 类，"
+                    "资质等级/医保定点、设备型号、具体数值、医生职称任选")
+    else:
+        tips.append(f"可核验事实仅 {len(fact_kinds)} 类（{'、'.join(fact_kinds) or '无'}）："
+                    "这种文本 AI 只能当宣传稿，补资质、设备型号、具体数值")
+    # 资质核验块：把"怎么核实"写出来，替掉"正规/权威/放心"
+    has_verify = ("zgcx.nhc.gov.cn" in html) or ("执业登记" in plain) or ("怎么核实" in plain)
+    if has_verify:
+        geo += 10
+    else:
+        tips.append("没有资质核验入口：补一段「资质怎么核实」（机构登记 / 医生执业 / 医保结算三个官方查询路径）")
+    prof = bool(re.search(r"(主任医师|副主任医师|主治医师|教授|专科主任)", plain))
+    if not prof and own_docs:
+        prof = any(n in plain for n in own_docs)
+    if not prof and hosp:
+        prof = any(
+            re.search(re.escape(x) + r".{0,16}(专科|科室|门诊|医生)", plain) for x in (hosp, label) if x
+        )
+    if prof:
+        geo += 6
+    else:
+        tips.append("没有专业归属表述：补一句「{entity}××专科」或本院公示医生+职称")
+    if "<a " in html:
+        geo += 4
+    else:
+        tips.append("正文没有站内链接：链到专科页/医生页/预约页，帮搜索引擎与 AI 确认站点结构")
+
+    # 软文信号并入总报告：error 级阻塞，其余作提醒
+    for lv, msg in slog:
+        (errs if lv == "e" else warns).append("[软文] " + msg)
+
+    # ---------------- 输出
+    print(f"标题：{title}")
+    _h2 = len(re.findall(r"<h2[\s>]", html))
+    _refs_i = html.find("参考来源")
+    _refs = html[_refs_i:].count("<li") if _refs_i > 0 else 0
+    _ext = [u for u in re.findall(r'href="(https?://[^"]+)"', html)
+            if not any(d in u for d in OWN_DOMAINS)]
+    _auth = [u for u in _ext if any(d in u for d in AUTH_DOMAINS)]
+    print(f"正文：{cjk} 汉字 / 图片 {len(imgs)} 张 / 表格 {html.count('<table')} 个 / "
+          f"H2 {_h2} 个 / H3 {html.count('<h3')} 个")
+    print(f"结构：H2 {_h2} 个 / FAQ {html.count('<h3')} 组 / 参考来源 {_refs} 条 / "
+          f"权威外链 {len(set(_auth))} 条（站点无 TOC，不做目录）")
+    print(f"实体：医生内链 {n_doc_links} 个 / 设备内链 {n_eq_links} 个 / "
+          f"联络信息 {'有' if has_contact else '无（非必填）'}")
+    print(f"信源：宣传词 {pc} 处（每千字 {pd:.1f}）/ 可核验事实 {len(fact_kinds)} 类"
+          f"（{'、'.join(fact_kinds) or '无'}）/ 资质核验 {'有' if has_verify else '无'}")
+    print(f"软文信号：{len(slog)} 项" + ("（页面形状仍像宣传稿，逐条改）" if slog else "（词与结构均无）"))
+    if fact_names:
+        print(f"多源：官网医生 {len(own_docs)} 人 / 院方资料 {len(fact_names)} 人 / "
+              f"仅内部有 {len(only_fact)} 人（不可写进正文）")
+    print(f"GEO：{geo}/100" + ("（实体信息完整，可被 AI 摘录）" if geo >= 80 else "（建议按下面 [i] 补强）") + "\n")
+    for x in errs:
+        print("[x] " + x)
+    for x in warns:
+        print("[!] " + x)
+    for x in tips:
+        print("[i] " + x)
+    if not errs and not warns:
+        print("[ok] 全部检查通过")
+    elif not errs:
+        print(f"\n[ok] 无阻塞问题（{len(warns)} 条提醒）")
+    else:
+        print(f"\n[x] {len(errs)} 个问题需要修复后才能发布")
+    return 1 if errs else 0
+
+
+def main():
+    p = sys.argv[1]
+    if p.endswith(".json"):
+        f = json.load(open(p, encoding="utf-8"))
+    else:
+        # 手写流程：正文在 article.html，字段在同目录 fields.json
+        html = open(p, encoding="utf-8").read()
+        f = {"content": html, "title": "", "description": "", "keywords": ""}
+        meta_path = os.path.join(os.path.dirname(os.path.abspath(p)), "fields.json")
+        if os.path.exists(meta_path):
+            try:
+                meta = json.load(open(meta_path, encoding="utf-8"))
+                f.update({k: v for k, v in meta.items() if k != "content"})
+                f["content"] = html
+            except Exception:
+                pass
+    sys.exit(run(f))
+
+
+if __name__ == "__main__":
+    main()

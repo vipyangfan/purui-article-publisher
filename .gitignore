@@ -1,0 +1,21 @@
+# 本地凭据，永不上传（发布不走脚本，这里只是兜底）
+config.json
+*.secret
+*.env
+
+# 生成物
+output/
+preview/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
