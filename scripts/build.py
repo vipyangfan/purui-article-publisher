@@ -96,35 +96,35 @@ C = {
 }
 
 S = {
-    "p": f"margin:0 0 18px;font-size:16px;line-height:1.9;color:{C['body']};text-align:justify;",
+    "p": f"margin:0 0 18px;font-size:1.25rem;line-height:1.6;color:{C['body']};text-align:justify;",
     "lead": (
         f"margin:0 0 20px;padding:14px 16px;background:{C['bg_soft']};"
         f"border-left:4px solid {C['main']};border-radius:6px;"
-        f"font-size:16px;line-height:1.9;color:{C['ink']};text-align:justify;"
+        f"font-size:1.25rem;line-height:1.6;color:{C['ink']};text-align:justify;"
     ),
     "h2": (
         f"margin:38px 0 16px;padding:0 0 0 12px;border-left:4px solid {C['main']};"
-        f"font-size:20px;line-height:1.5;font-weight:700;color:{C['ink']};"
+        f"font-size:2rem;line-height:1.2;font-weight:700;color:{C['ink']};"
     ),
     "h3": (
-        f"margin:26px 0 12px;font-size:17px;line-height:1.6;font-weight:700;"
+        f"margin:26px 0 12px;font-size:1.75rem;line-height:1.2;font-weight:700;"
         f"color:{C['main_dark']};"
     ),
-    "h4": f"margin:20px 0 10px;font-size:16px;line-height:1.6;font-weight:700;color:{C['ink']};",
+    "h4": f"margin:20px 0 10px;font-size:1.5rem;line-height:1.3;font-weight:700;color:{C['ink']};",
     # 列表：站点全局 reset 会清掉默认圆点，这里用内联 list-style 强制恢复
     "ul": "margin:0 0 18px;padding:0 0 0 22px;list-style:disc outside;",
     "li": (
         f"margin:0 0 10px;list-style:disc outside;"
-        f"font-size:16px;line-height:1.9;color:{C['body']};text-align:justify;"
+        f"font-size:1.25rem;line-height:1.6;color:{C['body']};text-align:justify;"
     ),
     "ol": "margin:0 0 18px;padding:0 0 0 24px;list-style:decimal outside;",
     "ol_li": (
         f"margin:0 0 10px;list-style:decimal outside;"
-        f"font-size:16px;line-height:1.9;color:{C['body']};text-align:justify;"
+        f"font-size:1.25rem;line-height:1.6;color:{C['body']};text-align:justify;"
     ),
     "table_wrap": "margin:0 0 22px;overflow-x:auto;",
     "table": (
-        f"width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;"
+        f"width:100%;border-collapse:collapse;font-size:1rem;line-height:1.8;"
         f"border:1px solid {C['line']};background:#fff;"
     ),
     "th": (
@@ -135,48 +135,48 @@ S = {
     "tip": (
         f"margin:0 0 22px;padding:14px 16px;background:{C['bg_soft']};"
         f"border:1px solid #D6E8F8;border-left:4px solid {C['main']};border-radius:8px;"
-        f"font-size:15px;line-height:1.85;color:#27485F;"
+        f"font-size:1rem;line-height:1.7;color:#27485F;"
     ),
     "warn": (
         "margin:0 0 22px;padding:14px 16px;background:#FFF8EC;"
         "border:1px solid #FBE3BD;border-left:4px solid #F39800;border-radius:8px;"
-        "font-size:15px;line-height:1.85;color:#7A5218;"
+        "font-size:1rem;line-height:1.7;color:#7A5218;"
     ),
     "quote": (
         f"margin:0 0 22px;padding:12px 16px;background:#F7FAF7;"
-        f"border-left:4px solid {C['accent']};font-size:15px;line-height:1.85;color:#42544A;"
+        f"border-left:4px solid {C['accent']};font-size:1rem;line-height:1.7;color:#42544A;"
     ),
-    "quote_src": "margin:8px 0 0;font-size:13px;color:#7C8C80;text-align:right;",
+    "quote_src": "margin:8px 0 0;font-size:0.875rem;color:#7C8C80;text-align:right;",
     "figure": "margin:0 0 22px;",
     "img": "width:100%;height:auto;display:block;border-radius:12px;",
-    "caption": f"margin:8px 0 0;font-size:13px;line-height:1.6;color:{C['muted']};text-align:center;",
+    "caption": f"margin:8px 0 0;font-size:0.875rem;line-height:1.6;color:{C['muted']};text-align:center;",
     "cta": (
         f"margin:30px 0 24px;padding:20px 18px;border-radius:12px;text-align:center;"
         f"background:linear-gradient(135deg,{C['main']} 0%,#3FA9E8 100%);color:#ffffff;"
     ),
-    "cta_t": "margin:0 0 8px;font-size:17px;font-weight:700;color:#ffffff;line-height:1.6;",
-    "cta_d": "margin:0 0 14px;font-size:14px;line-height:1.7;color:#EAF6FF;",
+    "cta_t": "margin:0 0 8px;font-size:1.5rem;font-weight:700;color:#ffffff;line-height:1.6;",
+    "cta_d": "margin:0 0 14px;font-size:0.875rem;line-height:1.7;color:#EAF6FF;",
     "cta_btn": (
         "display:inline-block;margin:0 6px 6px;padding:9px 20px;border-radius:22px;"
-        "background:#ffffff;color:#0B5C93;font-size:15px;font-weight:700;text-decoration:none;"
+        "background:#ffffff;color:#0B5C93;font-size:1rem;font-weight:700;text-decoration:none;"
     ),
     "faq_q": (
         f"margin:22px 0 8px;padding:0 0 0 10px;border-left:3px solid {C['accent']};"
-        f"font-size:16px;line-height:1.7;font-weight:700;color:{C['ink']};"
+        f"font-size:1.25rem;line-height:1.6;font-weight:700;color:{C['ink']};"
     ),
-    "refs": f"margin:0 0 8px;padding:0 0 0 20px;font-size:14px;line-height:1.8;color:#6B6B6B;",
+    "refs": f"margin:0 0 8px;padding:0 0 0 20px;font-size:0.875rem;line-height:1.8;color:#6B6B6B;",
     "disclaimer": (
         f"margin:26px 0 0;padding-top:14px;border-top:1px solid #E8E8E8;"
-        f"font-size:13px;line-height:1.8;color:{C['muted']};"
+        f"font-size:0.875rem;line-height:1.8;color:{C['muted']};"
     ),
     "hr": f"margin:26px 0;border:0;border-top:1px solid #E8E8E8;height:0;",
     # 院区信息卡（GEO：把「医院—院区—地址—电话—科室」写成机器可摘录的实体块）
     "hosp": "margin:30px 0 24px;border:1px solid #D6E8F8;border-radius:12px;overflow:hidden;background:#ffffff;",
     "hosp_h": (
         f"margin:0;padding:13px 16px;background:{C['bg_soft']};"
-        f"font-size:17px;line-height:1.5;font-weight:700;color:{C['main_dark']};"
+        f"font-size:1.5rem;line-height:1.2;font-weight:700;color:{C['main_dark']};"
     ),
-    "hosp_tb": "width:100%;border-collapse:collapse;font-size:15px;",
+    "hosp_tb": "width:100%;border-collapse:collapse;font-size:1rem;",
     "hosp_k": (
         "width:96px;padding:10px 8px 10px 16px;color:#7C8C9C;font-weight:400;"
         "vertical-align:top;white-space:nowrap;border-top:1px solid #EAF2FA;"
@@ -184,7 +184,7 @@ S = {
     "hosp_v": f"padding:10px 16px 10px 0;color:{C['body']};line-height:1.75;border-top:1px solid #EAF2FA;",
     "hosp_note": (
         f"margin:0;padding:10px 16px 12px;border-top:1px solid #EAF2FA;"
-        f"font-size:14px;line-height:1.75;color:{C['muted']};"
+        f"font-size:0.875rem;line-height:1.75;color:{C['muted']};"
     ),
     # 软信息卡（医生 / 设备 / 能力）：GEO 的「独有事实」块
     "cap": (
@@ -192,22 +192,22 @@ S = {
         "background:#FBFDFF;"
     ),
     "cap_h": (
-        f"margin:0 0 10px;font-size:16px;line-height:1.6;font-weight:700;color:{C['main_dark']};"
+        f"margin:0 0 10px;font-size:1.5rem;line-height:1.3;font-weight:700;color:{C['main_dark']};"
     ),
-    "cap_p": f"margin:0 0 8px;font-size:15px;line-height:1.85;color:{C['body']};text-align:left;",
+    "cap_p": f"margin:0 0 8px;font-size:1rem;line-height:1.7;color:{C['body']};text-align:left;",
     "cap_k": f"color:{C['muted']};margin-right:6px;",
     "cap_name": f"color:{C['main']};font-weight:700;text-decoration:none;margin-right:8px;",
-    "cap_meta": f"color:{C['muted']};font-size:13px;",
+    "cap_meta": f"color:{C['muted']};font-size:0.875rem;",
     "cap_ft": (
         f"margin:10px 0 0;padding-top:8px;border-top:1px dashed #E2EEF8;"
-        f"font-size:13px;line-height:1.75;color:{C['muted']};"
+        f"font-size:0.875rem;line-height:1.75;color:{C['muted']};"
     ),
     # 资质核验块：中性配色，不给"权威/放心"感，只给可自己复核的路径
     "vfy": (
         "margin:0 0 24px;padding:14px 16px;border:1px solid #E5E8EB;border-left:3px solid #B9C0C8;"
         "border-radius:6px;background:#FAFBFC;"
     ),
-    "vfy_h": f"margin:0 0 8px;font-size:15px;line-height:1.6;font-weight:700;color:#45505C;",
+    "vfy_h": f"margin:0 0 8px;font-size:1rem;line-height:1.8;font-weight:700;color:#45505C;",
     "vfy_p": "margin:0 0 6px;font-size:13.5px;line-height:1.8;color:#5A6470;text-align:left;",
     "vfy_a": f"color:{C['main']};text-decoration:none;border-bottom:1px solid {C['main']};",
 }
@@ -896,7 +896,7 @@ def render_boundary(q):
     if recheck:
         tail += f'<br>复查节奏：{esc(recheck)}'
     return (f'<div style="{S["tip"]}"><p style="margin:0 0 8px;font-weight:700;">{title}</p>'
-            f'{body}<p style="margin:8px 0 0;font-size:13px;color:#6B6B6B;">{tail}</p></div>')
+            f'{body}<p style="margin:8px 0 0;font-size:0.875rem;color:#6B6B6B;">{tail}</p></div>')
 
 
 def render_directive(kind, buf):
@@ -1134,7 +1134,7 @@ def render_preview(fields, html_body):
 <style>
   body{{margin:0;background:#F2F5F8;font-family:"PingFang SC","Microsoft YaHei",sans-serif;}}
   .bar{{position:sticky;top:0;z-index:9;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
-       padding:12px 16px;background:#fff;border-bottom:1px solid #E3E8ED;font-size:13px;color:#555;}}
+       padding:12px 16px;background:#fff;border-bottom:1px solid #E3E8ED;font-size:0.875rem;color:#555;}}
   .bar b{{color:#0B5C93;}}
   .bar button{{padding:8px 16px;border:0;border-radius:18px;background:#0081CC;color:#fff;
        font-size:14px;cursor:pointer;}}

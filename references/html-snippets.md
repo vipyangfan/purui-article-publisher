@@ -19,6 +19,47 @@
 
 整篇都要素色就统一去色，别一半带底一半不带：颜色不承担信息，去掉后靠字号、加粗、表格线撑层级。后台若把 `background` 之类过滤了，直接交素色版，不要为保住颜色换写法。
 
+## 0. 字号一律写 rem，不写 px（2026-12 实测）
+
+站点正文容器 `.zlxm-cont2-text` 的 `font-size` 是 **`1.25rem`**，而 `html` 的根字号是**视口宽度的百分比**：
+
+```css
+body, html { font-size: 0.8333333333vw; }                                  /* >1366px */
+@media (min-width:1024px) and (max-width:1366px) { body,html{ font-size:1vw } }
+@media (min-width:767px)  and (max-width:1024px) { body,html{ font-size:1.1111111111vw } }
+@media (max-width:767px)  { body,html{ font-size:14px } }
+```
+
+所以同一段文字，窗口越宽字越大：1920 屏 1rem=16px，1440 屏 1rem=12px，1280 屏 1rem=12.8px。
+
+**钉死 px 的后果**（屈光页实测，对照白内障页）：
+
+| 元素 | 白内障页（继承站点）1920 | 屈光页（内联 px） | 差 |
+|---|---|---|---|
+| H2 | 32px | 22px | −31% |
+| H3 | 28px | 18px | −36% |
+| H4 医生名 | 24px | 16px | −33% |
+| 正文 p | 20px | 16px | −20% |
+| 表格 td | 16px | 15px | −6% |
+
+1440 屏差距缩到 2—3px，1280 屏几乎持平——所以小屏预览看不出来，一到宽屏就「整页字小一号」。
+
+**写法**（2026-12 起所有稿件、`build.py` 与本文片段统一）：
+
+| 元素 | font-size | line-height |
+|---|---|---|
+| 正文 p / li | `1.25rem` | `1.6` |
+| H2 章节 | `2rem` | `1.2` |
+| H3 小节 | `1.75rem` | `1.2` |
+| H4 医生名 / 条目标题 | `1.5rem` | `1.2` |
+| 表格 td / th | `1rem` | `2` |
+| 提示块 / 引用 | `1rem` | `1.7` |
+| 图注 / 来源 / 免责小字 | `0.8125rem`—`0.875rem` | `1.6` |
+
+这样在任何窗口宽度下都与白内障、斜弱视等老科室页逐像素对齐（实测 1920 / 1440 / 1280 三档全一致）。
+
+**唯一例外**：`<span>` 里的极小注脚（如「※ 数据来源…」）可以用 `0.8125rem`，仍不写 px。
+
 ---
 
 ## 0. 拼装顺序（照这个来，不要自由排序）
@@ -43,21 +84,21 @@
 ## 1. 导语（文章第一段）
 
 ```html
-<p style="margin:0 0 20px;padding:14px 16px;background:#F4F9FF;border-left:4px solid #0081CC;border-radius:6px;font-size:16px;line-height:1.9;color:#1B2733;text-align:justify;">……（一到两句，直接回答标题里的问题；不要以「先给结论」起头，那四个字是模板痕迹）</p>
+<p style="margin:0 0 20px;padding:14px 16px;background:#F4F9FF;border-left:4px solid #0081CC;border-radius:6px;font-size:1.25rem;line-height:1.6;color:#1B2733;text-align:justify;">……（一到两句，直接回答标题里的问题；不要以「先给结论」起头，那四个字是模板痕迹）</p>
 ```
 
 ## 2. 正文段落
 
 ```html
-<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#3D3D3D;text-align:justify;">段落内容。</p>
+<p style="margin:0 0 18px;font-size:1.25rem;line-height:1.6;color:#3D3D3D;text-align:justify;">段落内容。</p>
 ```
 
 ## 3. 小标题
 
 ```html
-<h2 style="margin:38px 0 16px;padding:0 0 0 12px;border-left:4px solid #0081CC;font-size:20px;line-height:1.5;font-weight:700;color:#1B2733;">一、小标题</h2>
+<h2 style="margin:38px 0 16px;padding:0 0 0 12px;border-left:4px solid #0081CC;font-size:2rem;line-height:1.2;font-weight:700;color:#1B2733;">一、小标题</h2>
 
-<h3 style="margin:26px 0 12px;font-size:17px;line-height:1.6;font-weight:700;color:#0B5C93;">次级小标题</h3>
+<h3 style="margin:26px 0 12px;font-size:1.75rem;line-height:1.2;font-weight:700;color:#0B5C93;">次级小标题</h3>
 ```
 
 **不要写 `<h1>`**：模板已用文章标题渲染 H1，正文再写会破坏结构。
@@ -66,12 +107,12 @@
 
 ```html
 <ul style="margin:0 0 18px;padding:0 0 0 22px;list-style:disc outside;">
-  <li style="margin:0 0 10px;list-style:disc outside;font-size:16px;line-height:1.9;color:#3D3D3D;text-align:justify;">条目一；</li>
-  <li style="margin:0 0 10px;list-style:disc outside;font-size:16px;line-height:1.9;color:#3D3D3D;text-align:justify;">条目二。</li>
+  <li style="margin:0 0 10px;list-style:disc outside;font-size:1.25rem;line-height:1.6;color:#3D3D3D;text-align:justify;">条目一；</li>
+  <li style="margin:0 0 10px;list-style:disc outside;font-size:1.25rem;line-height:1.6;color:#3D3D3D;text-align:justify;">条目二。</li>
 </ul>
 
 <ol style="margin:0 0 18px;padding:0 0 0 24px;list-style:decimal outside;">
-  <li style="margin:0 0 10px;list-style:decimal outside;font-size:16px;line-height:1.9;color:#3D3D3D;text-align:justify;">第一步；</li>
+  <li style="margin:0 0 10px;list-style:decimal outside;font-size:1.25rem;line-height:1.6;color:#3D3D3D;text-align:justify;">第一步；</li>
 </ol>
 ```
 
@@ -81,7 +122,7 @@
 
 ```html
 <div style="margin:0 0 22px;overflow-x:auto;">
-<table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;border:1px solid #DDE7F0;background:#fff;">
+<table style="width:100%;border-collapse:collapse;font-size:1rem;line-height:1.8;border:1px solid #DDE7F0;background:#fff;">
   <thead>
     <tr>
       <th style="padding:10px 12px;background:#EAF4FC;color:#0B5C93;font-weight:700;text-align:left;border:1px solid #DDE7F0;white-space:nowrap;">对比维度</th>
@@ -107,7 +148,7 @@
 结论句（浅蓝）：
 
 ```html
-<div style="margin:0 0 22px;padding:14px 16px;background:#F4F9FF;border:1px solid #D6E8F8;border-left:4px solid #0081CC;border-radius:8px;font-size:15px;line-height:1.85;color:#27485F;">
+<div style="margin:0 0 22px;padding:14px 16px;background:#F4F9FF;border:1px solid #D6E8F8;border-left:4px solid #0081CC;border-radius:8px;font-size:1rem;line-height:1.7;color:#27485F;">
   <p style="margin:0 0 8px;font-weight:700;">一句话记住</p>
   <p style="margin:0 0 8px;">内容。</p>
 </div>
@@ -116,7 +157,7 @@
 注意/禁忌（浅橙）：
 
 ```html
-<div style="margin:0 0 22px;padding:14px 16px;background:#FFF8EC;border:1px solid #FBE3BD;border-left:4px solid #F39800;border-radius:8px;font-size:15px;line-height:1.85;color:#6B4A12;">
+<div style="margin:0 0 22px;padding:14px 16px;background:#FFF8EC;border:1px solid #FBE3BD;border-left:4px solid #F39800;border-radius:8px;font-size:1rem;line-height:1.7;color:#6B4A12;">
   <p style="margin:0 0 8px;font-weight:700;">这些情况建议尽快就诊</p>
   <p style="margin:0 0 8px;">内容。</p>
 </div>
@@ -127,12 +168,12 @@
 替代「只讲好」的那一段，AI 自己从 `data/hospital-facts.json` 的 `diseases[].contraindication` 取，写 3—5 条。
 
 ```html
-<div style="margin:0 0 22px;padding:14px 16px;background:#F4F9FF;border:1px solid #D6E8F8;border-left:4px solid #0081CC;border-radius:8px;font-size:15px;line-height:1.85;color:#27485F;">
+<div style="margin:0 0 22px;padding:14px 16px;background:#F4F9FF;border:1px solid #D6E8F8;border-left:4px solid #0081CC;border-radius:8px;font-size:1rem;line-height:1.7;color:#27485F;">
   <p style="margin:0 0 8px;font-weight:700;">全飞秒：术前筛查常见的排除项</p>
   <p style="margin:0 0 6px;">· 眼部活动性炎症</p>
   <p style="margin:0 0 6px;">· 已确诊的圆锥角膜</p>
   <p style="margin:0 0 6px;">· 重度干眼</p>
-  <p style="margin:8px 0 0;font-size:13px;color:#6B6B6B;">以上为常见排除项，能否手术须以到院检查结果与医生评估为准。<br>复查节奏：术后 1 天、1 周、1 个月、3 个月。</p>
+  <p style="margin:8px 0 0;font-size:0.8125rem;color:#6B6B6B;">以上为常见排除项，能否手术须以到院检查结果与医生评估为准。<br>复查节奏：术后 1 天、1 周、1 个月、3 个月。</p>
 </div>
 ```
 
@@ -144,18 +185,18 @@
 
 ```html
 <div style="margin:32px 0;padding:22px 20px;background:linear-gradient(135deg,#0081CC 0%,#0B5C93 100%);border-radius:10px;text-align:center;">
-  <p style="margin:0 0 8px;font-size:18px;font-weight:700;color:#fff;">不确定自己适合哪种？先做一次完整评估</p>
-  <p style="margin:0 0 16px;font-size:14px;line-height:1.8;color:#E8F4FF;">能否手术、选哪种方式，取决于检查数据。</p>
-  <a href="https://www.pr020.com/registration" style="display:inline-block;margin:4px 6px;padding:10px 22px;background:#fff;color:#0081CC;font-size:15px;font-weight:700;text-decoration:none;border-radius:6px;" target="_blank" rel="noopener">在线预约</a>
-  <a href="tel:020-22880539" style="display:inline-block;margin:4px 6px;padding:10px 22px;background:#fff;color:#0081CC;font-size:15px;font-weight:700;text-decoration:none;border-radius:6px;">电话咨询 020-22880539</a>
+  <p style="margin:0 0 8px;font-size:1.5rem;font-weight:700;color:#fff;">不确定自己适合哪种？先做一次完整评估</p>
+  <p style="margin:0 0 16px;font-size:0.875rem;line-height:1.8;color:#E8F4FF;">能否手术、选哪种方式，取决于检查数据。</p>
+  <a href="https://www.pr020.com/registration" style="display:inline-block;margin:4px 6px;padding:10px 22px;background:#fff;color:#0081CC;font-size:1rem;font-weight:700;text-decoration:none;border-radius:6px;" target="_blank" rel="noopener">在线预约</a>
+  <a href="tel:020-22880539" style="display:inline-block;margin:4px 6px;padding:10px 22px;background:#fff;color:#0081CC;font-size:1rem;font-weight:700;text-decoration:none;border-radius:6px;">电话咨询 020-22880539</a>
 </div>
 ```
 
 ## 9. FAQ
 
 ```html
-<h3 style="margin:28px 0 10px;padding:0 0 0 10px;border-left:3px solid #6FBA2C;font-size:17px;line-height:1.6;font-weight:700;color:#1B2733;">全飞秒一定比半飞秒好吗？</h3>
-<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#3D3D3D;text-align:justify;">不是。两者是不同技术路径……</p>
+<h3 style="margin:28px 0 10px;padding:0 0 0 10px;border-left:3px solid #6FBA2C;font-size:1.75rem;line-height:1.2;font-weight:700;color:#1B2733;">全飞秒一定比半飞秒好吗？</h3>
+<p style="margin:0 0 18px;font-size:1.25rem;line-height:1.6;color:#3D3D3D;text-align:justify;">不是。两者是不同技术路径……</p>
 ```
 
 问题必须是真的会被搜索的问句，不要自造。
@@ -167,7 +208,7 @@
 只有这三类稿子需要「怎么到院」：就诊指引、活动/义诊通知、新开专科或门诊时间调整。写法是一句话，不列表：
 
 ```html
-<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#3D3D3D;text-align:justify;">需要现场评估的，可在门诊时间（上午 08:00—12:00、下午 13:30—17:30，无节假日）到番禺院区，地址是番禺区东环街东艺路 137 号；术前检查与手术排期可先致电 020-22880539 咨询。</p>
+<p style="margin:0 0 18px;font-size:1.25rem;line-height:1.6;color:#3D3D3D;text-align:justify;">需要现场评估的，可在门诊时间（上午 08:00—12:00、下午 13:30—17:30，无节假日）到番禺院区，地址是番禺区东环街东艺路 137 号；术前检查与手术排期可先致电 020-22880539 咨询。</p>
 ```
 
 越秀院区换成：越秀区侨光路 8 号华侨大厦 B 座，020-83299988，上午 08:30—12:00 / 下午 14:00—17:30。
@@ -179,7 +220,7 @@
 替代「正规 / 权威 / 放心」，给读者能自己查的入口。三个入口都要带可点链接（已实测 200），不要只写名称。
 
 ```html
-<div style="margin:0 0 22px;padding:14px 16px;background:#FAFAFA;border-left:3px solid #C9C9C9;border-radius:4px;font-size:14px;line-height:1.9;color:#5A5A5A;">
+<div style="margin:0 0 22px;padding:14px 16px;background:#FAFAFA;border-left:3px solid #C9C9C9;border-radius:4px;font-size:0.875rem;line-height:1.9;color:#5A5A5A;">
   <p style="margin:0 0 8px;font-weight:700;color:#3D3D3D;">资质怎么核实</p>
   <p style="margin:0 0 6px;">· 机构登记（名称、地址、诊疗科目）：国家卫生健康委官网「医院执业登记」查询，<a href="https://zgcx.nhc.gov.cn/unit" style="color:#0081CC;text-decoration:none;" target="_blank" rel="noopener">zgcx.nhc.gov.cn/unit</a></p>
   <p style="margin:0 0 6px;">· 医生执业地点与范围：同站「执业医师」查询，<a href="https://zgcx.nhc.gov.cn/doctor" style="color:#0081CC;text-decoration:none;" target="_blank" rel="noopener">zgcx.nhc.gov.cn/doctor</a>，可按姓名核对文中医生</p>
@@ -193,11 +234,11 @@
 
 ```html
 <div style="margin:0 0 22px;padding:16px;background:#FAFCFF;border:1px solid #DDE7F0;border-radius:8px;">
-  <p style="margin:0 0 12px;font-size:16px;"><a href="https://www.pr020.com/Refractive-Surgery/19" style="color:#0081CC;font-weight:700;text-decoration:none;" target="_blank" rel="noopener">刘泉</a><span style="margin-left:8px;font-size:13px;color:#8A8A8A;">院长/主任医师/教授</span></p>
-  <p style="margin:0 0 8px;font-size:14px;line-height:1.8;color:#3D3D3D;"><span style="display:inline-block;min-width:64px;color:#8A8A8A;">科室</span>屈光手术专科</p>
-  <p style="margin:0 0 8px;font-size:14px;line-height:1.8;color:#3D3D3D;"><span style="display:inline-block;min-width:64px;color:#8A8A8A;">原任</span>中山大学中山眼科中心屈光手术治疗中心原主任</p>
-  <p style="margin:0 0 8px;font-size:14px;line-height:1.8;color:#3D3D3D;"><span style="display:inline-block;min-width:64px;color:#8A8A8A;">学术任职</span>中国全飞秒技术专家协作组副组长；中国ICL手术核心专家组成员</p>
-  <p style="margin:12px 0 0;padding-top:10px;border-top:1px solid #EAF0F6;font-size:12px;line-height:1.8;color:#8A8A8A;">职称与任职据医院公示资料整理，出诊以当日排班为准。</p>
+  <p style="margin:0 0 12px;font-size:1.25rem;"><a href="https://www.pr020.com/Refractive-Surgery/19" style="color:#0081CC;font-weight:700;text-decoration:none;" target="_blank" rel="noopener">刘泉</a><span style="margin-left:8px;font-size:0.8125rem;color:#8A8A8A;">院长/主任医师/教授</span></p>
+  <p style="margin:0 0 8px;font-size:0.875rem;line-height:1.8;color:#3D3D3D;"><span style="display:inline-block;min-width:64px;color:#8A8A8A;">科室</span>屈光手术专科</p>
+  <p style="margin:0 0 8px;font-size:0.875rem;line-height:1.8;color:#3D3D3D;"><span style="display:inline-block;min-width:64px;color:#8A8A8A;">原任</span>中山大学中山眼科中心屈光手术治疗中心原主任</p>
+  <p style="margin:0 0 8px;font-size:0.875rem;line-height:1.8;color:#3D3D3D;"><span style="display:inline-block;min-width:64px;color:#8A8A8A;">学术任职</span>中国全飞秒技术专家协作组副组长；中国ICL手术核心专家组成员</p>
+  <p style="margin:12px 0 0;padding-top:10px;border-top:1px solid #EAF0F6;font-size:0.75rem;line-height:1.8;color:#8A8A8A;">职称与任职据医院公示资料整理，出诊以当日排班为准。</p>
 </div>
 ```
 
@@ -208,10 +249,10 @@
 ≥ 4 条，全部从 `data/citations.json` 取。每条：**作者. 标题. 期刊. 年份.** + PMID 或原文链接。
 
 ```html
-<h2 style="margin:38px 0 16px;padding:0 0 0 12px;border-left:4px solid #0081CC;font-size:20px;line-height:1.5;font-weight:700;color:#1B2733;">参考来源</h2>
+<h2 style="margin:38px 0 16px;padding:0 0 0 12px;border-left:4px solid #0081CC;font-size:2rem;line-height:1.2;font-weight:700;color:#1B2733;">参考来源</h2>
 <ul style="margin:0 0 18px;padding:0 0 0 20px;list-style:none;">
-  <li style="margin:0 0 10px;padding:0 0 0 20px;font-size:14px;line-height:1.8;color:#6B6B6B;">Lawrence D, Fedorowicz Z, van Zuuren EJ. Day care versus in-patient surgery for age-related cataract. <em>Cochrane Database Syst Rev.</em> 2015;(11):CD004242. <a href="https://pubmed.ncbi.nlm.nih.gov/26524611/" style="color:#0081CC;text-decoration:none;" target="_blank" rel="noopener">PMID 26524611</a></li>
-  <li style="margin:0 0 10px;padding:0 0 0 20px;font-size:14px;line-height:1.8;color:#6B6B6B;">中华医学会眼科学分会白内障及人工晶状体学组. 中国成人白内障摘除手术指南（2023年）. <em>中华眼科杂志.</em> 2023. <a href="https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguochengrenbaineizhangzhaichushoushuzhinan-2023nian.pdf" style="color:#0081CC;text-decoration:none;" target="_blank" rel="noopener">原文 PDF</a></li>
+  <li style="margin:0 0 10px;padding:0 0 0 20px;font-size:0.875rem;line-height:1.8;color:#6B6B6B;">Lawrence D, Fedorowicz Z, van Zuuren EJ. Day care versus in-patient surgery for age-related cataract. <em>Cochrane Database Syst Rev.</em> 2015;(11):CD004242. <a href="https://pubmed.ncbi.nlm.nih.gov/26524611/" style="color:#0081CC;text-decoration:none;" target="_blank" rel="noopener">PMID 26524611</a></li>
+  <li style="margin:0 0 10px;padding:0 0 0 20px;font-size:0.875rem;line-height:1.8;color:#6B6B6B;">中华医学会眼科学分会白内障及人工晶状体学组. 中国成人白内障摘除手术指南（2023年）. <em>中华眼科杂志.</em> 2023. <a href="https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguochengrenbaineizhangzhaichushoushuzhinan-2023nian.pdf" style="color:#0081CC;text-decoration:none;" target="_blank" rel="noopener">原文 PDF</a></li>
 </ul>
 ```
 
@@ -222,7 +263,7 @@
 必须在全文最后一行。
 
 ```html
-<p style="margin:28px 0 0;padding-top:16px;border-top:1px solid #E8E8E8;font-size:13px;line-height:1.8;color:#8A8A8A;">温馨提示：本文为眼健康科普内容，不能替代医生面诊与个体化诊疗建议。能否手术、选择何种术式及术后恢复情况，须以术前检查数据与专科医生面诊评估为准。</p>
+<p style="margin:28px 0 0;padding-top:16px;border-top:1px solid #E8E8E8;font-size:0.8125rem;line-height:1.8;color:#8A8A8A;">温馨提示：本文为眼健康科普内容，不能替代医生面诊与个体化诊疗建议。能否手术、选择何种术式及术后恢复情况，须以术前检查数据与专科医生面诊评估为准。</p>
 ```
 
 ## 15. 目录（不做）
@@ -240,7 +281,7 @@ H2 本身就是导航。如果确实需要一节概览，用 §5 的结论表—
 紧跟导语，独立一段，交代四件事：谁整理、依据什么、谁审、不提供什么。
 
 ```html
-<p style="margin:0 0 22px;font-size:14px;line-height:1.9;color:#7A7A7A;text-align:justify;">本文由广州番禺普瑞眼科医院白内障专科整理，依据《中国成人白内障摘除手术指南（2023年）》与 Cochrane 系统综述等公开资料，涉及本院诊疗安排的部分以院内流程为准；本文为健康科普，不能替代医生面诊。</p>
+<p style="margin:0 0 22px;font-size:0.875rem;line-height:1.9;color:#7A7A7A;text-align:justify;">本文由广州番禺普瑞眼科医院白内障专科整理，依据《中国成人白内障摘除手术指南（2023年）》与 Cochrane 系统综述等公开资料，涉及本院诊疗安排的部分以院内流程为准；本文为健康科普，不能替代医生面诊。</p>
 ```
 
 规则：
@@ -253,10 +294,10 @@ H2 本身就是导航。如果确实需要一节概览，用 §5 的结论表—
 专设一节，把本文结论按证据硬度分档。这一节最容易被 AI 整段引用，也是"非软文"的最强信号。
 
 ```html
-<h2 id="s10" style="margin:38px 0 16px;padding:0 0 0 12px;border-left:4px solid #0081CC;font-size:20px;line-height:1.5;font-weight:700;color:#1B2733;">十、这些结论的证据有多硬</h2>
+<h2 id="s10" style="margin:38px 0 16px;padding:0 0 0 12px;border-left:4px solid #0081CC;font-size:2rem;line-height:1.2;font-weight:700;color:#1B2733;">十、这些结论的证据有多硬</h2>
 
 <div style="margin:0 0 22px;overflow-x:auto;">
-<table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;border:1px solid #DDE7F0;background:#fff;">
+<table style="width:100%;border-collapse:collapse;font-size:1rem;line-height:1.8;border:1px solid #DDE7F0;background:#fff;">
   <thead>
     <tr>
       <th style="padding:10px 12px;background:#EAF4FC;color:#0B5C93;font-weight:700;text-align:left;border:1px solid #DDE7F0;">结论</th>
@@ -287,14 +328,14 @@ H2 本身就是导航。如果确实需要一节概览，用 §5 的结论表—
 体裁 `dept` 的第一节。蓝底左框，4—5 段，每段一个主题（资质／领衔人／术式与区间／设备／流程），段长 90—130 字。整块是唯一允许「写长」的地方，但仍要分段——单段超 150 字就该拆。
 
 ```html
-<h2 style="margin:38px 0 16px;padding:0 0 0 12px;border-left:4px solid #0081CC;font-size:20px;line-height:1.5;font-weight:700;color:#1B2733;">屈光手术专科简介</h2>
+<h2 style="margin:38px 0 16px;padding:0 0 0 12px;border-left:4px solid #0081CC;font-size:2rem;line-height:1.2;font-weight:700;color:#1B2733;">屈光手术专科简介</h2>
 
 <div style="margin:0 0 24px;padding:22px 24px;background:#F2F8FD;border-left:4px solid #0081CC;">
-<p style="margin:0 0 14px;font-size:15px;line-height:1.9;color:#3D3D3D;text-align:justify;">{医院名}是<a href="…/about-us" style="color:#0081CC;text-decoration:none;" target="_blank" rel="noopener">国家三级专科医院</a>、广州市医保定点医院。{科室}由 A 教授与 B 教授两位博士生导师领衔。</p>
-<p style="margin:0 0 14px;font-size:15px;line-height:1.9;color:#3D3D3D;text-align:justify;">A 教授曾任……，现任……；B 教授任……，为……认证医生。</p>
-<p style="margin:0 0 14px;font-size:15px;line-height:1.9;color:#3D3D3D;text-align:justify;">专科开展……（术式逐一点名），整体覆盖……度近视、……度以内散光；具体到某一种术式，以设备与晶体的注册适用范围为准。</p>
-<p style="margin:0 0 14px;font-size:15px;line-height:1.9;color:#3D3D3D;text-align:justify;">设备方面，配备……（3—5 台，写型号），手术在层流净化手术室进行。</p>
-<p style="margin:0;font-size:15px;line-height:1.9;color:#3D3D3D;text-align:justify;">流程上，先完成 N 项术前检查，再由医生判断；针对……（几类难例）提供个体化方案。</p>
+<p style="margin:0 0 14px;font-size:1rem;line-height:1.9;color:#3D3D3D;text-align:justify;">{医院名}是<a href="…/about-us" style="color:#0081CC;text-decoration:none;" target="_blank" rel="noopener">国家三级专科医院</a>、广州市医保定点医院。{科室}由 A 教授与 B 教授两位博士生导师领衔。</p>
+<p style="margin:0 0 14px;font-size:1rem;line-height:1.9;color:#3D3D3D;text-align:justify;">A 教授曾任……，现任……；B 教授任……，为……认证医生。</p>
+<p style="margin:0 0 14px;font-size:1rem;line-height:1.9;color:#3D3D3D;text-align:justify;">专科开展……（术式逐一点名），整体覆盖……度近视、……度以内散光；具体到某一种术式，以设备与晶体的注册适用范围为准。</p>
+<p style="margin:0 0 14px;font-size:1rem;line-height:1.9;color:#3D3D3D;text-align:justify;">设备方面，配备……（3—5 台，写型号），手术在层流净化手术室进行。</p>
+<p style="margin:0;font-size:1rem;line-height:1.9;color:#3D3D3D;text-align:justify;">流程上，先完成 N 项术前检查，再由医生判断；针对……（几类难例）提供个体化方案。</p>
 </div>
 ```
 
@@ -305,15 +346,15 @@ H2 本身就是导航。如果确实需要一节概览，用 §5 的结论表—
 介绍页要写 3—5 人，**用 H4 卡，不用 §12 的深色卡**：深卡适合单篇科普聚焦一人，连排五个会像人物宣传页。
 
 ```html
-<h3 style="margin:26px 0 14px;font-size:17px;line-height:1.6;font-weight:700;color:#0B5C93;">（一）医生团队：两位博导领衔，七位医师联合出诊</h3>
+<h3 style="margin:26px 0 14px;font-size:1.75rem;line-height:1.2;font-weight:700;color:#0B5C93;">（一）医生团队：两位博导领衔，七位医师联合出诊</h3>
 
-<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#3D3D3D;text-align:justify;">现有医师 7 人，由 A、B 领衔，另有 C、D、E。分工上，A 负责……，B 侧重……，C 主持……。姓名可点开核对执业信息，当日谁出诊以排班为准。</p>
+<p style="margin:0 0 18px;font-size:1.25rem;line-height:1.6;color:#3D3D3D;text-align:justify;">现有医师 7 人，由 A、B 领衔，另有 C、D、E。分工上，A 负责……，B 侧重……，C 主持……。姓名可点开核对执业信息，当日谁出诊以排班为准。</p>
 
-<h4 style="margin:24px 0 10px;font-size:16px;line-height:1.6;font-weight:700;color:#1B2733;"><a href="…/Refractive-Surgery/18" style="color:#0081CC;text-decoration:none;" target="_blank" rel="noopener">刘泉</a>｜集团副总院长 · 屈光学组组长 · 二级主任医师、教授、博士生导师</h4>
+<h4 style="margin:24px 0 10px;font-size:1.25rem;line-height:1.6;font-weight:700;color:#1B2733;"><a href="…/Refractive-Surgery/18" style="color:#0081CC;text-decoration:none;" target="_blank" rel="noopener">刘泉</a>｜集团副总院长 · 屈光学组组长 · 二级主任医师、教授、博士生导师</h4>
 
-<p style="margin:0 0 12px;font-size:15px;line-height:1.9;color:#3D3D3D;text-align:justify;">{履历：原任 + 师承 + 年限}</p>
-<p style="margin:0 0 12px;font-size:15px;line-height:1.9;color:#3D3D3D;text-align:justify;"><b style="color:#1B2733;">学术与手术量：</b>{课题/论文/认证/例数}</p>
-<p style="margin:0 0 18px;font-size:15px;line-height:1.9;color:#3D3D3D;text-align:justify;"><b style="color:#1B2733;">主要方向：</b>{哪种难例找他}</p>
+<p style="margin:0 0 12px;font-size:1rem;line-height:1.9;color:#3D3D3D;text-align:justify;">{履历：原任 + 师承 + 年限}</p>
+<p style="margin:0 0 12px;font-size:1rem;line-height:1.9;color:#3D3D3D;text-align:justify;"><b style="color:#1B2733;">学术与手术量：</b>{课题/论文/认证/例数}</p>
+<p style="margin:0 0 18px;font-size:1rem;line-height:1.9;color:#3D3D3D;text-align:justify;"><b style="color:#1B2733;">主要方向：</b>{哪种难例找他}</p>
 ```
 
 规则：
@@ -377,6 +418,6 @@ python scripts/make_paste.py <稿件目录>
 **从源头就写轻一点**：手写时可以让一个外层 `<div>` 承载公共字体字号，段落只写 `margin` 与 `text-align`，粘出来一样的效果，体积小一截：
 
 ```html
-<div style="font-size:16px;line-height:1.9;color:#3D3D3D;font-family:inherit;">
+<div style="font-size:1.25rem;line-height:1.6;color:#3D3D3D;font-family:inherit;">
 <p style="margin:0 0 14px;text-align:justify;">正文段落……</p>
 ```

@@ -255,6 +255,17 @@ def run(f):
     if re.search(r'class="(?!rich_pages)', html):
         warns.append("正文出现 class 属性，站点样式不保证生效，建议全部改为内联 style")
 
+    # 字号：站点根字号随视口缩放（0.8333vw），正文容器 1.25rem。写死 px 的稿子
+    # 在 1920 屏会比老科室页小 20—36%，1440 以下才看不出（2026-12 屈光页实测）。
+    px_sizes = re.findall(r"font-size\s*:\s*([0-9.]+px)", html, re.I)
+    if px_sizes:
+        from collections import Counter
+        top = Counter(px_sizes).most_common(3)
+        detail = "、".join(f"{k}×{v}" for k, v in top)
+        warns.append(f"正文字号写死 px（{detail}）：站点根字号随窗口缩放，宽屏下会比老科室页小得多；"
+                     "改 rem——正文 1.25rem、H2 2rem、H3 1.75rem、H4 1.5rem、表格 1rem"
+                     "（见 references/html-snippets.md §0）")
+
     # 体积：后台 content 列是 MySQL TEXT，上限 65,535 字节。超了提交必报
     # SQLSTATE[22001] 1406 Data too long，而且是在填完所有字段之后才报。
     nbytes = len(html.encode("utf-8"))
