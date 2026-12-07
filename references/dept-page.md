@@ -171,7 +171,7 @@ python scripts/check.py <稿件目录>/article.html
 python scripts/check_links.py <稿件目录>/article.html
 python scripts/audit.py <稿件目录>/article.html
 python scripts/check_similarity.py <稿件目录>/article.html
-python scripts/make_paste.py <稿件目录>          # 要发布才跑：量体积 + 出粘贴件
+python scripts/make_paste.py <稿件目录>          # 要发布才跑：量体积 + 出 preview 页（正文与字段一键复制）
 ```
 
 四道全过再交付：`check.py` 0 个 `[x]`；`audit.py` SEO/GEO 均 ≥90；`check_links.py` 无 404；`check_similarity.py` 重合 <15%、无撞名 H2。要发布再加第五道：精简版 <55% 容量。

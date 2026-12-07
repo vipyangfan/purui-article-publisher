@@ -353,7 +353,7 @@ SQLSTATE[22001]: 1406 Data too long for column 'content'
 python scripts/make_paste.py <稿件目录>
 ```
 
-它会做三件事，然后出两份粘贴件到系统临时目录：
+它会做三件事，然后出一个 `preview.html` 到系统临时目录：
 
 | 动作 | 说明 |
 |---|---|
@@ -361,11 +361,14 @@ python scripts/make_paste.py <稿件目录>
 | 压公共样式 | 精简版把 `font-size:16px / line-height:1.9 / color:#3D3D3D` 提到外层一个 `<div>` |
 | 修表格 | 所有 `<table>` 宽度改成 `100%` |
 
-| 输出 | 用途 |
+| 页面上的按钮 | 复制什么 |
 |---|---|
-| `paste.html` | 标准版，样式最全 |
-| `paste-min.html` | 精简版，**默认粘这个**，比标准小 2—15% |
-| `preview.html` | 三点按钮（精简/标准/带浏览器样式），用 `preview.py` 起 http 服务后能点复制 |
+| 复制精简版 | 正文 HTML，**默认用这个**，比标准小 2—15% |
+| 复制标准版 | 正文 HTML，样式最全 |
+| 复制带浏览器样式 | 兜底方案，体积最大 |
+| SEO 标题 / 关键词 / 摘要 行尾的「复制」 | 该字段纯文本，回后台直接贴 |
+
+用 `python scripts/preview.py` 起 http 服务后按钮才生效（`file://` 下剪贴板被禁用）。
 
 **粘之前先清空**：编辑已有文章的正文框 `Ctrl+A` → 删除 → 确认空了 → 再粘。不清空就是新旧相加，这是 1406 的头号原因。
 

@@ -15,17 +15,17 @@ make_paste.py —— 发布前的两步预处理：先量体积，再出粘贴�
     1. 量：article.html 的 UTF-8 字节数、占 64 KB 的百分比、汉字数；
     2. 洗：去掉浏览器复制带出来的 scrollbar-* / 字体栈 / 白底声明，
        表格 width 一律改 100%（否则移动端横向溢出）；
-    3. 出两份粘贴件（标准 / 精简），精简版把公共字体字号提到外层 div，
-       体积再降 10—15%，给旧正文留出余量。
+    3. 出预览页：正文两份（标准 / 精简，精简版把公共字体字号提到外层 div）
+       都以 <template> 存在页面里，点按钮直接进剪贴板；SEO 标题、关键词、
+       摘要各带一个「复制」按钮，不用回稿件夹翻字段。
 
 用法：
     python scripts/make_paste.py <稿件目录>
     python scripts/make_paste.py <稿件目录> --out D:/tmp/paste
+    python scripts/make_paste.py <稿件目录> --split        # 额外落盘两份粘贴件
 
-产出默认写系统临时目录，不污染稿件夹（稿件夹只放 article.html / fields.json / audit.md）：
-    paste.html        标准粘贴件
-    paste-min.html    精简粘贴件（推荐，体积最小）
-    preview.html      本地预览 + 一键复制（用 preview.py 起服务才有效）
+产出默认只写一个文件到系统临时目录，不污染稿件夹（稿件夹只放 article.html / fields.json / audit.md）：
+    preview.html      本地预览 + 一键复制正文与三个字段（用 preview.py 起服务才有效）
 
 判读（阈值按「更新旧文章」这个最坏场景定）：
     [ok]  <55%   直接粘
@@ -152,6 +152,14 @@ body{margin:0;background:#F5F7FA;font-family:-apple-system,"PingFang SC","Micros
 .bar button.ghost{background:#fff;color:#8A5A2B;border:1px solid #E56600;}
 .meta{padding:14px 20px;background:#fff;border-bottom:1px solid #E3E9F0;font-size:13px;color:#6B6B6B;line-height:1.9;}
 .meta b{color:#1B2733;font-weight:600;}
+.meta .line{display:block;}
+.meta .line b{margin-right:6px;}
+.meta .val{color:#1B2733;word-break:break-word;}
+.meta .tip{color:#9A9A9A;margin-left:2px;}
+.meta button.mini{display:inline-block;margin:0 6px 0 0;border:1px solid #E56600;background:#fff;color:#C05200;
+  font-size:12px;line-height:18px;padding:0 8px;border-radius:4px;cursor:pointer;vertical-align:1px;}
+.meta button.mini:hover{background:#FDF6F1;}
+.meta button.mini.done{background:#E56600;color:#fff;border-color:#E56600;}
 .warn{color:#C0392B;font-weight:600;}
 .page{max-width:760px;margin:24px auto 60px;background:#fff;padding:44px 48px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
 .page h1{font-size:28px;line-height:1.5;margin:0 0 8px;color:#1B2733;}
@@ -203,6 +211,27 @@ document.getElementById('cpRaw').onclick=()=>{
   const b=document.getElementById('cpRaw'); b.textContent='已复制';
   setTimeout(()=>b.textContent='复制带浏览器样式',2200);
 };
+// 字段级复制：SEO 标题 / 关键词 / 摘要，点一下就进剪贴板，回后台直接粘贴
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }
+  catch(e){
+    const ta=document.createElement('textarea');
+    ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    let ok=false; try{ ok=document.execCommand('copy'); }catch(_){}
+    ta.remove(); return ok;
+  }
+}
+document.querySelectorAll('button[data-copy]').forEach(b=>{
+  const label=b.textContent;
+  b.onclick=async()=>{
+    const el=document.getElementById(b.dataset.copy);
+    const ok=await copyText((el?el.textContent:'').trim());
+    b.classList.toggle('done',ok);
+    b.textContent=ok?'已复制':'选中后 Ctrl+C';
+    setTimeout(()=>{b.textContent=label;b.classList.remove('done');},1600);
+  };
+});
 </script></body></html>
 """
 
@@ -215,6 +244,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("slug")
     ap.add_argument("--out", default="")
+    ap.add_argument("--split", action="store_true",
+                    help="额外写出 paste.html / paste-min.html（默认只出 preview.html，正文用页面按钮复制）")
     a = ap.parse_args()
 
     d = a.slug if os.path.isdir(a.slug) else os.path.join(ROOT, "output", a.slug)
@@ -235,25 +266,47 @@ def main():
 
     base = a.out or os.path.join(tempfile.gettempdir(), "purui-paste", os.path.basename(d.rstrip("/\\")))
     os.makedirs(base, exist_ok=True)
-    open(os.path.join(base, "paste.html"), "w", encoding="utf-8").write(std)
-    open(os.path.join(base, "paste-min.html"), "w", encoding="utf-8").write(mini)
+    if a.split:
+        open(os.path.join(base, "paste.html"), "w", encoding="utf-8").write(std)
+        open(os.path.join(base, "paste-min.html"), "w", encoding="utf-8").write(mini)
 
     n_art, n_std, n_mini = (len(x.encode("utf-8")) for x in (src, std, mini))
     cjk = len(re.findall(r"[\u4e00-\u9fa5]", text_of(std)))
     title = fields.get("title") or os.path.basename(d.rstrip("/\\"))
     plain = text_of(std)
 
+    use_min = n_mini <= n_std
+    seo = fields.get("seotitle", "") or ""
+    kw = fields.get("keywords", "") or ""
+    desc = fields.get("description", "") or ""
+    # 站点模板会在 SEO 标题后拼「 - 广州普瑞眼科医院」（11 字符），成稿长度要连它一起算
+    seo_total = len(seo) + 11
+    kw_n = len([k for k in re.split(r"[,，]", kw) if k.strip()])
+    pct = n_mini * 100.0 / LIMIT
+
+    def row(label, fid, value, tip):
+        return (
+            '<div class="line">'
+            f'<b>{label}</b>'
+            f'<button class="mini" data-copy="{fid}">复制</button>'
+            f'<span class="val" id="{fid}">{esc(value)}</span>'
+            f'<span class="tip">{tip}</span>'
+            '</div>'
+        )
+
     meta = (
-        f"<b>栏目</b> {esc(str(fields.get('channel_id', '?')))}"
-        f" ｜ <b>站点</b> {esc(fields.get('site', '?'))}"
-        f" ｜ <b>体裁</b> {esc(fields.get('genre', 'article'))}"
-        f"<br><b>正文</b> {cjk} 汉字 ｜ 标准版 {kb(n_std)} ｜ 精简版 {kb(n_mini)}"
-        f"（上限 64 KB，占比 {n_mini * 100.0 / LIMIT:.1f}%）"
-        f"<br><b>SEO 标题</b> {esc(fields.get('seotitle', ''))}"
-        f"<br><b>关键词</b> {esc(fields.get('keywords', ''))}"
-        f"<br><b>摘要</b> {esc(fields.get('description', ''))}"
-        f"<br><b class=\"warn\">粘贴注意</b> 先把编辑器里旧内容 Ctrl+A 全选删除，再粘；"
-        f"不清空就叠加上去，两份体积相加必报 1406 content too long"
+        '<div class="line"><b>栏目</b>'
+        f'<span class="val">{esc(str(fields.get("channel_id", "?")))}</span>'
+        f' ｜ <b>站点</b> {esc(fields.get("site", "?"))}'
+        f' ｜ <b>体裁</b> {esc(fields.get("genre", "article"))}</div>'
+        + row("SEO 标题", "fSeo", seo, f"（字段 {len(seo)} 字，加站点后缀成稿 {seo_total} 字，≤30）")
+        + row("关键词", "fKw", kw, f"（{kw_n} 个，逗号分隔）")
+        + row("摘要", "fDesc", desc, f"（{len(desc)} 字，60—120）")
+        + '<div class="line"><b>正文</b>'
+        f'<span class="val">{cjk} 汉字 ｜ 标准 {kb(n_std)} ｜ 精简 {kb(n_mini)}'
+        f'（上限 64 KB，占比 {pct:.1f}%）</span></div>'
+        + '<div class="line tip">粘贴注意：先把编辑器里旧内容 Ctrl+A 全选删除，再粘；'
+        '不清空就叠加上去，两份体积相加必报 1406 content too long</div>'
     )
     pv = (PREVIEW_TPL
           .replace("__TITLE__", esc(title))
@@ -268,23 +321,22 @@ def main():
 
     print("[体积] 后台 content 列上限 65,535 B（MySQL TEXT，按字节算，中文一字 3 B）")
     print(f"  article.html          {n_art:>7,} B  {n_art * 100.0 / LIMIT:5.1f}%  {size(n_art)}  汉字 {cjk}")
-    print(f"  paste.html（标准）     {n_std:>7,} B  {n_std * 100.0 / LIMIT:5.1f}%  {size(n_std)}")
-    print(f"  paste-min.html（精简） {n_mini:>7,} B  {n_mini * 100.0 / LIMIT:5.1f}%  {size(n_mini)}")
+    print(f"  标准粘贴件             {n_std:>7,} B  {n_std * 100.0 / LIMIT:5.1f}%  {size(n_std)}")
+    print(f"  精简粘贴件             {n_mini:>7,} B  {n_mini * 100.0 / LIMIT:5.1f}%  {size(n_mini)}")
     rem = LIMIT - n_mini
     if rem >= 0:
         print(f"  粘精简版后剩余         {rem:>7,} B")
     else:
         print(f"  距上限还差             {-rem:>7,} B（超了，必须减内容）")
     use_min = n_mini <= n_std
-    pick = "paste-min.html（精简版）" if use_min else "paste.html（标准版，源本身已经很干净，精简反而更大）"
-    print(f"  → 粘 {pick}")
+    pick = "「复制精简版」" if use_min else "「复制标准版」（源本身已经很干净，精简反而更大）"
+    print(f"  → 粘 preview 页的{pick}")
     if n_mini >= LIMIT * 0.85:
         print("[x] 精简版仍超 85%，粘进已有文章必失败：删一段、或拆成两篇再发")
     elif n_mini >= LIMIT * 0.55:
-        print(f"[!] 超过一半容量：粘 {'paste-min.html' if use_min else 'paste.html'}，"
-              "且必须先把旧正文全选删除")
+        print(f"[!] 超过一半容量：粘 preview 页的{pick}，且必须先把旧正文全选删除")
     else:
-        print(f"[ok] 体积安全：粘 {'paste-min.html' if use_min else 'paste.html'}，先清空旧正文")
+        print(f"[ok] 体积安全：粘 preview 页的{pick}，先清空旧正文")
 
     dup = [s for s in TEMPLATE_SENTENCES if s in plain]
     if dup:
@@ -296,9 +348,11 @@ def main():
         print(f"[!] 内联样式覆盖率仅 {cov:.0f}%：粘进后台会掉版（字色、表格线、蓝框全丢）。"
               "article.html 必须是带完整内联样式的版本；裸结构版只能当草稿，不能直接粘")
 
-    print(f"\n产出目录：{base}")
+    print(f"\n产出：{os.path.join(base, 'preview.html')}")
     print(f"  预览：python scripts/preview.py \"{base}\"")
-    print("  粘贴件不要拷进稿件夹，只在发布时用；稿件夹保持 article.html + fields.json + audit.md 三样")
+    print("  正文用页面上的「复制精简版/标准版」按钮，字段用行尾的「复制」按钮；不需要额外文件")
+    if a.split:
+        print("  已按 --split 额外写出 paste.html / paste-min.html")
 
 
 if __name__ == "__main__":
