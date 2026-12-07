@@ -350,7 +350,7 @@ def main():
 
     print(f"\n产出：{os.path.join(base, 'preview.html')}")
     print(f"  预览：python scripts/preview.py \"{base}\"")
-    print("  正文用页面上的「复制精简版/标准版」按钮，字段用行尾的「复制」按钮；不需要额外文件")
+    print("  正文用页面上的「复制精简版/标准版」按钮，字段用字段名后面的「复制」按钮；不需要额外文件")
     if a.split:
         print("  已按 --split 额外写出 paste.html / paste-min.html")
 
