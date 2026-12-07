@@ -325,21 +325,27 @@ H2 本身就是导航。如果确实需要一节概览，用 §5 的结论表—
 
 ## 18. 科室简介块（介绍页专用）
 
-体裁 `dept` 的第一节。蓝底左框，4—5 段，每段一个主题（资质／领衔人／术式与区间／设备／流程），段长 90—130 字。整块是唯一允许「写长」的地方，但仍要分段——单段超 150 字就该拆。
+体裁 `dept` 的第一节，紧跟页面标题，**不加 H2**——顶部已显示分类名（「屈光手术专科」），正文再写「屈光手术专科简介」是同一句话说两遍。
+
+**不加底色、不加竖线、不缩进**：简介就是正文的第一组段落，靠段间距与下方 H2 拉开层级。三条理由，都是实测出来的：
+
+- 一篇 5,000 字的介绍页，开头一块 500 多字的浅底方块会把视线钉在这里，后面的 H2、H3 层级全被压掉；
+- 后台编辑器对 `background` 时删时留，同一篇文章里三个浅底框，出稿可能是「一个有色、两个没色」；
+- 同款橙底框还会被用在编辑声明与文末免责上——那两处恰恰是**不该抢眼**的告知性内容，浅底反而把读者引过去。
 
 ```html
-<h2 style="margin:38px 0 16px;padding:0 0 0 12px;border-left:4px solid #0081CC;font-size:2rem;line-height:1.2;font-weight:700;color:#1B2733;">屈光手术专科简介</h2>
-
-<div style="margin:0 0 24px;padding:22px 24px;background:#F2F8FD;border-left:4px solid #0081CC;">
-<p style="margin:0 0 14px;font-size:1rem;line-height:1.9;color:#3D3D3D;text-align:justify;">{医院名}是<a href="…/about-us" style="color:#0081CC;text-decoration:none;" target="_blank" rel="noopener">国家三级专科医院</a>、广州市医保定点医院。{科室}由 A 教授与 B 教授两位博士生导师领衔。</p>
-<p style="margin:0 0 14px;font-size:1rem;line-height:1.9;color:#3D3D3D;text-align:justify;">A 教授曾任……，现任……；B 教授任……，为……认证医生。</p>
-<p style="margin:0 0 14px;font-size:1rem;line-height:1.9;color:#3D3D3D;text-align:justify;">专科开展……（术式逐一点名），整体覆盖……度近视、……度以内散光；具体到某一种术式，以设备与晶体的注册适用范围为准。</p>
-<p style="margin:0 0 14px;font-size:1rem;line-height:1.9;color:#3D3D3D;text-align:justify;">设备方面，配备……（3—5 台，写型号），手术在层流净化手术室进行。</p>
-<p style="margin:0;font-size:1rem;line-height:1.9;color:#3D3D3D;text-align:justify;">流程上，先完成 N 项术前检查，再由医生判断；针对……（几类难例）提供个体化方案。</p>
-</div>
+<blockquote style="margin:0 0 20px;padding:0;border:0;">
+<p style="margin:0 0 14px;font-size:1.25rem;line-height:1.6;color:#3D3D3D;text-align:justify;">{医院名}是<a href="…/about-us" style="color:#0081CC;text-decoration:none;" target="_blank" rel="noopener">国家三级专科医院</a>、广州市医保定点医院。{科室}由 A 教授与 B 教授两位博士生导师领衔。</p>
+<p style="margin:0 0 14px;font-size:1.25rem;line-height:1.6;color:#3D3D3D;text-align:justify;">A 教授曾任……，现任……；B 教授任……，为……认证医生。</p>
+<p style="margin:0 0 14px;font-size:1.25rem;line-height:1.6;color:#3D3D3D;text-align:justify;">专科开展……（术式逐一点名），整体覆盖……度近视、……度以内散光；具体到某一种术式，以设备与晶体的注册适用范围为准。</p>
+<p style="margin:0 0 14px;font-size:1.25rem;line-height:1.6;color:#3D3D3D;text-align:justify;">设备方面，配备……（3—5 台，写型号），手术在层流净化手术室进行。</p>
+<p style="margin:0;font-size:1.25rem;line-height:1.6;color:#3D3D3D;text-align:justify;">流程上，先完成 N 项术前检查，再由医生判断；针对……（几类难例）提供个体化方案。</p>
+</blockquote>
 ```
 
-最后一段不留 `margin-bottom`，否则框底多出一条空带。
+**外壳留在 `<blockquote>`、样式清零，是有用的**：`check.py` 靠 `<blockquote` 或「简介」字样认这一节（简介块不带 H2 后，正文里往往没有「简介」二字了），渲染上与普通段落一模一样。`border:0` 必写——`blockquote` 默认带 1px 边框和 40px 左右缩进，不清掉会在手机上缩成一条窄栏。
+
+段长 90—130 字，单段超 150 字拆开——整块是介绍页唯一允许写长的地方，但仍得分段。最后一段留 `margin:0`，下一节 H2 自带 `margin-top:38px`，中间不用再垫空白。
 
 ## 19. 医生群像卡（介绍页专用）
 
@@ -399,8 +405,12 @@ python scripts/make_paste.py <稿件目录>
 | 动作 | 说明 |
 |---|---|
 | 去垃圾 | 抽掉浏览器复制带出的 `scrollbar-*`、`-ms-*`、`mso-*`、整条 `font-family`、`background-color:#FFFFFF` |
-| 压公共样式 | 精简版把 `font-size:16px / line-height:1.9 / color:#3D3D3D` 提到外层一个 `<div>` |
+| **删块 ID** | `data-page-node-id="ozELr8ocawMKrcD9x3WzmF"`、`class`、`contenteditable`——后台富文本每块加一个，实测一篇 5,279 字的稿子有 **186 个、7,998 B，占全文 19.1%** |
+| **压换行** | 一行一标签的排版有 160 多个 `\r\n`，HTML 渲染不看这些空白 |
+| 压公共样式 | 精简版把 `font-size / line-height / color` 提到外层一个 `<div>` |
 | 修表格 | 所有 `<table>` 宽度改成 `100%` |
+
+体积账要按**磁盘字节**算，别用 Python 的 `len(s.encode())`——Windows 下文本模式写入会把 `\n` 变成 `\r\n`，两者能差 8 KB。看脚本打印的数字。
 
 | 页面上的按钮 | 复制什么 |
 |---|---|

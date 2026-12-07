@@ -190,12 +190,12 @@ def check_structure(html, plain, cjk, ch, errs, warns, genre="article"):
         n_tbl = html.count("<table")
         if n_tbl < 4:
             warns.append(f"介绍页表格只有 {n_tbl} 张，建议 ≥4：设备 / 术式 / 术前检查 / 就诊流程各一张")
-        # 简介块按设计不带 H2（页面顶部已显示分类名），所以认蓝底左框或「简介」字样，
+        # 简介块按设计不带 H2（页面顶部已显示分类名），所以认左侧竖线的引用块或「简介」字样，
         # 不能只认小标题，否则合规写法反被报错。
         has_intro = bool(re.search(r"<blockquote", html[:6000], re.I)) or bool(
             re.search(r"(简介|概况|专科介绍|科室介绍)", plain[:1500]))
         if not has_intro:
-            warns.append("介绍页开头应有蓝底简介块（4—5 段，不带 H2），开头 1500 字里没找到")
+            warns.append("介绍页开头应有简介块（4—5 段、左侧竖线、不带 H2），开头 1500 字里没找到")
         miss = [p for p in ("医生团队", "设备", "病例", "资质") if p not in plain]
         if miss:
             warns.append("介绍页「实力」段缺小节：" + "、".join(miss)
@@ -265,6 +265,17 @@ def run(f):
         warns.append(f"正文字号写死 px（{detail}）：站点根字号随窗口缩放，宽屏下会比老科室页小得多；"
                      "改 rem——正文 1.25rem、H2 2rem、H3 1.75rem、H4 1.5rem、表格 1rem"
                      "（见 references/html-snippets.md §0）")
+
+    # 编辑器块 ID：后台富文本每块加一个 data-page-node-id，从后台「复制正文 HTML」
+    # 回来的稿子会带上。实测 5,279 字的一篇有 186 个、7,998 B，占全文 19.1%，
+    # 白吃 content 列容量，前台也用不上。
+    id_attrs = re.findall(r'\sdata-[a-z-]+="[^"]*"', html, re.I)
+    if id_attrs:
+        byte = sum(len(a.encode("utf-8")) for a in id_attrs)
+        warns.append(f"正文含 {len(id_attrs)} 个编辑器块 ID 属性（{byte:,} B，"
+                     f"占正文 {byte * 100.0 / max(1, len(html.encode())):.0f}%）："
+                     "`data-page-node-id` 之类由后台富文本写入，前台无用，"
+                     "`make_paste.py` 会自动删；源文件里也该清掉，别让它一直占着 content 列")
 
     # 体积：后台 content 列是 MySQL TEXT，上限 65,535 字节。超了提交必报
     # SQLSTATE[22001] 1406 Data too long，而且是在填完所有字段之后才报。

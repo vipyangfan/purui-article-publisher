@@ -113,9 +113,37 @@ def clean_styles(html, minimal=False):
     return re.sub(r"[ \t]{2,}", " ", html)
 
 
+def strip_attrs(html):
+    """删编辑器写回来的块 ID 等无用属性。
+
+    后台富文本编辑器（或"复制正文 HTML"）会在每个块级标签上加
+    data-page-node-id="ozELr8ocawMKrcD9x3WzmF"，一篇 5,000 字的稿子有 180 多个，
+    白占 8 KB——接近 content 列容量的八分之一，且对前台渲染毫无作用。
+    """
+    html = re.sub(r'\sdata-[a-z-]+="[^"]*"', "", html, flags=re.I)
+    html = re.sub(r'\sclass="(?!rich_pages)[^"]*"', "", html, flags=re.I)
+    html = re.sub(r'\s(?:contenteditable|spellcheck|draggable)="[^"]*"', "", html, flags=re.I)
+    return html
+
+
+def squeeze(html):
+    """压掉块级标签之间的换行与缩进。
+
+    手写 HTML 一行一个标签，一篇 5,000 字的稿子就有 8,000 多个 \r\n，
+    白占 8 KB 的 content 列（TEXT 上限 65,535 B）；HTML 渲染不看这点空白。
+    只压块级标签外围，避免 <a>/<span> 之间的空格被吃掉导致文字粘连。
+    """
+    BLOCK = r"(?:p|div|h[1-6]|table|thead|tbody|tr|td|th|ul|ol|li|blockquote|section|strong)"
+    html = re.sub(r"\s*\n\s*(</?" + BLOCK + r"\b)", r"\1", html, flags=re.I)
+    html = re.sub(r"(</?" + BLOCK + r"[^>]*>)\s*\n\s*", r"\1", html, flags=re.I)
+    return re.sub(r"[ \t]{2,}", " ", html)
+
+
 def build(src):
     html = body_inner(src)
     html = fix_table_width(html)
+    html = strip_attrs(html)
+    html = squeeze(html)
     std = clean_styles(html, minimal=False)
     mini = MIN_WRAP + clean_styles(html, minimal=True) + "</div>"
     return std, mini
