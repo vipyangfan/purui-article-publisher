@@ -6,6 +6,19 @@
 
 > 为什么不能省 style：站点 reset 清掉了 `ul` 圆点、`table` 边框和默认字号。少写一条，后台预览就会变成没有圆点的一坨文字。
 
+**默认照这里的样式走，颜色保留。** 底色、左边色条、蓝色字是给读者的视觉分层，正常稿不要去掉。
+
+**颜色可以不加，结构不能省。** 只有在后台过滤样式或用户要朴素版时，才整篇去色——删掉不影响内容、收录和 `check.py` 判定，后台也照存。真正会塌的是字号、行距、间距、圆点和表格线。
+
+| 位置 | 必需（删了会塌） | 可选（删了只是变朴素） |
+|---|---|---|
+| 导语 / 结论块 | `font-size` `line-height` `margin` | `background` 底色、`border-left` 竖条、`border-radius` |
+| H2 / H3 | `font-size` `font-weight` 上下 `margin` | 左侧 `border-left` 竖条、标题蓝色 |
+| 表格 | `border-collapse`、单元格 `border`、`padding` | 表头底色、表头蓝字（改加粗即可） |
+| 提示块 / 免责块 | `font-size` `line-height` `margin` | 橙 / 灰底色与左边线——改以「注意：」「免责声明：」起头即可 |
+
+整篇都要素色就统一去色，别一半带底一半不带：颜色不承担信息，去掉后靠字号、加粗、表格线撑层级。后台若把 `background` 之类过滤了，直接交素色版，不要为保住颜色换写法。
+
 ---
 
 ## 0. 拼装顺序（照这个来，不要自由排序）
@@ -24,6 +37,8 @@
 | 17 | 免责声明 | §14 |
 
 **不做目录**：站点没有 TOC 组件，见 §15。结构细节与字数下限见 `SKILL.md` §三 Step 2。
+
+**体裁是介绍页（`genre=dept`）时不要照上表**，改用 §20 的拼装顺序，骨架见 `references/dept-page.md`。
 
 ## 1. 导语（文章第一段）
 
@@ -84,6 +99,8 @@
 </table>
 </div>
 ```
+
+**宽度只写 `100%`，永远不写 `760px` 这类固定值。** 写死宽度在桌面看没问题，手机上是横向滚动的破版；有的编辑器还会把整表撑出正文容器。列宽用百分比，需要不换行的表头加 `white-space:nowrap` 就够。
 
 ## 6. 提示框
 
@@ -264,3 +281,99 @@ H2 本身就是导航。如果确实需要一节概览，用 §5 的结论表—
 ```
 
 3—5 行。**弱的必须标弱**，并说明缺什么证据。
+
+## 18. 科室简介块（介绍页专用）
+
+体裁 `dept` 的第一节。蓝底左框，4—5 段，每段一个主题（资质／领衔人／术式与区间／设备／流程），段长 90—130 字。整块是唯一允许「写长」的地方，但仍要分段——单段超 150 字就该拆。
+
+```html
+<h2 style="margin:38px 0 16px;padding:0 0 0 12px;border-left:4px solid #0081CC;font-size:20px;line-height:1.5;font-weight:700;color:#1B2733;">屈光手术专科简介</h2>
+
+<div style="margin:0 0 24px;padding:22px 24px;background:#F2F8FD;border-left:4px solid #0081CC;">
+<p style="margin:0 0 14px;font-size:15px;line-height:1.9;color:#3D3D3D;text-align:justify;">{医院名}是<a href="…/about-us" style="color:#0081CC;text-decoration:none;" target="_blank" rel="noopener">国家三级专科医院</a>、广州市医保定点医院。{科室}由 A 教授与 B 教授两位博士生导师领衔。</p>
+<p style="margin:0 0 14px;font-size:15px;line-height:1.9;color:#3D3D3D;text-align:justify;">A 教授曾任……，现任……；B 教授任……，为……认证医生。</p>
+<p style="margin:0 0 14px;font-size:15px;line-height:1.9;color:#3D3D3D;text-align:justify;">专科开展……（术式逐一点名），整体覆盖……度近视、……度以内散光；具体到某一种术式，以设备与晶体的注册适用范围为准。</p>
+<p style="margin:0 0 14px;font-size:15px;line-height:1.9;color:#3D3D3D;text-align:justify;">设备方面，配备……（3—5 台，写型号），手术在层流净化手术室进行。</p>
+<p style="margin:0;font-size:15px;line-height:1.9;color:#3D3D3D;text-align:justify;">流程上，先完成 N 项术前检查，再由医生判断；针对……（几类难例）提供个体化方案。</p>
+</div>
+```
+
+最后一段不留 `margin-bottom`，否则框底多出一条空带。
+
+## 19. 医生群像卡（介绍页专用）
+
+介绍页要写 3—5 人，**用 H4 卡，不用 §12 的深色卡**：深卡适合单篇科普聚焦一人，连排五个会像人物宣传页。
+
+```html
+<h3 style="margin:26px 0 14px;font-size:17px;line-height:1.6;font-weight:700;color:#0B5C93;">（一）医生团队：两位博导领衔，七位医师联合出诊</h3>
+
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#3D3D3D;text-align:justify;">现有医师 7 人，由 A、B 领衔，另有 C、D、E。分工上，A 负责……，B 侧重……，C 主持……。姓名可点开核对执业信息，当日谁出诊以排班为准。</p>
+
+<h4 style="margin:24px 0 10px;font-size:16px;line-height:1.6;font-weight:700;color:#1B2733;"><a href="…/Refractive-Surgery/18" style="color:#0081CC;text-decoration:none;" target="_blank" rel="noopener">刘泉</a>｜集团副总院长 · 屈光学组组长 · 二级主任医师、教授、博士生导师</h4>
+
+<p style="margin:0 0 12px;font-size:15px;line-height:1.9;color:#3D3D3D;text-align:justify;">{履历：原任 + 师承 + 年限}</p>
+<p style="margin:0 0 12px;font-size:15px;line-height:1.9;color:#3D3D3D;text-align:justify;"><b style="color:#1B2733;">学术与手术量：</b>{课题/论文/认证/例数}</p>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.9;color:#3D3D3D;text-align:justify;"><b style="color:#1B2733;">主要方向：</b>{哪种难例找他}</p>
+```
+
+规则：
+- H4 标题行格式固定为「姓名｜职务 · 职称」，姓名带本院医生页内链；
+- 每人 3 段，每段 ≤120 字；写满 5 人就停，其余并入 lead-in 名单；
+- **连续两篇不能都用这个形态**：另一篇改成三列表（姓名／职称／履历与手术量），见 `SKILL.md` §11.4。
+
+## 20. 介绍页拼装顺序
+
+| 顺序 | 模块 | 用哪一节 |
+|---|---|---|
+| 1 | 导语结论段 | §2（不用 §1 的底纹卡） |
+| 2 | 编辑声明 | §16 |
+| 3 | 简介块（**不加 H2**，紧跟标题） | §18 |
+| 4 | 实力四小节：医生 / 设备 / 复杂病例 / 资质 | §19 + §3 + §5 |
+| 5 | 术式表 / 检查表 | §5 |
+| 6 | 不适合人群 | §7 |
+| 7 | 认知边界 / 费用医保 / 流程 / 异常信号 | §2 + §3 + §4 |
+| 8 | 证据强度 | §17 |
+| 9 | FAQ ×6 | §9 |
+| 10 | 参考来源 | §13 |
+| 11 | 免责 | §14 |
+
+逐段要求与硬指标见 `references/dept-page.md`。
+
+## 21. 粘贴件与体积（要发布才看）
+
+后台 `content` 列是 MySQL `TEXT`，**上限 65,535 字节**（中文一字 3 字节）。一篇 5,000 汉字的介绍页，文字本身就 15 KB，每个 `<p>` 再带 `font-size / line-height / color / text-align`，标准粘贴件 30—40 KB 是常态；更新已上线文章时旧正文还占着位置，两份相加就报：
+
+```
+SQLSTATE[22001]: 1406 Data too long for column 'content'
+```
+
+**不要直接把 `article.html` 粘进去**。跑：
+
+```bash
+python scripts/make_paste.py <稿件目录>
+```
+
+它会做三件事，然后出两份粘贴件到系统临时目录：
+
+| 动作 | 说明 |
+|---|---|
+| 去垃圾 | 抽掉浏览器复制带出的 `scrollbar-*`、`-ms-*`、`mso-*`、整条 `font-family`、`background-color:#FFFFFF` |
+| 压公共样式 | 精简版把 `font-size:16px / line-height:1.9 / color:#3D3D3D` 提到外层一个 `<div>` |
+| 修表格 | 所有 `<table>` 宽度改成 `100%` |
+
+| 输出 | 用途 |
+|---|---|
+| `paste.html` | 标准版，样式最全 |
+| `paste-min.html` | 精简版，**默认粘这个**，比标准小 2—15% |
+| `preview.html` | 三点按钮（精简/标准/带浏览器样式），用 `preview.py` 起 http 服务后能点复制 |
+
+**粘之前先清空**：编辑已有文章的正文框 `Ctrl+A` → 删除 → 确认空了 → 再粘。不清空就是新旧相加，这是 1406 的头号原因。
+
+体积三档：`<55%` 直接粘；`55—85%` 用精简版且必须清空；`>85%` 拆篇或砍段，别去试提交。
+
+**从源头就写轻一点**：手写时可以让一个外层 `<div>` 承载公共字体字号，段落只写 `margin` 与 `text-align`，粘出来一样的效果，体积小一截：
+
+```html
+<div style="font-size:16px;line-height:1.9;color:#3D3D3D;font-family:inherit;">
+<p style="margin:0 0 14px;text-align:justify;">正文段落……</p>
+```

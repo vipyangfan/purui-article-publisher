@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""check_similarity.py —— 同质化体检：把新稿与 output/ 里已有稿件横向比对。
+"""check_similarity.py —— 同质化体检：把新稿与稿件库里已有稿件横向比对。
 
 用法：
-    python scripts/check_similarity.py output/<slug>/article.html
-    python scripts/check_similarity.py output/<slug>/article.html --corpus output
-    python scripts/check_similarity.py output/<slug>/article.html --verbose
+    python scripts/check_similarity.py <稿件目录>/article.html
+    python scripts/check_similarity.py <稿件目录>/article.html --corpus <稿件根目录>
+    python scripts/check_similarity.py <稿件目录>/article.html --verbose
+
+默认对照范围：稿件所在目录的上一级（即「普瑞稿件」），只看两层内的 article*.html；
+第一篇没有旧稿可比，会直接放行。
 
 判据（任一触发即提示）：
   1. 12 字片段覆盖率 >15%（warn）/ >30%（error）—— 文字层面撞车
@@ -82,7 +85,8 @@ def longest_common(a, b, floor=30):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("target")
-    ap.add_argument("--corpus", default="output")
+    ap.add_argument("--corpus", default="",
+                    help="对照的稿件根目录，默认取稿件所在目录的上一级")
     ap.add_argument("--verbose", action="store_true")
     a = ap.parse_args()
 
@@ -93,8 +97,12 @@ def main():
     my_h2 = h2s(html)
     my_paras = paragraphs(html)
 
-    others = [p for p in glob.glob(os.path.join(a.corpus, "**", "article.html"), recursive=True)
-              if os.path.abspath(p) != os.path.abspath(a.target)]
+    corpus = os.path.abspath(a.corpus) if a.corpus else \
+        os.path.dirname(os.path.dirname(os.path.abspath(a.target)))
+    pats = [os.path.join(corpus, "*", "article*.html"),
+            os.path.join(corpus, "*", "*", "article*.html")]
+    others = sorted({p for pat in pats for p in glob.glob(pat)
+                     if os.path.abspath(p) != os.path.abspath(a.target)})
     if not others:
         print("[ok] corpus 里没有其他稿件，无从比对（第一篇不构成同质化）")
         return 0
@@ -103,7 +111,7 @@ def main():
     pairs = []
     for p in others:
         other = open(p, encoding="utf-8").read()
-        name = os.path.relpath(os.path.dirname(p), a.corpus)
+        name = os.path.relpath(os.path.dirname(p), corpus)
         cov = coverage(me, plain(other))
         pairs.append((cov, name, p))
 
@@ -166,7 +174,7 @@ def main():
     for p in others:
         if os.path.abspath(p) in twins:
             continue
-        name = os.path.relpath(os.path.dirname(p), a.corpus)
+        name = os.path.relpath(os.path.dirname(p), corpus)
         for t in h2s(open(p, encoding="utf-8").read()):
             other_h2[t].append(name)
     dup = [(t, v) for t, v in other_h2.items() if t in my_h2]
@@ -216,7 +224,7 @@ def main():
                 len(re.findall(r"<h3", html)))
 
     my_shape = shape(html)
-    same = [os.path.relpath(os.path.dirname(p), a.corpus) for p in others
+    same = [os.path.relpath(os.path.dirname(p), corpus) for p in others
             if os.path.abspath(p) not in twins and shape(open(p, encoding="utf-8").read()) == my_shape]
     if same and my_shape[0] >= 8:
         infos.append(f"结构与 {len(same)} 篇完全相同（H2 {my_shape[0]} / 表 {my_shape[1]} / H3 {my_shape[2]}）：同题材无妨，跨题材就该换骨架变体")

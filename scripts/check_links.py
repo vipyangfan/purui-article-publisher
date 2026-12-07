@@ -3,7 +3,7 @@
 """链接体检：把成品、模板、引用池里的 URL 全部真访问一遍。
 
 用法：
-    python scripts/check_links.py output/<slug>/article.html
+    python scripts/check_links.py <稿件目录>/article.html
     python scripts/check_links.py --all          # 成品 + 模板 + citations.json + kb.json
     python scripts/check_links.py --all --kb     # 再加两站官网全部医生页/设备页
 
@@ -137,7 +137,7 @@ def collect(args):
             for u in urls_from_file(f):
                 add(u, short_name(f))
     if args.all:
-        for f in (glob.glob(os.path.join(ROOT, "output", "*", "article.html"))
+        for f in (glob.glob(os.path.join(ROOT, "output", "*", "article*.html"))
                   + glob.glob(os.path.join(ROOT, "templates", "**", "*.html"), recursive=True)
                   + glob.glob(os.path.join(ROOT, "templates", "*.md"))
                   + glob.glob(os.path.join(ROOT, "references", "*.md"))):

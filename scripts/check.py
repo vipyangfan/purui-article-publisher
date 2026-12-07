@@ -3,8 +3,8 @@
 check.py —— 发布前自检：格式 / 合规 / SEO 三项，一次跑完。
 
 用法：
-    python check.py output/<slug>/fields.json
-    python check.py output/<slug>/article.html
+    python check.py <稿件目录>/article.html              # 自动带同目录 fields.json
+    python check.py <稿件目录>/fields.json
 
 退出码：0 = 通过（可能有 warning）；1 = 有 error，不允许发布。
 """
@@ -95,13 +95,15 @@ BAD_SOURCES = (
 )
 
 
-def check_structure(html, plain, cjk, ch, errs, warns):
+def check_structure(html, plain, cjk, ch, errs, warns, genre="article"):
     """长文骨架硬检测：H2 密度 / FAQ / 参考来源 / 权威外链 / 证据等级。
 
     不做目录（站点无 TOC 组件）；正文若出现 #sN 锚点只提醒删除。
 
     科普长文（44）按完整标准；问答（43）放宽数量但保留引用要求；
     新闻公告（46/50）只查引用，不查结构密度——那两类本来不是这个体裁。
+    介绍页（genre=dept）与科普长文共用可核验性要求，但骨架不同：不写结论节，
+    改用简介 + 实力四小节，额外要表格与内链，见 references/dept-page.md。
     """
     # 体量兜底：栏目挂错不能让长文按短稿标准过审。
     # 实测事故：2492 字挂「常见问答」（43），参考来源要求从 4 条自动降到 3 条，
@@ -183,6 +185,26 @@ def check_structure(html, plain, cjk, ch, errs, warns):
             warns.append(f"参考来源里有 {len(loose)} 条不是官网/政府学会/期刊：{loose[0]}"
                          "——按 §9.1 换源，或删掉这条引用")
 
+    # 介绍页专查：自动核对骨架里的四小节、表格与内链（缺了「科室实力」那块就是空架子）
+    if genre == "dept":
+        n_tbl = html.count("<table")
+        if n_tbl < 4:
+            warns.append(f"介绍页表格只有 {n_tbl} 张，建议 ≥4：设备 / 术式 / 术前检查 / 就诊流程各一张")
+        # 简介块按设计不带 H2（页面顶部已显示分类名），所以认蓝底左框或「简介」字样，
+        # 不能只认小标题，否则合规写法反被报错。
+        has_intro = bool(re.search(r"<blockquote", html[:6000], re.I)) or bool(
+            re.search(r"(简介|概况|专科介绍|科室介绍)", plain[:1500]))
+        if not has_intro:
+            warns.append("介绍页开头应有蓝底简介块（4—5 段，不带 H2），开头 1500 字里没找到")
+        miss = [p for p in ("医生团队", "设备", "病例", "资质") if p not in plain]
+        if miss:
+            warns.append("介绍页「实力」段缺小节：" + "、".join(miss)
+                         + "（医生团队／检查与手术设备／复杂病例／资质与授牌，四节缺一不可）")
+        inner = [u for u in re.findall(r'href="(https?://[^"]+)"', html)
+                 if any(d in u for d in OWN_DOMAINS)]
+        if len(set(inner)) < 8:
+            warns.append(f"介绍页站内内链 {len(set(inner))} 条，建议 ≥8（医生页 ≥3、设备页 ≥1、科室页 1）")
+
     # 编辑与审阅声明
     if long_form and not ("本文由" in plain and ("不能替代" in plain or "不构成" in plain)):
         errs.append("缺少编辑声明：导语后需一段「本文由××科整理，依据××指南……不能替代面诊」")
@@ -214,6 +236,16 @@ def run(f):
     limits = {"44": (2200, 2500), "43": (350, 400), "46": (450, 600), "45": (450, 600), "50": (100, 150)}
     min_cjk, soft_cjk = limits.get(ch, (800, 1200))
 
+    # 体裁：article（文章页，默认）/ dept（科室介绍页）。介绍页信息面更宽，
+    # 字数与表格要求比科普长文高一档，但结构骨架不同（见 references/dept-page.md）。
+    genre = str(f.get("genre") or "article").strip().lower()
+    if genre in ("dept", "intro", "介绍页", "科室介绍"):
+        genre = "dept"
+        if ch == "44":
+            min_cjk, soft_cjk = 4000, 4500
+    else:
+        genre = "article"
+
     # ---------------- 格式
     for tag in BAD_TAGS:
         if re.search(r"<%s[\s>]" % tag, html, re.I):
@@ -222,6 +254,31 @@ def run(f):
         errs.append("正文残留 ::: 指令标记（指令块未闭合），请检查 Markdown")
     if re.search(r'class="(?!rich_pages)', html):
         warns.append("正文出现 class 属性，站点样式不保证生效，建议全部改为内联 style")
+
+    # 体积：后台 content 列是 MySQL TEXT，上限 65,535 字节。超了提交必报
+    # SQLSTATE[22001] 1406 Data too long，而且是在填完所有字段之后才报。
+    nbytes = len(html.encode("utf-8"))
+    ratio = nbytes * 100.0 / 65535
+    if ratio >= 85:
+        errs.append(f"正文 {nbytes:,} B，占后台 content 列（65,535 B）{ratio:.0f}%，"
+                    "提交会报 1406 Data too long——删内容或拆两篇，见 SKILL §4.5")
+    elif ratio >= 55:
+        warns.append(f"正文 {nbytes:,} B，占 content 列 {ratio:.0f}%；贴进已有文章前必须清空旧正文，"
+                     "并改用 make_paste.py 生成的 paste-min.html")
+
+    # 后台模板文末自带免责句，正文再写一遍，读者会看到两遍、也像粘错
+    dup_tpl = [s for s in ("具体诊疗方案以到院检查为准", "本文不替代面诊") if s in plain]
+    if dup_tpl:
+        warns.append("正文含后台模板自带的免责句（" + "、".join(dup_tpl) + "）——"
+                     "模板文末会自动输出一次，正文删掉这句，别重复")
+
+    # 首个 H2 与后台标题/分类名重复：页面顶部已有标题，正文再起一个同名小节等于写两遍
+    m2 = re.search(r"<h2[^>]*>([\s\S]*?)</h2>", html)
+    if m2 and title:
+        h2t = text_of(m2.group(1))
+        if h2t and (h2t == title or h2t in title or title in h2t):
+            warns.append(f"首个 H2「{h2t}」与标题字段「{title}」重复——页面顶部已显示标题，"
+                         "正文首节换个角度命名（如「谁在这里做手术」），别把标题再写一遍")
 
     imgs = re.findall(r'<img[^>]+src="([^"]+)"', html)
     for src in imgs:
@@ -235,7 +292,7 @@ def run(f):
     elif cjk < soft_cjk:
         warns.append(f"正文 {cjk} 汉字，偏短（栏目 {ch} 建议 ≥ {soft_cjk} 字）")
 
-    check_structure(html, plain, cjk, ch, errs, warns)
+    check_structure(html, plain, cjk, ch, errs, warns, genre)
 
     # ---------------- 合规
     hit = [w for w in BANNED if w in plain]
@@ -340,9 +397,15 @@ def run(f):
         errs.append("正文不要写 H1：模板已用文章标题渲染 H1，重复会破坏结构")
 
     # ---------------- 知识库核验（医生/设备必须来自本院公示页）
-    # site 缺省时看院区标签兜底，否则越秀稿会被当成番禺稿，院区归属检测反向误报
+    # site 必须由 fields.json 明确给出。缺了就只按院区标签兜底跑完检查，
+    # 同时提醒补字段——不静默猜，否则越秀稿会被当成番禺稿，院区归属检测反向误报。
     _lbl = (f.get("_meta") or {}).get("label", "")
-    site = f.get("site") or ("purui" if "越秀" in _lbl else "pr")
+    if f.get("site") in ("pr", "purui"):
+        site = f["site"]
+    else:
+        site = "purui" if "越秀" in _lbl else "pr"
+        warns.append(f"fields.json 没写 site，本次按「{site}」校验院区归属；"
+                     f"请补 \"site\": \"pr\" 或 \"purui\"，否则另一站的医生/设备会误判")
     kb = KB.get(site) or {}
     own_docs = {d.get("name"): d for d in (kb.get("doctors") or [])}
     own_doc_urls = {d.get("url") for d in (kb.get("doctors") or [])}
@@ -364,14 +427,29 @@ def run(f):
         if cross:
             errs.append("出现另一院区的医生名：" + "、".join(cross)
                         + "（本院官网公示名单里没有，两站不能混用）")
-        # 点名职级：只写正/副高（院方口径「写比较出名的主任教授」）
+        # 点名职级：文章页只写正/副高（院方口径「写比较出名的主任教授」）；
+        # 官网 title 常只写职务（「屈光手术科副主任」），职称要回院方资料兜底，
+        # 否则副主任医师会被判成「非正副高」。
+        _fact_title = {d.get("name"): (d.get("title") or "") for d in (FACTS.get("doctors") or [])}
+
+        def _title_of(name, kb_title):
+            t = kb_title or ""
+            if "主任医师" not in t and "副主任医师" not in t:
+                t = _fact_title.get(name) or t
+            return t
+
         low = [n for n, d in own_docs.items()
                if n and n in plain
-               and "副主任医师" not in (d.get("title") or "")
-               and "主任医师" not in (d.get("title") or "")]
+               and "副主任医师" not in _title_of(n, d.get("title"))
+               and "主任医师" not in _title_of(n, d.get("title"))]
         if low:
-            warns.append("点名了非主任/副主任医师：" + "、".join(low)
-                         + "——读者记不住，也削弱专业归属，建议只写正/副高")
+            if genre == "dept":
+                warns.append("团队名单含 " + str(len(low)) + " 位非正/副高：" + "、".join(low)
+                             + "——介绍页列全科名单可以，但这些名字只放名单里，"
+                               "不单独开专家卡、不写进摘要")
+            else:
+                warns.append("点名了非主任/副主任医师：" + "、".join(low)
+                             + "——读者记不住，也削弱专业归属，建议只写正/副高")
 
     # 标题与摘要同样算「点名」：meta description 会进搜索结果，患者先看到的是它，
     # 而 check 以前只扫正文。实测事故：摘要点了正文没有的主治医师，正文两位、
@@ -385,8 +463,8 @@ def run(f):
                         + "——摘要直接进搜索结果，与正文对不上就是自相矛盾；写进正文，或从摘要删")
         ghost_low = [n for n, d in own_docs.items()
                      if n and n in surface and n not in plain
-                     and "副主任医师" not in (d.get("title") or "")
-                     and "主任医师" not in (d.get("title") or "")]
+                     and "副主任医师" not in _title_of(n, d.get("title"))
+                     and "主任医师" not in _title_of(n, d.get("title"))]
         if ghost_low:
             warns.append("摘要点了非主任/副主任医师：" + "、".join(ghost_low)
                          + "——对外只写正/副高，摘要尤其不要破例")
@@ -419,12 +497,27 @@ def run(f):
                 out.add(name[: -len(suf)])
         return out
 
+    # 截词命中要排掉「检查项」：院方资料里的「角膜内皮移植术」会被截成「角膜内皮」，
+    # 再撞上正文的检查项「角膜内皮细胞计数」——这类命中是把检查当成术式，属误报。
+    CHECK_TAIL = re.compile(r"(细胞|计数|检查|功能|厚度|形态|密度)")
+
+    def _hit_name(nm):
+        if nm in plain:
+            return True
+        for s in _stems(nm):
+            if s == nm:
+                continue
+            for m in re.finditer(re.escape(s), plain):
+                if not CHECK_TAIL.match(plain[m.end():m.end() + 2]):
+                    return True
+        return False
+
     cross_site = []
     for x in (FACTS.get("services") or []) + (FACTS.get("equipment") or []):
         if x.get("site") != other_site:
             continue
         nm = (x.get("item") or x.get("name") or "").strip()
-        if len(nm) >= 4 and any(s in plain for s in _stems(nm)):
+        if len(nm) >= 4 and _hit_name(nm):
             cross_site.append(nm)
     if cross_site:
         site_cn = {"pr": "番禺", "purui": "越秀"}
@@ -508,6 +601,7 @@ def run(f):
     _ext = [u for u in re.findall(r'href="(https?://[^"]+)"', html)
             if not any(d in u for d in OWN_DOMAINS)]
     _auth = [u for u in _ext if any(d in u for d in AUTH_DOMAINS)]
+    print(f"体裁：{genre}（{'科室介绍页' if genre == 'dept' else '文章页'}）/ 栏目 {ch}")
     print(f"正文：{cjk} 汉字 / 图片 {len(imgs)} 张 / 表格 {html.count('<table')} 个 / "
           f"H2 {_h2} 个 / H3 {html.count('<h3')} 个")
     print(f"结构：H2 {_h2} 个 / FAQ {html.count('<h3')} 组 / 参考来源 {_refs} 条 / "

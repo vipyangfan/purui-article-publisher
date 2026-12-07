@@ -3,11 +3,11 @@
 build.py —— 把「一篇 Markdown 文章」编译成普瑞两站后台可直接粘贴 / 可直发的成品包。
 
 用法：
-    python build.py article.md                 # 输出到 output/<slug>/
+    python build.py article.md                 # 输出到 <稿件目录>/
     python build.py article.md --out dist      # 指定输出根目录
     python build.py article.md --fragment-only # 只输出正文片段 article.html
 
-产物（默认 output/<slug>/）：
+产物（默认 <稿件目录>/）：
     article.html   纯正文 HTML 片段：后台编辑器里「源码模式」粘贴，或整段复制
     preview.html   带站点 CSS 的预览页 + 一键复制正文按钮
     fields.json    后台表单字段（标题/栏目/SEO/摘要/缩略图/正文），发布时逐项照着填
@@ -976,7 +976,7 @@ def render_directive(kind, buf):
 # ---------------------------------------------------------------- 组装
 
 
-def build(md_path, out_root="output", fragment_only=False, site_key=None):
+def build(md_path, out_root="普瑞稿件", fragment_only=False, site_key=None):
     """site_key 支持 pr / purui / both（both = 一城两院各出一份）。"""
     raw = open(md_path, encoding="utf-8").read()
     meta, _ = split_front(raw)
@@ -1050,7 +1050,7 @@ def _substitute(raw, site_key):
     return raw
 
 
-def build_one(raw, site_key, out_root="output", fragment_only=False, md_path="article.md"):
+def build_one(raw, site_key, out_root="普瑞稿件", fragment_only=False, md_path="article.md"):
     raw = _substitute(raw, site_key)
     meta, body = split_front(raw)
     site_key = site_key or meta.get("site", "pr")
@@ -1190,7 +1190,7 @@ btn.addEventListener('click', async () => {{
 def main():
     ap = argparse.ArgumentParser(description="Markdown → 普瑞官网后台可粘贴 HTML")
     ap.add_argument("md")
-    ap.add_argument("--out", default="output")
+    ap.add_argument("--out", default="普瑞稿件")
     ap.add_argument("--site", default=None, help="pr=番禺(默认) purui=越秀 both=两站各一份")
     ap.add_argument("--fragment-only", action="store_true")
     a = ap.parse_args()

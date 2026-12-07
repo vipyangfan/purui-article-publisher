@@ -3,8 +3,8 @@
 """SEO / GEO 审计：照 AITDK 那两份报告的口径，对一篇文章逐项打分。
 
 用法：
-    python scripts/audit.py output/<slug>/article.html      # 审稿（离线，正文可控项）
-    python scripts/audit.py output/<slug>/fields.json       # 同上，字段一起读
+    python scripts/audit.py <稿件目录>/article.html          # 审稿（离线，正文可控项）
+    python scripts/audit.py <稿件目录>/fields.json          # 字段一起读
     python scripts/audit.py https://www.pr020.com/ophthalmologyknowledge/1406   # 审已发布页面
 
 离线模式只评「写稿能控制」的项；canonical / robots / sitemap / JSON-LD / og 这些
@@ -20,6 +20,8 @@ import sys
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 CTX = ssl.create_default_context()
@@ -93,6 +95,10 @@ def audit_offline(html, fields):
     seo_title = (fields.get("seotitle") or fields.get("title") or "").strip()
     desc = (fields.get("description") or "").strip()
     kws = [k for k in re.split(r"[,，、\s]+", fields.get("keywords") or "") if k]
+    # 体裁：介绍页（dept）的简介块与医生段天然比科普小节长，
+    # 其余项口径不变——可核验性两套一样。
+    genre = str(fields.get("genre") or "article").strip().lower()
+    dept = genre in ("dept", "intro", "介绍页", "科室介绍")
 
     # ---------------- SEO：可抓取与外观
     n = len(seo_title)
@@ -189,8 +195,9 @@ def audit_offline(html, fields):
 
     sizes = [cjk_count(text_of(b)) for _, b in secs]
     avg = sum(sizes) / max(len(sizes), 1)
-    a.add("geo", "pass" if 80 <= avg <= 400 else "warn", "章节大小",
-          f"平均每节 {avg:.0f} 字（建议 100—300）")
+    cap = 700 if dept else 400          # 介绍页的简介块／医生段本来就更长
+    a.add("geo", "pass" if 80 <= avg <= cap else "warn", "章节大小",
+          f"平均每节 {avg:.0f} 字（建议 100—{300 if not dept else 600}）")
 
     has_evid = bool(re.search(r"证据(?:等级|强度|有多硬)", plain))
     a.add("geo", "pass" if has_evid else "fail", "证据强度段",
@@ -207,7 +214,10 @@ def audit_offline(html, fields):
     faq = max(html.count("<h3"), plain.count("Q："))
     a.add("geo", "pass" if faq >= 6 else "warn", "FAQ 组数", f"{faq} 组（建议 ≥6）")
 
-    docs = len([u for u in links if any(d in u for d in OWN) and re.search(r"(Specialist|doctor|physician)", u, re.I)])
+    # 医生页 URL 两站都形如 /Refractive-Surgery/18、/Cataract-Specialist/22，
+    # 只认 Specialist 会把「-Surgery/18」这类医生页漏掉（介绍页的医生卡全中这一条）。
+    docs = len([u for u in links if any(d in u for d in OWN)
+                and re.search(r"(?:Specialist|doctor|physician|Surgery|zhuanjia)/\d+", u, re.I)])
     eq = len([u for u in links if any(d in u for d in OWN) and "/equipment/" in u])
     a.add("geo", "pass" if docs or eq else "warn", "实体内链",
           f"医生页 {docs} 条 / 设备页 {eq} 条")
@@ -334,12 +344,12 @@ def report(a, target, out_path=None):
              f"- SEO：{seo}/100 · {grade(seo)}（{seo_pass}/{seo_n} 项通过）",
              f"- GEO：{geo}/100 · {grade(geo)}（{geo_pass}/{geo_n} 项通过）", ""]
     icon = {"pass": "PASS", "warn": "WARN", "fail": "FAIL", "skip": "SKIP"}
-    for g, label in (("seo", "SEO"), ("geo", "GEO"), ("tpl", "模板层（发布后确认，不计分）")):
+    for g, label_ in (("seo", "SEO"), ("geo", "GEO"), ("tpl", "模板层（发布后确认，不计分）")):
         rows = [i for i in a.items if i[0] == g]
         if not rows:
             continue
         sc = a.score(g)[0]
-        head = f"## {label}" + (f" — {sc}/100" if sc is not None else "")
+        head = f"## {label_}" + (f" — {sc}/100" if sc is not None else "")
         lines += [head, ""]
         for _, st, name, detail, _w in rows:
             lines.append(f"- [{icon[st]}] {name}：{detail}")
@@ -354,6 +364,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("target")
     ap.add_argument("--out", default="")
+    ap.add_argument("--no-file", action="store_true", help="只打分数，不写 audit.md")
     args = ap.parse_args()
 
     t = args.target
@@ -370,7 +381,9 @@ def main():
             a.title = fields.get("title", os.path.basename(t))
 
     out = args.out
-    if not out and not t.startswith("http"):
+    if args.no_file:
+        out = ""
+    elif not out and not t.startswith("http"):
         out = os.path.join(os.path.dirname(os.path.abspath(t)), "audit.md")
     text, seo, geo = report(a, t, out)
 
