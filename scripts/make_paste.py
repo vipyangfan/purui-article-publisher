@@ -270,13 +270,21 @@ def main():
     print(f"  article.html          {n_art:>7,} B  {n_art * 100.0 / LIMIT:5.1f}%  {size(n_art)}  汉字 {cjk}")
     print(f"  paste.html（标准）     {n_std:>7,} B  {n_std * 100.0 / LIMIT:5.1f}%  {size(n_std)}")
     print(f"  paste-min.html（精简） {n_mini:>7,} B  {n_mini * 100.0 / LIMIT:5.1f}%  {size(n_mini)}")
-    print(f"  粘精简版后剩余         {LIMIT - n_mini:>7,} B")
+    rem = LIMIT - n_mini
+    if rem >= 0:
+        print(f"  粘精简版后剩余         {rem:>7,} B")
+    else:
+        print(f"  距上限还差             {-rem:>7,} B（超了，必须减内容）")
+    use_min = n_mini <= n_std
+    pick = "paste-min.html（精简版）" if use_min else "paste.html（标准版，源本身已经很干净，精简反而更大）"
+    print(f"  → 粘 {pick}")
     if n_mini >= LIMIT * 0.85:
         print("[x] 精简版仍超 85%，粘进已有文章必失败：删一段、或拆成两篇再发")
     elif n_mini >= LIMIT * 0.55:
-        print("[!] 超过一半容量：用精简版，且必须先把旧正文全选删除")
+        print(f"[!] 超过一半容量：粘 {'paste-min.html' if use_min else 'paste.html'}，"
+              "且必须先把旧正文全选删除")
     else:
-        print("[ok] 体积安全：粘精简版，先清空旧正文")
+        print(f"[ok] 体积安全：粘 {'paste-min.html' if use_min else 'paste.html'}，先清空旧正文")
 
     dup = [s for s in TEMPLATE_SENTENCES if s in plain]
     if dup:
