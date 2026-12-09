@@ -1,0 +1,497 @@
+{
+ "_meta": {
+  "purpose": "国内眼科指南/共识原文库索引（中山大学中山眼科中心「指南共识」栏目，69 篇，全部有 PDF 直链）。写国内题材先在这里找原文，读完再取口径；引用进正文的条目另存 data/cn-sources.json。",
+  "source": "https://www.gzzoc.org.cn/taxonomy/term/362",
+  "count": 69,
+  "updated": "2026-12-09",
+  "rules": [
+   "这里是索引不是引用池：finding 要自己读 PDF 才写，不许按标题猜结论",
+   "引用格式：发布机构. 名称（年份）[J]. 期刊, 年, 卷(期): 页码. 名称用这篇 PDF 的封面上写的，别用栏目里的小写名"
+  ]
+ },
+ "items": [
+  {
+   "name": "非特异性眼眶炎症诊疗规范指南（2024）",
+   "category": "眼肿瘤与眼眶",
+   "year": "2024",
+   "url": "https://www.gzzoc.org.cn/node/14694",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2026-09/feiteyixingyankuangyanzhengzhenliaoguifanzhinan2024.pdf"
+  },
+  {
+   "name": "眼科病理标本送检专家共识（2024）",
+   "category": "检查与标准",
+   "year": "2024",
+   "url": "https://www.gzzoc.org.cn/node/14693",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2026-09/yankebinglibiaobensongjianzhuanjiagongshi2024.pdf"
+  },
+  {
+   "name": "儿童青少年近视普查中检测设备和设置标准化专家共识-2019",
+   "category": "屈光与近视",
+   "year": "2019",
+   "url": "https://www.gzzoc.org.cn/node/13979",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/ertongqingshaonianjinshipuchazhongjianceshebeiheshezhibiaozhunhuazhuanjiagongshi-2019.pdf"
+  },
+  {
+   "name": "中国婴幼儿视力评估专家共识-2023",
+   "category": "斜视与小儿",
+   "year": "2023",
+   "url": "https://www.gzzoc.org.cn/node/13978",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguoyingyouershilipingguzhuanjiagongshi-2023_0.pdf"
+  },
+  {
+   "name": "标准对数视力表-2011",
+   "category": "检查与标准",
+   "year": "2011",
+   "url": "https://www.gzzoc.org.cn/node/13977",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/biaozhunduishushilibiao-2011.pdf"
+  },
+  {
+   "name": "硬性透气性接触镜临床验配专家共识-2012",
+   "category": "其他",
+   "year": "2012",
+   "url": "https://www.gzzoc.org.cn/node/13976",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/yingxingtouqixingjiechujinglinchuangyanpeizhuanjiagongshi-2012.pdf"
+  },
+  {
+   "name": "光学矫正角膜不规则散光专家共识-2024",
+   "category": "屈光与近视",
+   "year": "2024",
+   "url": "https://www.gzzoc.org.cn/node/13975",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-11/guangxuejiaozhengjiaomobuguizesanguangzhuanjiagongshi-2024.pdf"
+  },
+  {
+   "name": "儿童屈光矫正专家共识-2017",
+   "category": "屈光与近视",
+   "year": "2017",
+   "url": "https://www.gzzoc.org.cn/node/13974",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/ertongquguangjiaozhengzhuanjiagongshi-2017_0.pdf"
+  },
+  {
+   "name": "彩色角膜接触镜规范验配白皮书-2022",
+   "category": "干眼与眼表",
+   "year": "2022",
+   "url": "https://www.gzzoc.org.cn/node/13973",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/caisejiaomojiechujingguifanyanpeibaipishu-2022.pdf"
+  },
+  {
+   "name": "中国早产儿视网膜病变筛查指南（2014年）",
+   "category": "眼底与视网膜",
+   "year": "2014",
+   "url": "https://www.gzzoc.org.cn/node/13972",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguozaochanershiwangmobingbianshaichazhinan2014nian.pdf"
+  },
+  {
+   "name": "中国早产儿视网膜病变分类和治疗专家共识（2023）",
+   "category": "眼底与视网膜",
+   "year": "2023",
+   "url": "https://www.gzzoc.org.cn/node/13971",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguozaochanershiwangmobingbianfenleihezhiliaozhuanjiagongshi2023.pdf"
+  },
+  {
+   "name": "早产儿视网膜病变玻璃体腔注药专家共识",
+   "category": "眼底与视网膜",
+   "year": "",
+   "url": "https://www.gzzoc.org.cn/node/13970",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zaochanershiwangmobingbianbolitiqiangzhuyaozhuanjiagongshi.pdf"
+  },
+  {
+   "name": "关于婴幼儿泪道相关疾病诊断及治疗的专家共识",
+   "category": "干眼与眼表",
+   "year": "",
+   "url": "https://www.gzzoc.org.cn/node/13969",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/guanyuyingyouerleidaoxiangguanjibingzhenduanjizhiliaodezhuanjiagongshi.pdf"
+  },
+  {
+   "name": "中国婴幼儿视力评估专家共识-2023",
+   "category": "斜视与小儿",
+   "year": "2023",
+   "url": "https://www.gzzoc.org.cn/node/13968",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguoyingyouershilipingguzhuanjiagongshi-2023_0.pdf"
+  },
+  {
+   "name": "中国婴幼儿全身麻醉下眼病检查专家共识-2022",
+   "category": "斜视与小儿",
+   "year": "2022",
+   "url": "https://www.gzzoc.org.cn/node/13967",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguoyingyouerquanshenmazuixiayanbingjianchazhuanjiagongshi-2022.pdf"
+  },
+  {
+   "name": "中国眼科术后感染性眼内炎诊疗专家共识-2022",
+   "category": "其他",
+   "year": "2022",
+   "url": "https://www.gzzoc.org.cn/node/13966",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-11/zhongguoyankeshoushuhouganranxingyanneiyanzhenliaozhuanjiagongshi-2022.pdf"
+  },
+  {
+   "name": "中国眼科基因治疗临床研究伦理审查专家共识-2022",
+   "category": "检查与标准",
+   "year": "2022",
+   "url": "https://www.gzzoc.org.cn/node/13965",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-11/zhongguoyankejiyinzhiliaolinchuangyanjiulunlishenchazhuanjiagongshi-2022_0.pdf"
+  },
+  {
+   "name": "高危新生儿眼病筛查分类管理专家共识-2024",
+   "category": "斜视与小儿",
+   "year": "2024",
+   "url": "https://www.gzzoc.org.cn/node/13964",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/gaoweixinshengeryanbingshaichafenleiguanlizhuanjiagongshi-2024.pdf"
+  },
+  {
+   "name": "Pediatric Cataract-2024",
+   "category": "国际指南",
+   "year": "2024",
+   "url": "https://www.gzzoc.org.cn/node/13963",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/pediatric_cataract-2024.pdf"
+  },
+  {
+   "name": "中国学龄儿童眼球远视储备、眼轴长度、角膜曲率参考区间及相关遗传因素专家共识-2022",
+   "category": "屈光与近视",
+   "year": "2022",
+   "url": "https://www.gzzoc.org.cn/node/13962",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguoxuelingertongyanqiuyuanshichubeiyanzhouzhangdujiaomoqulucankaoqujianjixiangguanyichuanyinsuzhuanjiagongshi-2022.pdf"
+  },
+  {
+   "name": "中国儿童弱视防治专家共识-2021",
+   "category": "斜视与小儿",
+   "year": "2021",
+   "url": "https://www.gzzoc.org.cn/node/13961",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguoertongruoshifangzhizhuanjiagongshi-2021_0.pdf"
+  },
+  {
+   "name": "中国白内障围手术期干眼防治专家共识-2021",
+   "category": "白内障",
+   "year": "2021",
+   "url": "https://www.gzzoc.org.cn/node/13960",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguobaineizhangweishoushuqiganyanfangzhizhuanjiagongshi-2021.pdf"
+  },
+  {
+   "name": "中国儿童白内障围手术期管理专家共识-2022",
+   "category": "白内障",
+   "year": "2022",
+   "url": "https://www.gzzoc.org.cn/node/13959",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguoertongbaineizhangweishoushuqiguanlizhuanjiagongshi-2022.pdf"
+  },
+  {
+   "name": "白内障健康管理流程专家共识-2024",
+   "category": "白内障",
+   "year": "2024",
+   "url": "https://www.gzzoc.org.cn/node/13958",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/baineizhangjiankangguanliliuchengzhuanjiagongshi-2024.pdf"
+  },
+  {
+   "name": "ATA_ETA甲状腺眼病管理共识",
+   "category": "国际指南",
+   "year": "",
+   "url": "https://www.gzzoc.org.cn/node/13996",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/ata_etajiazhuangxianyanbingguanligongshi_0.pdf"
+  },
+  {
+   "name": "中国皮肤基底细胞癌诊疗指南(2023)",
+   "category": "眼肿瘤与眼眶",
+   "year": "2023",
+   "url": "https://www.gzzoc.org.cn/node/14014",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguopifujidixibaoaizhenliaozhinan2023ban.pdf"
+  },
+  {
+   "name": "诊断和治疗基底细胞癌：基于欧洲共识的跨学科指南",
+   "category": "眼肿瘤与眼眶",
+   "year": "",
+   "url": "https://www.gzzoc.org.cn/node/14013",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhenduanhezhiliaojidixibaoaijiyuouzhougongshidekuaxuekezhinan.pdf"
+  },
+  {
+   "name": "NCCN基底细胞癌指南（Version 2.2024）",
+   "category": "眼肿瘤与眼眶",
+   "year": "2024",
+   "url": "https://www.gzzoc.org.cn/node/14012",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/nccnjidixibaoaizhinanversion_2.2024.pdf"
+  },
+  {
+   "name": "中国基底细胞癌皮肤镜特征专家共识（2019）",
+   "category": "眼肿瘤与眼眶",
+   "year": "2019",
+   "url": "https://www.gzzoc.org.cn/node/14011",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguojidixibaoaipifujingtezhengzhuanjiagongshi2019.pdf"
+  },
+  {
+   "name": "中国常见原发性皮肤T细胞淋巴瘤诊疗专家共识（2024）",
+   "category": "眼肿瘤与眼眶",
+   "year": "2024",
+   "url": "https://www.gzzoc.org.cn/node/14010",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguochangjianyuanfaxingpifutxibaolinbaliuzhenliaozhuanjiagongshi2024ban.pdf"
+  },
+  {
+   "name": "原发性中枢神经系统淋巴瘤诊断及治疗专家共识（2024）",
+   "category": "眼肿瘤与眼眶",
+   "year": "2024",
+   "url": "https://www.gzzoc.org.cn/node/14009",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/yuanfaxingzhongshushenjingxitonglinbaliuzhenduanjizhiliaozhuanjiagongshi2024.pdf"
+  },
+  {
+   "name": "淋巴瘤诊疗指南（2022年版）",
+   "category": "眼肿瘤与眼眶",
+   "year": "2022",
+   "url": "https://www.gzzoc.org.cn/node/14008",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/linbaliuzhenliaozhinan2022nianban.pdf"
+  },
+  {
+   "name": "头颈部鳞状细胞癌免疫检查点抑制剂治疗专家共识",
+   "category": "眼肿瘤与眼眶",
+   "year": "",
+   "url": "https://www.gzzoc.org.cn/node/14007",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/toujingbulinzhuangxibaoaimianyijianchadianyizhijizhiliaozhuanjiagongshi.pdf"
+  },
+  {
+   "name": "抗EGFR单抗联合免疫检查点抑制剂治疗头颈部鳞状细胞癌专家共识（2025年版）",
+   "category": "眼肿瘤与眼眶",
+   "year": "2025",
+   "url": "https://www.gzzoc.org.cn/node/14006",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/kangegfrdankanglianhemianyijianchadianyizhijizhiliaotoujingbulinzhuangxibaoaizhuanjiagongshi2025nianban_xueliqiong.pdf"
+  },
+  {
+   "name": "中国葡萄膜黑色素瘤诊疗专家共识",
+   "category": "眼底与视网膜",
+   "year": "",
+   "url": "https://www.gzzoc.org.cn/node/14005",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguoputaomoheisesuliuzhenliaozhuanjiagongshi.pdf"
+  },
+  {
+   "name": "导航引导单侧眼眶骨折重建术技术流程及操作的专家共识",
+   "category": "眼肿瘤与眼眶",
+   "year": "",
+   "url": "https://www.gzzoc.org.cn/node/14003",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/daohangyindaodanceyankuangguzhezhongjianshujishuliuchengjicaozuodezhuanjiagongshi.pdf"
+  },
+  {
+   "name": "中国视网膜母细胞瘤诊断和治疗指南（2019年）",
+   "category": "眼底与视网膜",
+   "year": "2019",
+   "url": "https://www.gzzoc.org.cn/node/14002",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguoshiwangmomuxibaoliuzhenduanhezhiliaozhinan2019nian_0.pdf"
+  },
+  {
+   "name": "中国单侧眼内期视网膜母细胞瘤诊疗专家共识（2019年）",
+   "category": "眼底与视网膜",
+   "year": "2019",
+   "url": "https://www.gzzoc.org.cn/node/14001",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguodanceyanneiqishiwangmomuxibaoliuzhenliaozhuanjiagongshi2019nian_0.pdf"
+  },
+  {
+   "name": "视网膜母细胞瘤影像检查与诊断及选择性眼动脉化疗专家共识",
+   "category": "眼底与视网膜",
+   "year": "",
+   "url": "https://www.gzzoc.org.cn/node/14000",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/shiwangmomuxibaoliuyingxiangjianchayuzhenduanjixuanzexingyandongmaihualiaozhuanjiagongshi.pdf"
+  },
+  {
+   "name": "儿童视网膜母细胞瘤规范化病理诊断共识",
+   "category": "眼底与视网膜",
+   "year": "",
+   "url": "https://www.gzzoc.org.cn/node/13999",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/ertongshiwangmomuxibaoliuguifanhuabinglizhenduangongshi.pdf"
+  },
+  {
+   "name": "2022中国肿瘤整合诊治指南（CACA) ——视网膜母细胞瘤",
+   "category": "眼底与视网膜",
+   "year": "2022",
+   "url": "https://www.gzzoc.org.cn/node/13998",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/2022zhongguozhongliuzhenghezhenzhizhinancaca_-shiwangmomuxibaoliu.pdf"
+  },
+  {
+   "name": "中国甲状腺相关眼病诊断和治疗指南(2022年)",
+   "category": "其他",
+   "year": "2022",
+   "url": "https://www.gzzoc.org.cn/node/13997",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguojiazhuangxianxiangguanyanbingzhenduanhezhiliaozhinan2022nian_0.pdf"
+  },
+  {
+   "name": "重复低强度红光照射辅助治疗儿童青少年近视专家共识-2022",
+   "category": "屈光与近视",
+   "year": "2022",
+   "url": "https://www.gzzoc.org.cn/node/13995",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongfudiqiangduhongguangzhaoshefuzhuzhiliaoertongqingshaonianjinshizhuanjiagongshi-2022.pdf"
+  },
+  {
+   "name": "中国儿童青少年近视防控公共卫生综合干预行动专家共识-2023",
+   "category": "屈光与近视",
+   "year": "2023",
+   "url": "https://www.gzzoc.org.cn/node/13994",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguoertongqingshaonianjinshifangkonggonggongweishengzongheganyuxingdongzhuanjiagongshi-2023.pdf"
+  },
+  {
+   "name": "应用于近视控制的多焦软镜验配专家共识-2023",
+   "category": "屈光与近视",
+   "year": "2023",
+   "url": "https://www.gzzoc.org.cn/node/13993",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/yingyongyujinshikongzhideduojiaoruanjingyanpeizhuanjiagongshi-2023.pdf"
+  },
+  {
+   "name": "人工智能在近视防治中的应用专家共识-2024",
+   "category": "屈光与近视",
+   "year": "2024",
+   "url": "https://www.gzzoc.org.cn/node/13992",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/rengongzhinengzaijinshifangzhizhongdeyingyongzhuanjiagongshi-2024.pdf"
+  },
+  {
+   "name": "近视管理白皮书-2022",
+   "category": "屈光与近视",
+   "year": "2022",
+   "url": "https://www.gzzoc.org.cn/node/13991",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/jinshiguanlibaipishu-2022.pdf"
+  },
+  {
+   "name": "近视防治指南-2024",
+   "category": "屈光与近视",
+   "year": "2024",
+   "url": "https://www.gzzoc.org.cn/node/13990",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/jinshifangzhizhinan-2024.pdf"
+  },
+  {
+   "name": "近视防控相关框架眼镜在近视管理中的应用专家共识-2023",
+   "category": "屈光与近视",
+   "year": "2023",
+   "url": "https://www.gzzoc.org.cn/node/13989",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/jinshifangkongxiangguankuangjiayanjingzaijinshiguanlizhongdeyingyongzhuanjiagongshi-2023.pdf"
+  },
+  {
+   "name": "角膜塑形镜验配流程专家共识-2021",
+   "category": "屈光与近视",
+   "year": "2021",
+   "url": "https://www.gzzoc.org.cn/node/13988",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/jiaomosuxingjingyanpeiliuchengzhuanjiagongshi-2021.pdf"
+  },
+  {
+   "name": "高度近视防控专家共识-2023",
+   "category": "屈光与近视",
+   "year": "2023",
+   "url": "https://www.gzzoc.org.cn/node/13987",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/gaodujinshifangkongzhuanjiagongshi-2023.pdf"
+  },
+  {
+   "name": "儿童青少年眼健康行为管理指南-2025",
+   "category": "斜视与小儿",
+   "year": "2025",
+   "url": "https://www.gzzoc.org.cn/node/13986",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/ertongqingshaonianyanjiankangxingweiguanlizhinan-2025.pdf"
+  },
+  {
+   "name": "儿童青少年近视中西医结合诊疗指南-2024",
+   "category": "屈光与近视",
+   "year": "2024",
+   "url": "https://www.gzzoc.org.cn/node/13985",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/ertongqingshaonianjinshizhongxiyijiehezhenliaozhinan-2024.pdf"
+  },
+  {
+   "name": "儿童青少年近视防控公共卫生策略分期专家共识-2022",
+   "category": "屈光与近视",
+   "year": "2022",
+   "url": "https://www.gzzoc.org.cn/node/13984",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/ertongqingshaonianjinshifangkonggonggongweishengceefenqizhuanjiagongshi-2022.pdf"
+  },
+  {
+   "name": "低浓度硫酸阿托品防控近视进展眼用制剂制备的专家共识-2023",
+   "category": "屈光与近视",
+   "year": "2023",
+   "url": "https://www.gzzoc.org.cn/node/13983",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/dinongduliusuanatuopinfangkongjinshijinzhanyanyongzhijizhibeidezhuanjiagongshi-2023.pdf"
+  },
+  {
+   "name": "低浓度阿托品滴眼液在儿童青少年近视防控中的应用专家共识-2024",
+   "category": "屈光与近视",
+   "year": "2024",
+   "url": "https://www.gzzoc.org.cn/node/13982",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/dinongduatuopindiyanyezaiertongqingshaonianjinshifangkongzhongdeyingyongzhuanjiagongshi-2024.pdf"
+  },
+  {
+   "name": "低浓度阿托品滴眼液在儿童青少年近视防控中的应用专家共识-2022",
+   "category": "屈光与近视",
+   "year": "2022",
+   "url": "https://www.gzzoc.org.cn/node/13981",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/dinongduatuopindiyanyezaiertongqingshaonianjinshifangkongzhongdeyingyongzhuanjiagongshi-2022.pdf"
+  },
+  {
+   "name": "中国老视矫正型人工晶状体临床应用专家共识-2025年",
+   "category": "白内障",
+   "year": "2025",
+   "url": "https://www.gzzoc.org.cn/node/13691",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguolaoshijiaozhengxingrengongjingzhuangtilinchuangyingyongzhuanjiagongshi-2025nian.pdf"
+  },
+  {
+   "name": "中国儿童睫状肌麻痹验光及安全用药专家共识-2019",
+   "category": "斜视与小儿",
+   "year": "2019",
+   "url": "https://www.gzzoc.org.cn/node/13980",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguoertongjiezhuangjimabiyanguangjianquanyongyaozhuanjiagongshi-2019.pdf"
+  },
+  {
+   "name": "眼前后节联合手术时机及人工晶状体植入等屈光策略专家共识-2025",
+   "category": "白内障",
+   "year": "2025",
+   "url": "https://www.gzzoc.org.cn/node/13685",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/yanqianhoujielianheshoushushijijirengongjingzhuangtizhirudengquguangceezhuanjiagongshi-2025.pdf"
+  },
+  {
+   "name": "超声乳化白内障吸除人工晶状体植入联合房角分离及房角切开术适应证及禁忌证专家推荐意见(2025)",
+   "category": "白内障",
+   "year": "2025",
+   "url": "https://www.gzzoc.org.cn/node/13839",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/chaoshengruhuabaineizhangxichurengongjingzhuangtizhirulianhefangjiaofenlijifangjiaoqiekaishushiyingzhengjijinjizhengzhuanjiatuijianyijian2025.pdf"
+  },
+  {
+   "name": "中国儿童斜视围手术期管理专家共识-2025",
+   "category": "斜视与小儿",
+   "year": "2025",
+   "url": "https://www.gzzoc.org.cn/node/13825",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguoertongxieshiweishoushuqiguanlizhuanjiagongshi-2025.pdf"
+  },
+  {
+   "name": "介入性青光眼共识治疗方案（2025国外）",
+   "category": "青光眼",
+   "year": "2025",
+   "url": "https://www.gzzoc.org.cn/node/13844",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/jieruxingqingguangyangongshizhiliaofangan2025guowai.pdf"
+  },
+  {
+   "name": "2025 中国带状疱疹病毒性角膜炎诊断和治疗 专家共识（2025年）",
+   "category": "干眼与眼表",
+   "year": "2025",
+   "url": "https://www.gzzoc.org.cn/node/13719",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/2025_zhongguodaizhuangpaozhenbingduxingjiaomoyanzhenduanhezhiliao_zhuanjiagongshi2025nian.pdf"
+  },
+  {
+   "name": "Optometric Clinical Practice Guideline Care of the Patient with Hyperopia-2008",
+   "category": "国际指南",
+   "year": "2008",
+   "url": "https://www.gzzoc.org.cn/node/13865",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/optometric_clinical_practice_guideline_care_of_the_patient_with_hyperopia-2008.pdf"
+  },
+  {
+   "name": "Refractive Errors Preferred Practice Pattern®-2023",
+   "category": "国际指南",
+   "year": "2023",
+   "url": "https://www.gzzoc.org.cn/node/13864",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/refractive_errors_preferred_practice_patternr-2023.pdf"
+  },
+  {
+   "name": "眼轴长度在近视防控管理中的应用专家共识-2023",
+   "category": "屈光与近视",
+   "year": "2023",
+   "url": "https://www.gzzoc.org.cn/node/13861",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/yanzhouzhangduzaijinshifangkongguanlizhongdeyingyongzhuanjiagongshi-2023.pdf"
+  },
+  {
+   "name": "应用折叠式人工玻璃体球囊（FCVB）治疗严重眼外伤及硅油依赖眼的专家共识（2025）",
+   "category": "眼底与视网膜",
+   "year": "2025",
+   "url": "https://www.gzzoc.org.cn/node/13731",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/yingyongzhedieshirengongbolitiqiunangfcvbzhiliaoyanzhongyanwaishangjiguiyouyilaiyandezhuanjiagongshi2025.pdf"
+  },
+  {
+   "name": "Pediatric Eye Evaluations Preferred Practice Pattern, PPP-2023",
+   "category": "国际指南",
+   "year": "2023",
+   "url": "https://www.gzzoc.org.cn/node/13860",
+   "pdf": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/pediatric_eye_evaluations_preferred_practice_pattern_ppp-2023.pdf"
+  }
+ ]
+}

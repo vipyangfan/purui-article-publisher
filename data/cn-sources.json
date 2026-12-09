@@ -1,0 +1,533 @@
+{
+ "_meta": {
+  "purpose": "国内权威来源池：中华医学会各学组指南/共识、国家卫健委文件。写国内题材优先从这里取，PubMed 池管国际文献。",
+  "rules": [
+   "只收国内官方发布、可打开原文的条目；url 为空表示只见到期刊卷期、还没找到可开链接，引用前必须先补链",
+   "发布机构与卷期页码来自两站已发文章的参考文献；两处写法不一致时以期刊原文为准，并在 note 里留痕",
+   "finding 只写原文明确写了的口径；没读过原文就留空，不许按标题推测结论",
+   "政府文件注意版本：同一主题发了新版就用新版（如近视/斜视/弱视 2026 年版已替代 2024 年版）"
+  ],
+  "source": "两站 /faq 与 /ophthalmologyknowledge 全部 1,287 篇（2026-12-09 抓取）中出现的参考文献",
+  "updated": "2026-12-09"
+ },
+ "refs": [
+  {
+   "key": "cn-cataract-guideline-2023",
+   "name": "中国成人白内障摘除手术指南（2023年）",
+   "issuer": "中华医学会眼科学分会白内障及人工晶状体学组",
+   "type": "指南",
+   "year": "2023",
+   "cite": "中华医学会眼科学分会白内障及人工晶状体学组. 中国成人白内障摘除手术指南（2023年）[J]. 中华眼科杂志, 2023, 59(12): 977-987.",
+   "url": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguochengrenbaineizhangzhaichushoushuzhinan-2023nian.pdf",
+   "verified": "2026-12-09",
+   "site_use": [
+    "purui020/faq/2081",
+    "purui020/ophthalmologyknowledge/862",
+    "purui020/ophthalmologyknowledge/1390"
+   ],
+   "scope": [
+    "白内障",
+    "双眼手术间隔",
+    "术前检查",
+    "术后复查节点"
+   ],
+   "note": "站内引用最多（19 处）。PDF 在南沙院区（gzzoc）站点，可直开。"
+  },
+  {
+   "key": "nhc-cataract-spec-2026",
+   "name": "成人白内障手术操作规范（2026年版）",
+   "issuer": "国家卫生健康委员会",
+   "type": "政府文件",
+   "year": "2026",
+   "cite": "国家卫生健康委员会. 成人白内障手术操作规范（2026年版）[Z/OL].",
+   "url": "https://www.nhc.gov.cn/yzygj/c100067/202604/5ba49ac3bf3148d8baab72c7547cc1bb/files/%E6%88%90%E4%BA%BA%E7%99%BD%E5%86%85%E9%9A%9C%E6%89%8B%E6%9C%AF%E6%93%8D%E4%BD%9C%E8%A7%84%E8%8C%83%EF%BC%882026%E5%B9%B4%E7%89%88%EF%BC%89-20260410182029693.pdf",
+   "verified": "2026-12-09",
+   "site_use": [
+    "purui020/faq/2081",
+    "purui020/faq/1985"
+   ],
+   "scope": [
+    "白内障",
+    "术前检查项目",
+    "手术操作规范"
+   ],
+   "note": "卫健委官网 PDF，可直开。写「手术怎么做、术前查什么」时有国家文件口径，比学会共识更硬。"
+  },
+  {
+   "key": "cn-cataract-health-2024",
+   "name": "白内障健康管理流程专家共识（2024版）",
+   "issuer": "中国康复医学会视觉康复专业委员会",
+   "type": "共识",
+   "year": "2024",
+   "cite": "中国康复医学会视觉康复专业委员会. 白内障健康管理流程专家共识（2024版）[J]. 中华预防医学杂志, 2025, 59(3): 263-270. DOI: 10.3760/cma.j.cn112150-20241223-01029.",
+   "url": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/baineizhangjiankangguanliliuchengzhuanjiagongshi-2024.pdf",
+   "verified": "2026-12-09",
+   "site_use": [
+    "purui020/ophthalmologyknowledge/1390",
+    "purui020/faq/2093"
+   ],
+   "scope": [
+    "白内障",
+    "术后随访节奏",
+    "多焦点 IOL 适应期"
+   ],
+   "note": "机构写法站内不一致：/ophthalmologyknowledge/1390 写「中国康复医学会视觉康复专业委员会」，/faq/2093 写「中华医学会…学组」。以期刊原文（中华预防医学杂志 2025;59(3)）为准。（链接取自中山眼科中心指南共识库 PDF 直链）"
+  },
+  {
+   "key": "cn-child-amblyopia-2021",
+   "name": "中国儿童弱视防治专家共识（2021年）",
+   "issuer": "中华医学会眼科学分会斜视与小儿眼科学组",
+   "type": "共识",
+   "year": "2021",
+   "cite": "中华医学会眼科学分会斜视与小儿眼科学组. 中国儿童弱视防治专家共识（2021年）[J]. 中华眼科杂志, 2021.",
+   "url": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguoertongruoshifangzhizhuanjiagongshi-2021_0.pdf",
+   "verified": "2026-12-09",
+   "site_use": [
+    "purui020/faq/2095"
+   ],
+   "scope": [
+    "弱视",
+    "遮盖治疗",
+    "儿童斜弱视"
+   ],
+   "note": "写遮盖时长、依从性时可引。（链接取自中山眼科中心指南共识库 PDF 直链）"
+  },
+  {
+   "key": "cn-pathologic-myopia-2023",
+   "name": "高度近视防控专家共识（2023）",
+   "issuer": "中华医学会眼科学分会眼视光学组",
+   "type": "共识",
+   "year": "2023",
+   "cite": "中华医学会眼科学分会眼视光学组. 高度近视防控专家共识（2023）[J]. 中华眼视光学与视觉科学杂志, 2023, 25(6).",
+   "url": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/gaodujinshifangkongzhuanjiagongshi-2023.pdf",
+   "verified": "2026-12-09",
+   "site_use": [
+    "purui020/faq/2103",
+    "purui020/ophthalmologyknowledge/1077"
+   ],
+   "scope": [
+    "高度近视",
+    "眼底筛查间隔",
+    "近视防控"
+   ],
+   "note": "眼视光学组的核心文件，写「高度近视要不要查眼底、多久查一次」直接用它。yiigle 页面标题已核验。（链接取自中山眼科中心指南共识库 PDF 直链）"
+  },
+  {
+   "key": "cn-diabetic-eye-2021",
+   "name": "糖尿病相关眼病防治多学科中国专家共识（2021年版）",
+   "issuer": "中华医学会糖尿病学分会视网膜病变学组",
+   "type": "共识",
+   "year": "2021",
+   "cite": "中华医学会糖尿病学分会视网膜病变学组. 糖尿病相关眼病防治多学科中国专家共识（2021年版）[J]. 中华糖尿病杂志, 2021.",
+   "url": "https://rs.yiigle.com/cmaid/1342521",
+   "verified": "2026-12-09",
+   "site_use": [
+    "purui020/faq/2099",
+    "purui020/faq/2100",
+    "purui020/faq/1412"
+   ],
+   "scope": [
+    "糖尿病视网膜病变",
+    "糖网筛查",
+    "全身病与眼"
+   ],
+   "note": "跨学科共识，写「血糖控制与眼底」时比纯眼科文献更有说服力。"
+  },
+  {
+   "key": "nhc-myopia-strabismus-amblyopia-2026",
+   "name": "近视防治指南、斜视诊疗指南、弱视诊疗指南（2026年版）",
+   "issuer": "国家卫生健康委办公厅",
+   "type": "政府文件",
+   "year": "2026",
+   "cite": "国家卫生健康委办公厅. 关于印发近视防治指南、斜视和弱视诊疗指南（2026年版）的通知[Z/OL]. 2026-07.",
+   "url": "https://www.nhc.gov.cn/yzygj/c100067/202607/c4a1c6f628fa45c29328db0671b68d57.shtml",
+   "verified": "2026-12-09",
+   "site_use": [
+    "pr020/ophthalmologyknowledge/1159",
+    "purui020/ophthalmologyknowledge/1748"
+   ],
+   "scope": [
+    "近视防控",
+    "斜视",
+    "弱视",
+    "儿童青少年"
+   ],
+   "note": "一份通知同时发布三个指南，写儿童题材先查这一份。注意：它已替代 2024 年版近视防治指南，站内仍有多篇引 2024 版（/ophthalmologyknowledge/831、/1360、/1756），新稿不要跟着引旧版。"
+  },
+  {
+   "key": "cn-smile-consensus-2018",
+   "name": "我国飞秒激光小切口角膜基质透镜取出手术规范专家共识（2018年）",
+   "issuer": "中华医学会眼科学分会眼视光学组",
+   "type": "共识",
+   "year": "2018",
+   "cite": "中华医学会眼科学分会眼视光学组. 我国飞秒激光小切口角膜基质透镜取出手术规范专家共识（2018年）[J]. 中华眼科杂志, 2018, 54(10): 729-736.",
+   "url": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/woguofeimiaojiguangxiaoqiekoujiaomojizhitoujingquchushoushuguifanzhuanjiagongshi2018nian_.pdf",
+   "verified": "2026-12-09",
+   "site_use": [
+    "pr020/faq/941",
+    "pr020/faq/1295",
+    "pr020/ophthalmologyknowledge/514"
+   ],
+   "scope": [
+    "全飞秒 SMILE",
+    "屈光手术适应证",
+    "术后恢复"
+   ],
+   "note": "PDF 直链可开（中山眼科中心站点）。站内已有完整卷期写法，可直接照抄。"
+  },
+  {
+   "key": "cn-topo-guided-2018",
+   "name": "我国角膜地形图引导个性化激光角膜屈光手术专家共识（2018年）",
+   "issuer": "中华医学会眼科学分会眼视光学组",
+   "type": "共识",
+   "year": "2018",
+   "cite": "中华医学会眼科学分会眼视光学组. 我国角膜地形图引导个性化激光角膜屈光手术专家共识（2018年）[J]. 中华眼科杂志, 2018, 54(1): 23-26.",
+   "url": "",
+   "verified": "",
+   "site_use": [
+    "pr020/faq/951",
+    "pr020/faq/1295"
+   ],
+   "scope": [
+    "个性化切削",
+    "角膜地形图",
+    "散光"
+   ],
+   "note": "待补链接。"
+  },
+  {
+   "key": "cn-icl-consensus-2019",
+   "name": "中国有晶状体眼后房型人工晶状体植入术专家共识（2019年）",
+   "issuer": "中华医学会眼科学分会眼视光学组",
+   "type": "共识",
+   "year": "2019",
+   "cite": "中华医学会眼科学分会眼视光学组. 中国有晶状体眼后房型人工晶状体植入术专家共识（2019年）[J]. 中华眼科杂志, 2019, 55(9): 652-657.",
+   "url": "",
+   "verified": "",
+   "site_use": [
+    "pr020/faq/985",
+    "pr020/faq/1296"
+   ],
+   "scope": [
+    "ICL",
+    "高度近视手术",
+    "眼内手术"
+   ],
+   "note": "待补链接。"
+  },
+  {
+   "key": "cn-laser-refractive-2015",
+   "name": "激光角膜屈光手术临床诊疗专家共识（2015年）",
+   "issuer": "中华医学会眼科学分会角膜病学组",
+   "type": "共识",
+   "year": "2015",
+   "cite": "中华医学会眼科学分会角膜病学组. 激光角膜屈光手术临床诊疗专家共识（2015年）[J]. 中华眼科杂志, 2015, 51(4): 249-254.",
+   "url": "",
+   "verified": "",
+   "site_use": [
+    "pr020/faq/985",
+    "pr020/faq/1295"
+   ],
+   "scope": [
+    "屈光手术",
+    "禁忌症",
+    "术前筛查"
+   ],
+   "note": "年份偏旧，写适应证与禁忌时可用，写设备与术式更新时配新版文献。"
+  },
+  {
+   "key": "cn-ivo-consensus-2026",
+   "name": "中国玻璃体腔注药治疗质量控制专家共识（2026）",
+   "issuer": "中华医学会眼科学分会眼底病学组",
+   "type": "共识",
+   "year": "2026",
+   "cite": "中华医学会眼科学分会眼底病学组. 中国玻璃体腔注药治疗质量控制专家共识（2026）[J]. 中华眼底病杂志, 2026, 42(9): 739-751.",
+   "url": "",
+   "verified": "",
+   "site_use": [
+    "purui020/faq/2100",
+    "pr020/faq/1412",
+    "pr020/faq/1414"
+   ],
+   "scope": [
+    "玻璃体腔注药",
+    "眼底病治疗",
+    "注药间隔"
+   ],
+   "note": "2026 年新发布，写「打针多久一次、能停吗」用它最新；待补链接。"
+  },
+  {
+   "key": "cn-dr-guideline-2022",
+   "name": "我国糖尿病视网膜病变临床诊疗指南（2022年）",
+   "issuer": "中华医学会眼科学分会眼底病学组",
+   "type": "指南",
+   "year": "2022",
+   "cite": "中华医学会眼科学分会眼底病学组. 我国糖尿病视网膜病变临床诊疗指南（2022年）[J]. 中华眼底病杂志, 2022, 38(3): 173-181.",
+   "url": "",
+   "verified": "",
+   "site_use": [
+    "purui020/faq/1836"
+   ],
+   "scope": [
+    "糖网分期",
+    "激光与注药指征",
+    "筛查间隔"
+   ],
+   "note": "待补链接。"
+  },
+  {
+   "key": "cn-iol-class-2021",
+   "name": "中国人工晶状体分类专家共识（2021年）",
+   "issuer": "中华医学会眼科学分会白内障及人工晶状体学组",
+   "type": "共识",
+   "year": "2021",
+   "cite": "中华医学会眼科学分会白内障及人工晶状体学组. 中国人工晶状体分类专家共识（2021年）[J]. 中华眼科杂志, 2021, 57(7): 495-501.",
+   "url": "",
+   "verified": "",
+   "site_use": [
+    "purui020/faq/546"
+   ],
+   "scope": [
+    "人工晶状体分类",
+    "单焦点/多焦点",
+    "散光矫正"
+   ],
+   "note": "写「晶体怎么分类、名字为什么这么多」时的分类口径来源。"
+  },
+  {
+   "key": "cn-multifocal-iol-2019",
+   "name": "中国多焦点人工晶状体临床应用专家共识（2019年）",
+   "issuer": "中华医学会眼科学分会白内障及屈光手术学组",
+   "type": "共识",
+   "year": "2019",
+   "cite": "中华医学会眼科学分会白内障及屈光手术学组. 中国多焦点人工晶状体临床应用专家共识（2019年）[J]. 中华眼科杂志, 2019, 55(7): 491-494.",
+   "url": "",
+   "verified": "",
+   "site_use": [
+    "purui020/faq/546",
+    "purui020/faq/1976"
+   ],
+   "scope": [
+    "多焦点 IOL",
+    "适应人群",
+    "术后适应期"
+   ],
+   "note": "待补链接。"
+  },
+  {
+   "key": "cn-endophthalmitis-2017",
+   "name": "我国白内障摘除手术后感染性眼内炎防治专家共识（2017年）",
+   "issuer": "中华医学会眼科学分会白内障及人工晶状体学组",
+   "type": "共识",
+   "year": "2017",
+   "cite": "中华医学会眼科学分会白内障及人工晶状体学组. 我国白内障摘除手术后感染性眼内炎防治专家共识（2017年）[J]. 中华眼科杂志, 2017, 53(11): 810-813.",
+   "url": "",
+   "verified": "",
+   "site_use": [
+    "purui020/ophthalmologyknowledge/1390"
+   ],
+   "scope": [
+    "眼内炎",
+    "术后感染预防",
+    "围手术期用药"
+   ],
+   "note": "写「术后为什么不能进水、什么时候必须回院」的国内口径。"
+  },
+  {
+   "key": "cn-dryeye-consensus-2020",
+   "name": "中国干眼专家共识（2020年）",
+   "issuer": "中华医学会眼科学分会角膜病学组",
+   "type": "共识",
+   "year": "2020",
+   "cite": "中华医学会眼科学分会角膜病学组. 中国干眼专家共识（2020年）[J]. 中华眼科杂志, 2020.",
+   "url": "",
+   "verified": "",
+   "site_use": [
+    "purui020/ophthalmologyknowledge/1120",
+    "purui020/ophthalmologyknowledge/1658",
+    "purui020/ophthalmologyknowledge/738"
+   ],
+   "scope": [
+    "干眼",
+    "患病率",
+    "分型与治疗"
+   ],
+   "note": "站内引作「我国干眼发病率约 21%—30%」「每 4 人 1 个」的来源；待补链接才可引具体数字。"
+  },
+  {
+   "key": "cn-macular-hole-2017",
+   "name": "中国黄斑裂孔临床诊疗专家共识（2017年）",
+   "issuer": "中华医学会眼科学分会眼底病学组",
+   "type": "共识",
+   "year": "2017",
+   "cite": "中华医学会眼科学分会眼底病学组. 中国黄斑裂孔临床诊疗专家共识（2017年）[J]. 中华眼底病杂志, 2017, 33(5): 457-461.",
+   "url": "",
+   "verified": "",
+   "site_use": [
+    "purui020/faq/1836"
+   ],
+   "scope": [
+    "黄斑裂孔",
+    "眼底手术"
+   ],
+   "note": "待补链接。"
+  },
+  {
+   "key": "cn-oct-consensus",
+   "name": "光学相干断层扫描（OCT）在眼后节疾病诊断中的应用专家共识",
+   "issuer": "中华医学会眼科学分会",
+   "type": "共识",
+   "year": "",
+   "cite": "中华医学会眼科学分会. 光学相干断层扫描（OCT）在眼后节疾病诊断中的应用专家共识[J]. 中华眼科杂志.",
+   "url": "",
+   "verified": "",
+   "site_use": [
+    "purui020/faq/1981"
+   ],
+   "scope": [
+    "OCT",
+    "眼底检查",
+    "设备说明"
+   ],
+   "note": "站内无年份卷期，引用前先补全出处。"
+  },
+  {
+   "key": "cn-ortho-k-care",
+   "name": "角膜塑形镜护理专家共识",
+   "issuer": "中华医学会眼科学分会眼视光学组",
+   "type": "共识",
+   "year": "",
+   "cite": "中华医学会眼科学分会眼视光学组. 角膜塑形镜护理专家共识[J].",
+   "url": "",
+   "verified": "",
+   "site_use": [
+    "purui020/ophthalmologyknowledge/1303"
+   ],
+   "scope": [
+    "角膜塑形镜",
+    "镜片护理",
+    "儿童近视防控"
+   ],
+   "note": "站内无年份卷期；写角塑护理前先补出处。"
+  },
+  {
+   "key": "cn-periop-dryeye-2021",
+   "name": "中国白内障围手术期干眼防治专家共识（2021年）",
+   "issuer": "中华医学会眼科学分会白内障及人工晶状体学组",
+   "type": "共识",
+   "year": "2021",
+   "cite": "中华医学会眼科学分会白内障及人工晶状体学组. 中国白内障围手术期干眼防治专家共识（2021年）[J].",
+   "url": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguobaineizhangweishoushuqiganyanfangzhizhuanjiagongshi-2021.pdf",
+   "verified": "2026-12-09",
+   "site_use": [],
+   "scope": [
+    "白内障",
+    "术后干眼",
+    "围手术期用药"
+   ],
+   "note": "新增：中山眼科中心指南共识库 PDF 直链，可开；正文引用前先读原文核对口径。"
+  },
+  {
+   "key": "cn-endophthalmitis-2022",
+   "name": "中国眼科术后感染性眼内炎诊疗专家共识（2022年）",
+   "issuer": "中华医学会眼科学分会",
+   "type": "共识",
+   "year": "2022",
+   "cite": "中华医学会眼科学分会. 中国眼科术后感染性眼内炎诊疗专家共识（2022年）[J].",
+   "url": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-11/zhongguoyankeshoushuhouganranxingyanneiyanzhenliaozhuanjiagongshi-2022.pdf",
+   "verified": "2026-12-09",
+   "site_use": [],
+   "scope": [
+    "眼内炎",
+    "术后感染",
+    "急诊处理"
+   ],
+   "note": "新增：中山眼科中心指南共识库 PDF 直链，可开；正文引用前先读原文核对口径。"
+  },
+  {
+   "key": "cn-axial-length-2023",
+   "name": "眼轴长度在近视防控管理中的应用专家共识（2023）",
+   "issuer": "中华医学会眼科学分会眼视光学组",
+   "type": "共识",
+   "year": "2023",
+   "cite": "中华医学会眼科学分会眼视光学组. 眼轴长度在近视防控管理中的应用专家共识（2023）[J].",
+   "url": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/yanzhouzhangduzaijinshifangkongguanlizhongdeyingyongzhuanjiagongshi-2023.pdf",
+   "verified": "2026-12-09",
+   "site_use": [],
+   "scope": [
+    "眼轴",
+    "近视防控随访",
+    "儿童复查"
+   ],
+   "note": "新增：中山眼科中心指南共识库 PDF 直链，可开；正文引用前先读原文核对口径。"
+  },
+  {
+   "key": "cn-myopia-public-2023",
+   "name": "中国儿童青少年近视防控公共卫生综合干预行动专家共识（2023）",
+   "issuer": "中华医学会眼科学分会眼视光学组",
+   "type": "共识",
+   "year": "2023",
+   "cite": "中华医学会眼科学分会眼视光学组. 中国儿童青少年近视防控公共卫生综合干预行动专家共识（2023）[J].",
+   "url": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguoertongqingshaonianjinshifangkonggonggongweishengzongheganyuxingdongzhuanjiagongshi-2023.pdf",
+   "verified": "2026-12-09",
+   "site_use": [],
+   "scope": [
+    "近视防控",
+    "户外活动",
+    "公共卫生"
+   ],
+   "note": "新增：中山眼科中心指南共识库 PDF 直链，可开；正文引用前先读原文核对口径。"
+  },
+  {
+   "key": "cn-atropine-2024",
+   "name": "低浓度阿托品滴眼液在儿童青少年近视防控中的应用专家共识（2024）",
+   "issuer": "中华医学会眼科学分会眼视光学组",
+   "type": "共识",
+   "year": "2024",
+   "cite": "中华医学会眼科学分会眼视光学组. 低浓度阿托品滴眼液在儿童青少年近视防控中的应用专家共识（2024）[J].",
+   "url": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/dinongduatuopindiyanyezaiertongqingshaonianjinshifangkongzhongdeyingyongzhuanjiagongshi-2024.pdf",
+   "verified": "2026-12-09",
+   "site_use": [],
+   "scope": [
+    "低浓度阿托品",
+    "近视进展控制",
+    "用药安全"
+   ],
+   "note": "新增：中山眼科中心指南共识库 PDF 直链，可开；正文引用前先读原文核对口径。"
+  },
+  {
+   "key": "cn-presbyopia-iol-2025",
+   "name": "中国老视矫正型人工晶状体临床应用专家共识（2025年）",
+   "issuer": "中华医学会眼科学分会白内障及人工晶状体学组",
+   "type": "共识",
+   "year": "2025",
+   "cite": "中华医学会眼科学分会白内障及人工晶状体学组. 中国老视矫正型人工晶状体临床应用专家共识（2025年）[J].",
+   "url": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguolaoshijiaozhengxingrengongjingzhuangtilinchuangyingyongzhuanjiagongshi-2025nian.pdf",
+   "verified": "2026-12-09",
+   "site_use": [],
+   "scope": [
+    "老视矫正",
+    "多焦点/三焦点 IOL",
+    "白内障术后脱镜"
+   ],
+   "note": "新增：中山眼科中心指南共识库 PDF 直链，可开；正文引用前先读原文核对口径。"
+  },
+  {
+   "key": "cn-child-eye-behavior-2025",
+   "name": "儿童青少年眼健康行为管理指南（2025）",
+   "issuer": "中华医学会眼科学分会眼视光学组",
+   "type": "指南",
+   "year": "2025",
+   "cite": "中华医学会眼科学分会眼视光学组. 儿童青少年眼健康行为管理指南（2025）[J].",
+   "url": "https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/ertongqingshaonianyanjiankangxingweiguanlizhinan-2025.pdf",
+   "verified": "2026-12-09",
+   "site_use": [],
+   "scope": [
+    "用眼行为",
+    "近视防控",
+    "家长执行"
+   ],
+   "note": "新增：中山眼科中心指南共识库 PDF 直链，可开；正文引用前先读原文核对口径。"
+  }
+ ]
+}
