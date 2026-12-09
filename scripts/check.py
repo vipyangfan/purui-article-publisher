@@ -286,7 +286,7 @@ def run(f):
                     "提交会报 1406 Data too long——删内容或拆两篇，见 SKILL §4.5")
     elif ratio >= 55:
         warns.append(f"正文 {nbytes:,} B，占 content 列 {ratio:.0f}%；贴进已有文章前必须清空旧正文，"
-                     "并改用 make_paste.py 生成的 paste-min.html")
+                     "并粘 make_paste.py 出的 preview.html 里的精简版")
 
     # 后台模板文末自带免责句，正文再写一遍，读者会看到两遍、也像粘错
     dup_tpl = [s for s in ("具体诊疗方案以到院检查为准", "本文不替代面诊") if s in plain]

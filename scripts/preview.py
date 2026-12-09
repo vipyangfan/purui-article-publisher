@@ -3,12 +3,12 @@
 preview.py —— 起一个本地小服务，看 make_paste.py 生成的预览页，并支持一键复制正文。
 
 用法：
-    python preview.py <make_paste 输出目录>     # 起服务并打印地址（默认 8765）
-    python preview.py <make_paste 输出目录> --port 8800
-    python preview.py <make_paste 输出目录> --open   # 顺手用默认浏览器打开
+    python preview.py <稿件目录>          # 起服务并打印地址（默认 8765）
+    python preview.py <稿件目录> --port 8800
+    python preview.py <稿件目录> --open   # 顺手用默认浏览器打开
 
 没有 preview.html 时先跑：
-    python scripts/make_paste.py <稿件目录>
+    python scripts/make_paste.py <稿件目录>   # 它会在稿件夹里写这一个文件
 
 为什么必须起服务而不是双击 html：
     浏览器剪贴板 API 在 file:// 下被禁用，「一键复制」按钮会失效。

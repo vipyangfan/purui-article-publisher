@@ -21,11 +21,12 @@ make_paste.py —— 发布前的两步预处理：先量体积，再出粘贴�
 
 用法：
     python scripts/make_paste.py <稿件目录>
-    python scripts/make_paste.py <稿件目录> --out D:/tmp/paste
-    python scripts/make_paste.py <稿件目录> --split        # 额外落盘两份粘贴件
+    python scripts/make_paste.py <稿件目录> --out D:/tmp/看稿
 
-产出默认只写一个文件到系统临时目录，不污染稿件夹（稿件夹只放 article.html / fields.json / audit.md）：
-    preview.html      本地预览 + 一键复制正文与三个字段（用 preview.py 起服务才有效）
+产出**只有 preview.html 一个文件**，默认落在稿件夹里（与 article.html 同级）：
+    预览 + 一键复制正文（标准/精简两版都以 <template> 存在页内）与三个字段。
+    不另出 paste.html / paste-min.html——按钮失灵时页面自带的「复制带浏览器样式」
+    兼容模式会走 execCommand，一样能复制，不需要多存一份。
 
 判读（阈值按「更新旧文章」这个最坏场景定）：
     [ok]  <55%   直接粘
@@ -38,7 +39,6 @@ import json
 import os
 import re
 import sys
-import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -270,10 +270,8 @@ def esc(s):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("slug")
-    ap.add_argument("--out", default="")
-    ap.add_argument("--split", action="store_true",
-                    help="额外写出 paste.html / paste-min.html（默认只出 preview.html，正文用页面按钮复制）")
+    ap.add_argument("slug", help="稿件夹路径（内含 article.html / fields.json）")
+    ap.add_argument("--out", default="", help="preview.html 落在哪，缺省就写进稿件夹本身")
     a = ap.parse_args()
 
     d = a.slug if os.path.isdir(a.slug) else os.path.join(ROOT, "output", a.slug)
@@ -292,11 +290,8 @@ def main():
 
     std, mini = build(src)
 
-    base = a.out or os.path.join(tempfile.gettempdir(), "purui-paste", os.path.basename(d.rstrip("/\\")))
+    base = a.out or d
     os.makedirs(base, exist_ok=True)
-    if a.split:
-        open(os.path.join(base, "paste.html"), "w", encoding="utf-8").write(std)
-        open(os.path.join(base, "paste-min.html"), "w", encoding="utf-8").write(mini)
 
     n_art, n_std, n_mini = (len(x.encode("utf-8")) for x in (src, std, mini))
     cjk = len(re.findall(r"[\u4e00-\u9fa5]", text_of(std)))
@@ -376,11 +371,10 @@ def main():
         print(f"[!] 内联样式覆盖率仅 {cov:.0f}%：粘进后台会掉版（字色、表格线、蓝框全丢）。"
               "article.html 必须是带完整内联样式的版本；裸结构版只能当草稿，不能直接粘")
 
-    print(f"\n产出：{os.path.join(base, 'preview.html')}")
-    print(f"  预览：python scripts/preview.py \"{base}\"")
-    print("  正文用页面上的「复制精简版/标准版」按钮，字段用字段名后面的「复制」按钮；不需要额外文件")
-    if a.split:
-        print("  已按 --split 额外写出 paste.html / paste-min.html")
+    print(f"\n产出（就这一个文件）：{os.path.join(base, 'preview.html')}")
+    print(f"  打开：python scripts/preview.py \"{base}\"")
+    print("  正文点「复制精简版/标准版」，字段点字段名后面的「复制」；按钮失灵时用页面上的"
+          "「复制带浏览器样式」兼容模式，不必另存粘贴件")
 
 
 if __name__ == "__main__":

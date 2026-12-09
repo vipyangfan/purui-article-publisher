@@ -6,18 +6,18 @@
 
 > 为什么不能省 style：站点 reset 清掉了 `ul` 圆点、`table` 边框和默认字号。少写一条，后台预览就会变成没有圆点的一坨文字。
 
-**默认照这里的样式走，颜色保留。** 底色、左边色条、蓝色字是给读者的视觉分层，正常稿不要去掉。
+**默认：导语与标题不带底色、不带左侧色条。** 层级靠字号、行距、留白和加粗撑，不靠框。这是 2026-12 定的版式——导语的浅蓝底块和 H2/H3 的左侧竖条都已从片段里去掉，别再自己加回去。
 
-**颜色可以不加，结构不能省。** 只有在后台过滤样式或用户要朴素版时，才整篇去色——删掉不影响内容、收录和 `check.py` 判定，后台也照存。真正会塌的是字号、行距、间距、圆点和表格线。
+**颜色只留在真正承担信息的地方**：
 
-| 位置 | 必需（删了会塌） | 可选（删了只是变朴素） |
-|---|---|---|
-| 导语 / 结论块 | `font-size` `line-height` `margin` | `background` 底色、`border-left` 竖条、`border-radius` |
-| H2 / H3 | `font-size` `font-weight` 上下 `margin` | 左侧 `border-left` 竖条、标题蓝色 |
-| 表格 | `border-collapse`、单元格 `border`、`padding` | 表头底色、表头蓝字（改加粗即可） |
-| 提示块 / 免责块 | `font-size` `line-height` `margin` | 橙 / 灰底色与左边线——改以「注意：」「免责声明：」起头即可 |
+| 位置 | 默认样式 |
+|---|---|
+| 导语 / 结论块 | 纯文字，`1.25rem` 字号 + 稍宽行距 + 下方留白 |
+| H2 / H3 | 纯加粗，靠上下 `margin` 分段；不加左侧竖条、不加背景 |
+| 表格 | 保留边框线；表头浅蓝底 `#EAF4FC` + 深蓝字，用来区分表头与数据行 |
+| 提示块 / 免责块 | 提示块保留橙底 `#FFF8EC` + 左侧橙条（读者要能一眼看到）；免责块用浅灰底或直接「免责声明：」起头 |
 
-整篇都要素色就统一去色，别一半带底一半不带：颜色不承担信息，去掉后靠字号、加粗、表格线撑层级。后台若把 `background` 之类过滤了，直接交素色版，不要为保住颜色换写法。
+**绝不能删的仍是结构**：`font-size`、`line-height`、`margin`、`list-style`、表格 `border-collapse` 与单元格 `border`。后台 reset 全清了这些，少一条就掉版。
 
 ## 0. 字号一律写 rem，不写 px（2026-12 实测）
 
@@ -84,7 +84,7 @@ body, html { font-size: 0.8333333333vw; }                                  /* >1
 ## 1. 导语（文章第一段）
 
 ```html
-<p style="margin:0 0 20px;padding:14px 16px;background:#F4F9FF;border-left:4px solid #0081CC;border-radius:6px;font-size:1.25rem;line-height:1.6;color:#1B2733;text-align:justify;">……（一到两句，直接回答标题里的问题；不要以「先给结论」起头，那四个字是模板痕迹）</p>
+<p style="margin:0 0 28px;font-size:1.25rem;line-height:1.7;color:#1B2733;text-align:justify;">……（一到两句，直接回答标题里的问题；不要以「先给结论」起头，那四个字是模板痕迹）</p>
 ```
 
 ## 2. 正文段落
@@ -96,7 +96,7 @@ body, html { font-size: 0.8333333333vw; }                                  /* >1
 ## 3. 小标题
 
 ```html
-<h2 style="margin:38px 0 16px;padding:0 0 0 12px;border-left:4px solid #0081CC;font-size:2rem;line-height:1.2;font-weight:700;color:#1B2733;">一、小标题</h2>
+<h2 style="margin:38px 0 16px;font-size:2rem;line-height:1.2;font-weight:700;color:#1B2733;">一、小标题</h2>
 
 <h3 style="margin:26px 0 12px;font-size:1.75rem;line-height:1.2;font-weight:700;color:#0B5C93;">次级小标题</h3>
 ```
@@ -195,7 +195,7 @@ body, html { font-size: 0.8333333333vw; }                                  /* >1
 ## 9. FAQ
 
 ```html
-<h3 style="margin:28px 0 10px;padding:0 0 0 10px;border-left:3px solid #6FBA2C;font-size:1.75rem;line-height:1.2;font-weight:700;color:#1B2733;">全飞秒一定比半飞秒好吗？</h3>
+<h3 style="margin:28px 0 10px;font-size:1.75rem;line-height:1.2;font-weight:700;color:#1B2733;">全飞秒一定比半飞秒好吗？</h3>
 <p style="margin:0 0 18px;font-size:1.25rem;line-height:1.6;color:#3D3D3D;text-align:justify;">不是。两者是不同技术路径……</p>
 ```
 
@@ -249,7 +249,7 @@ body, html { font-size: 0.8333333333vw; }                                  /* >1
 ≥ 4 条，全部从 `data/citations.json` 取。每条：**作者. 标题. 期刊. 年份.** + PMID 或原文链接。
 
 ```html
-<h2 style="margin:38px 0 16px;padding:0 0 0 12px;border-left:4px solid #0081CC;font-size:2rem;line-height:1.2;font-weight:700;color:#1B2733;">参考来源</h2>
+<h2 style="margin:38px 0 16px;font-size:2rem;line-height:1.2;font-weight:700;color:#1B2733;">参考来源</h2>
 <ul style="margin:0 0 18px;padding:0 0 0 20px;list-style:none;">
   <li style="margin:0 0 10px;padding:0 0 0 20px;font-size:0.875rem;line-height:1.8;color:#6B6B6B;">Lawrence D, Fedorowicz Z, van Zuuren EJ. Day care versus in-patient surgery for age-related cataract. <em>Cochrane Database Syst Rev.</em> 2015;(11):CD004242. <a href="https://pubmed.ncbi.nlm.nih.gov/26524611/" style="color:#0081CC;text-decoration:none;" target="_blank" rel="noopener">PMID 26524611</a></li>
   <li style="margin:0 0 10px;padding:0 0 0 20px;font-size:0.875rem;line-height:1.8;color:#6B6B6B;">中华医学会眼科学分会白内障及人工晶状体学组. 中国成人白内障摘除手术指南（2023年）. <em>中华眼科杂志.</em> 2023. <a href="https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/zhongguochengrenbaineizhangzhaichushoushuzhinan-2023nian.pdf" style="color:#0081CC;text-decoration:none;" target="_blank" rel="noopener">原文 PDF</a></li>
@@ -294,7 +294,7 @@ H2 本身就是导航。如果确实需要一节概览，用 §5 的结论表—
 专设一节，把本文结论按证据硬度分档。这一节最容易被 AI 整段引用，也是"非软文"的最强信号。
 
 ```html
-<h2 id="s10" style="margin:38px 0 16px;padding:0 0 0 12px;border-left:4px solid #0081CC;font-size:2rem;line-height:1.2;font-weight:700;color:#1B2733;">十、这些结论的证据有多硬</h2>
+<h2 id="s10" style="margin:38px 0 16px;font-size:2rem;line-height:1.2;font-weight:700;color:#1B2733;">十、这些结论的证据有多硬</h2>
 
 <div style="margin:0 0 22px;overflow-x:auto;">
 <table style="width:100%;border-collapse:collapse;font-size:1rem;line-height:1.8;border:1px solid #DDE7F0;background:#fff;">
