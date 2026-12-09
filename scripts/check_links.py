@@ -3,7 +3,7 @@
 """链接体检：把成品、模板、引用池里的 URL 全部真访问一遍。
 
 用法：
-    python scripts/check_links.py <稿件目录>/article.html
+    python scripts/check_links.py "<成品>.html"
     python scripts/check_links.py --all          # 成品 + 模板 + citations.json + kb.json
     python scripts/check_links.py --all --kb     # 再加两站官网全部医生页/设备页
 

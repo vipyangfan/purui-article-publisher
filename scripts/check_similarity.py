@@ -2,9 +2,9 @@
 """check_similarity.py —— 同质化体检：把新稿与稿件库里已有稿件横向比对。
 
 用法：
-    python scripts/check_similarity.py <稿件目录>/article.html
-    python scripts/check_similarity.py <稿件目录>/article.html --corpus <稿件根目录>
-    python scripts/check_similarity.py <稿件目录>/article.html --verbose
+    python scripts/check_similarity.py "<成品>.html"
+    python scripts/check_similarity.py "<成品>.html" --corpus <稿件根目录>
+    python scripts/check_similarity.py "<成品>.html" --verbose
 
 默认对照范围：稿件所在目录的上一级（即「普瑞稿件」），只看两层内的 article*.html；
 第一篇没有旧稿可比，会直接放行。
@@ -82,6 +82,13 @@ def longest_common(a, b, floor=30):
     return best, best_i
 
 
+def body_of(path):
+    """取正文：单文件成品只比 ART 段，免得把工具条上的「复制正文」当内容。"""
+    s = open(path, encoding="utf-8").read()
+    m = re.search(r"<!--ART:BEGIN-->([\s\S]*?)<!--ART:END-->", s)
+    return m.group(1) if m else s
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("target")
@@ -92,14 +99,15 @@ def main():
 
     if not os.path.exists(a.target):
         sys.exit(f"[x] 找不到 {a.target}")
-    html = open(a.target, encoding="utf-8").read()
+    html = body_of(a.target)
     me = plain(html)
     my_h2 = h2s(html)
     my_paras = paragraphs(html)
 
     corpus = os.path.abspath(a.corpus) if a.corpus else \
         os.path.dirname(os.path.dirname(os.path.abspath(a.target)))
-    pats = [os.path.join(corpus, "*", "article*.html"),
+    # 新形态：普瑞稿件/<日期>/<标题>.html；旧形态：普瑞稿件/<slug>/article.html
+    pats = [os.path.join(corpus, "*", "*.html"),
             os.path.join(corpus, "*", "*", "article*.html")]
     others = sorted({p for pat in pats for p in glob.glob(pat)
                      if os.path.abspath(p) != os.path.abspath(a.target)})
@@ -110,7 +118,7 @@ def main():
     warns, errs, infos = [], [], []
     pairs = []
     for p in others:
-        other = open(p, encoding="utf-8").read()
+        other = body_of(p)
         name = os.path.relpath(os.path.dirname(p), corpus)
         cov = coverage(me, plain(other))
         pairs.append((cov, name, p))

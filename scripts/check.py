@@ -3,8 +3,8 @@
 check.py —— 发布前自检：格式 / 合规 / SEO 三项，一次跑完。
 
 用法：
-    python check.py <稿件目录>/article.html              # 自动带同目录 fields.json
-    python check.py <稿件目录>/fields.json
+    python check.py "<成品>.html"                        # 单文件成品：读 <title>/<meta> 与 ART 段
+    python check.py <工作目录>/fields.json
 
 退出码：0 = 通过（可能有 warning）；1 = 有 error，不允许发布。
 """
@@ -655,6 +655,33 @@ def run(f):
     return 1 if errs else 0
 
 
+def meta_from_html(html):
+    """从单文件成品里读回字段：<title> + 三个 meta，正文取 ART 标记之间那份。
+
+    成品只留一个 .html，字段没有 fields.json 可读，所以藏在 head 里。
+    """
+    def meta(name):
+        m = re.search(r'<meta name="%s" content="([^"]*)"' % name, html, re.I)
+        return m.group(1) if m else ""
+
+    m = re.search(r"<title>([\s\S]*?)</title>", html, re.I)
+    title = m.group(1).strip() if m else ""
+    art = re.search(r"<!--ART:BEGIN-->([\s\S]*?)<!--ART:END-->", html)
+    got = {
+        "title": title,
+        "seotitle": meta("seotitle"),
+        "description": meta("description"),
+        "keywords": meta("keywords"),
+        "site": meta("site"),
+        "genre": meta("genre"),
+        "updated": meta("updated"),
+    }
+    ch = meta("channel_id")
+    if ch.isdigit():
+        got["channel_id"] = int(ch)
+    return got, (art.group(1) if art else html)
+
+
 def main():
     p = sys.argv[1]
     if p.endswith(".json"):
@@ -671,6 +698,12 @@ def main():
                 f["content"] = html
             except Exception:
                 pass
+        else:
+            # 单文件成品：字段写在 head 的 <title>/<meta> 里，正文只取 ART 段
+            got, body = meta_from_html(html)
+            if got["title"] or got["description"]:
+                f.update(got)
+                f["content"] = body
     sys.exit(run(f))
 
 

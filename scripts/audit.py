@@ -3,8 +3,8 @@
 """SEO / GEO 审计：照 AITDK 那两份报告的口径，对一篇文章逐项打分。
 
 用法：
-    python scripts/audit.py <稿件目录>/article.html          # 审稿（离线，正文可控项）
-    python scripts/audit.py <稿件目录>/fields.json          # 字段一起读
+    python scripts/audit.py "<成品>.html"                # 审稿（离线，正文可控项）
+    python scripts/audit.py <工作目录>/fields.json        # 字段一起读
     python scripts/audit.py https://www.pr020.com/ophthalmologyknowledge/1406   # 审已发布页面
 
 离线模式只评「写稿能控制」的项；canonical / robots / sitemap / JSON-LD / og 这些
@@ -376,6 +376,20 @@ def main():
         cand = os.path.join(os.path.dirname(os.path.abspath(t)), "fields.json")
         if os.path.exists(cand):
             fields = json.load(io.open(cand, encoding="utf-8"))
+        else:
+            # 单文件成品：字段藏在 head 的 <title>/<meta>，正文只取 ART 段
+            def _m(n):
+                mm = re.search(r'<meta name="%s" content="([^"]*)"' % n, html, re.I)
+                return mm.group(1) if mm else ""
+            tt = re.search(r"<title>([\s\S]*?)</title>", html, re.I)
+            if tt or _m("description"):
+                fields = {"title": tt.group(1).strip() if tt else "", "seotitle": _m("seotitle"),
+                          "description": _m("description"), "keywords": _m("keywords"),
+                          "site": _m("site"), "genre": _m("genre"),
+                          "updated": _m("updated")}
+                art = re.search(r"<!--ART:BEGIN-->([\s\S]*?)<!--ART:END-->", html)
+                if art:
+                    html = art.group(1)
         a = audit_offline(html, fields)
         if not a.title:
             a.title = fields.get("title", os.path.basename(t))

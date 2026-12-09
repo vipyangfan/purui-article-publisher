@@ -1,17 +1,15 @@
 # -*- coding: utf-8 -*-
 """
-preview.py —— 起一个本地小服务，看 make_paste.py 生成的预览页，并支持一键复制正文。
+preview.py —— 给成品页起一个本地小服务，让「复制正文」按钮百分百可用。
+
+成品（<日期夹>/<标题>.html）双击也能开，页面自带选区复制的兼容模式；
+但 file:// 下剪贴板 API 可能被挡，起个 http 服务最稳。
 
 用法：
-    python preview.py <稿件目录>          # 起服务并打印地址（默认 8765）
-    python preview.py <稿件目录> --port 8800
-    python preview.py <稿件目录> --open   # 顺手用默认浏览器打开
-
-没有 preview.html 时先跑：
-    python scripts/make_paste.py <稿件目录>   # 它会在稿件夹里写这一个文件
-
-为什么必须起服务而不是双击 html：
-    浏览器剪贴板 API 在 file:// 下被禁用，「一键复制」按钮会失效。
+    python preview.py "<成品>.html"            # 起服务并打印地址（默认 8765）
+    python preview.py "<成品所在目录>"          # 目录里只有一个 html 时也认
+    python preview.py "<成品>.html" --port 8800
+    python preview.py "<成品>.html" --open     # 顺手用默认浏览器打开
 """
 
 import argparse
@@ -32,23 +30,24 @@ def main():
     a = ap.parse_args()
 
     if not a.slug:
-        if os.path.isdir(OUT):
-            items = [it for it in sorted(os.listdir(OUT))
-                     if os.path.isfile(os.path.join(OUT, it, "preview.html"))]
-            if items:
-                print("旧版 output/ 里可预览的稿件：")
-                for it in items:
-                    print("  ", it)
-        print("\n用法：python preview.py <稿件目录>   # 指向你存放稿件的那个文件夹")
+        print("用法：python preview.py \"<成品>.html\"   # 指向普瑞稿件/<日期>/ 下那一个 .html")
         return
 
-    d = a.slug if os.path.isdir(a.slug) else os.path.join(OUT, a.slug)
-    if not os.path.isfile(os.path.join(d, "preview.html")):
-        sys.exit(f"[x] 找不到 {d}/preview.html——先跑 python scripts/make_paste.py <稿件目录>，"
-                 "它会生成 preview.html（含精简/标准两份粘贴件与复制按钮）")
+    t = a.slug
+    if os.path.isfile(t):
+        d, name = os.path.dirname(os.path.abspath(t)), os.path.basename(t)
+    elif os.path.isdir(t):
+        cands = sorted(f for f in os.listdir(t) if f.lower().endswith(".html"))
+        if not cands:
+            sys.exit(f"[x] {t} 里没有 .html——先用 make_paste.py 出成品")
+        if len(cands) > 1:
+            sys.exit("[x] 目录里有多个 html，请直接指到文件：python preview.py \"<成品>.html\"")
+        d, name = os.path.abspath(t), cands[0]
+    else:
+        sys.exit(f"[x] 找不到 {t}")
 
     os.chdir(d)
-    url = f"http://127.0.0.1:{a.port}/preview.html"
+    url = f"http://127.0.0.1:{a.port}/{name}"
     print(f"预览：{url}\n（Ctrl+C 结束）")
     if a.open:
         webbrowser.open(url)
