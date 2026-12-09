@@ -35,6 +35,14 @@ FACTS = _load(os.path.join(ROOT, "data", "hospital-facts.json"), {})
 # 越秀 = 广州普瑞眼科医院（没有「越秀」二字），番禺 = 广州番禺普瑞眼科医院。
 SITE_FULL = {"purui": "广州普瑞眼科医院", "pr": "广州番禺普瑞眼科医院"}
 
+# 院方指定的文末固定说明，一字不改。所有长文（文章页/问答/介绍页）都用同一段，
+# 便于统一口径与合规审查；样式照 references/html-snippets.md §14。
+FIXED_TAIL = (
+    "说明：本文按公开指南与共识的通用口径写作，用于帮助理解就诊逻辑，不替代面诊。"
+    "文中涉及的检查项目、术式选择、费用与报销，均以当次检查结果、医院当期公示与参保地当年执行文件为准；"
+    "不同患者的眼部条件差异较大，具体方案由接诊医生当面确定。"
+)
+
 # 《广告法》《医疗广告管理办法》常见违规表述（眼科高频）
 BANNED = [
     "保证治愈", "包治", "根治", "彻底治愈", "药到病除", "立竿见影", "永不复发",
@@ -278,8 +286,8 @@ def run(f):
         byte = sum(len(a.encode("utf-8")) for a in id_attrs)
         warns.append(f"正文含 {len(id_attrs)} 个编辑器块 ID 属性（{byte:,} B，"
                      f"占正文 {byte * 100.0 / max(1, len(html.encode())):.0f}%）："
-                     "`data-page-node-id` 之类由后台富文本写入，前台无用，"
-                     "`make_paste.py` 会自动删；源文件里也该清掉，别让它一直占着 content 列")
+                     "`data-page-node-id` 之类由后台富文本写入，前台无用；"
+                     "重跑 `make_paste.py` 即清（预览面板回写也会带上这几千字节，不是稿子的问题）")
 
     # 体积：后台 content 列是 MySQL TEXT，上限 65,535 字节。超了提交必报
     # SQLSTATE[22001] 1406 Data too long，而且是在填完所有字段之后才报。
@@ -386,8 +394,15 @@ def run(f):
     if re.search(r"(优惠|名额|限时|立减|折扣|抢)", tail) and "不能替代" not in tail:
         slog.append(("w", "结尾 220 字是优惠/名额导向：免责声明要收在最后一行，促销语挪回 CTA 块"))
 
-    if not re.search(r"(温馨提示|科普内容|不能替代|以.*面诊|以.*医生.*为准)", plain):
-        errs.append("缺少免责声明（文末需有「温馨提示…不能替代医生面诊」段落）")
+    _flat = re.sub(r"\s+", "", plain)
+    if re.sub(r"\s+", "", FIXED_TAIL) not in _flat:
+        if long_form:
+            errs.append("文末缺少院方固定的那段说明（或改过字）：照抄 references/html-snippets.md §14 原文——"
+                        "「说明：本文按公开指南与共识的通用口径写作……具体方案由接诊医生当面确定。」")
+        else:
+            warns.append("文末没有院方固定的那段说明：新闻/通知类可不放，科普类要补上")
+    elif not re.search(r"(温馨提示|科普内容|不能替代|不替代|以.*面诊|以.*医生.*为准)", plain):
+        warns.append("免责表述里没有「不替代面诊 / 以医生面诊为准」这类字样，检查固定段是否被改成软话了")
     if not re.search(r"(参考资料|参考文献|专家共识|指南)", plain):
         warns.append("没有参考资料/指南出处，医疗内容建议补 1—3 条权威来源")
     # 价格：院方口径「只给运营参考，不进文章」——任何金额都拦，改写成费用构成
