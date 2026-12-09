@@ -31,6 +31,10 @@ KB = _load(os.path.join(ROOT, "data", "hospital-kb.json"), {})
 # 院方内部整理的事实底稿（scripts/import_facts.py 生成）：只用于补细节与查冲突
 FACTS = _load(os.path.join(ROOT, "data", "hospital-facts.json"), {})
 
+# 对外只认这两个名称。内部叫「越秀院区 / 番禺院区」可以，写进正文一律用全称：
+# 越秀 = 广州普瑞眼科医院（没有「越秀」二字），番禺 = 广州番禺普瑞眼科医院。
+SITE_FULL = {"purui": "广州普瑞眼科医院", "pr": "广州番禺普瑞眼科医院"}
+
 # 《广告法》《医疗广告管理办法》常见违规表述（眼科高频）
 BANNED = [
     "保证治愈", "包治", "根治", "彻底治愈", "药到病除", "立竿见影", "永不复发",
@@ -542,17 +546,47 @@ def run(f):
         if len(nm) >= 4 and _hit_name(nm):
             cross_site.append(nm)
     if cross_site:
-        site_cn = {"pr": "番禺", "purui": "越秀"}
         uniq = list(dict.fromkeys(cross_site))
-        warns.append(f"这些在院方资料里只登记在{site_cn.get(other_site, other_site)}院区，"
+        warns.append(f"这些在院方资料里只登记在{SITE_FULL.get(other_site, other_site)}，"
                      "正文却写成了本院：" + "、".join(uniq[:3]) + ("等" if len(uniq) > 3 else "")
-                     + "——改成「集团 / 另一院区」，或先让院方确认本院同样具备，再写成本院")
+                     + "——改成「集团 / 另一家医院」，或先让院方确认本院同样具备，再写成本院")
+
+    # ---------------- 医院名称写法（硬规则，阻塞）
+    # 对外只有两个名字：越秀 = 广州普瑞眼科医院，番禺 = 广州番禺普瑞眼科医院。
+    # 不写「××院区」，更不写「广州普瑞眼科医院越秀院区」；本站稿也不许出现另一家的全称。
+    # 起因：实测稿件导语写成「在广州普瑞眼科医院越秀院区做完手术」，与院方对外口径冲突。
+    full = SITE_FULL.get(site, "")
+    other_full = SITE_FULL.get(other_site, "")
+    named = [("正文", plain), ("标题", title)]
+    for _k, _lbl in (("seotitle", "SEO 标题"), ("description", "摘要"), ("keywords", "关键词")):
+        if f.get(_k):
+            named.append((_lbl, f[_k]))
+    for where, text in named:
+        if "院区" in text:
+            hit = sorted({m.group(0) for m in re.finditer(r"[\u4e00-\u9fa5A-Za-z]{0,8}院区", text)})
+            errs.append(f"{where}出现「院区」写法：" + "、".join(hit[:3])
+                        + f"——对外名称只有「{full}」，不写「××院区」，"
+                          "也不写「广州普瑞眼科医院越秀院区」这种拼法")
+        for pat, hint in (
+            (r"普瑞眼科医院(?:越秀|番禺)", "医院全称后直接跟院区名"),
+            (r"(?<!广州)(?:越秀|番禺)普瑞眼科", "简写成「越秀普瑞 / 番禺普瑞」"),
+        ):
+            m = re.search(pat, text)
+            if m:
+                errs.append(f"{where}医院名写法不对（「{m.group(0)}」，{hint}）："
+                            f"写全称「{full}」")
+        if other_full and other_full in text:
+            errs.append(f"{where}出现另一家的全称「{other_full}」：这篇发的是「{full}」，"
+                        "跨院区事实不能混写；要提另一家就另发一篇")
 
     # ---------------- GEO：实体可识别（AI 能否把这篇挂到「本院」）与可摘录性
     # 这里只判「有 / 没有」，不出百分制：百分制由 audit.py 按 AITDK 口径算。
     # 两个脚本各报一个分数（同一篇实测 82 与 96）会让写稿人不知道信哪个。
     gm = f.get("_meta") or {}
-    hosp, label = gm.get("hospital", ""), gm.get("label", "")
+    # 单文件成品没有 fields.json，_meta 为空：院名与联系信息回落到站点表，
+    # 否则「医院全称」这类 GEO 项会被整段跳过（实测成品稿漏检）。
+    hosp = gm.get("hospital") or SITE_FULL.get(site, "")
+    label = gm.get("label", "")
     tel, addr = gm.get("tel", ""), gm.get("addr", "")
     geo_items, tips = [], []
 

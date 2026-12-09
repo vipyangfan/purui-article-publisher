@@ -32,7 +32,7 @@ SITES = {
     "pr": {
         "name": "广州番禺普瑞眼科医院",
         "short": "番禺普瑞",
-        "label": "番禺院区",
+        "label": "番禺",
         "city": "广州市",
         "base": "https://www.pr020.com",
         "tel": "020-22880539",
@@ -52,7 +52,7 @@ SITES = {
     "purui": {
         "name": "广州普瑞眼科医院",
         "short": "广州普瑞",
-        "label": "越秀院区",
+        "label": "越秀",
         "city": "广州市",
         "base": "https://www.purui020.com",
         "tel": "020-83299988",
@@ -496,14 +496,13 @@ def parse_table(lines, i):
 
 
 def render_hosp_card(title, lines, full=False):
-    """院区信息卡：默认值取当前站点事实，可用 `地址：…` 逐项覆写，其余行作为备注。
+    """医院信息卡：默认值取当前站点事实，可用 `地址：…` 逐项覆写，其余行作为备注。
 
-    默认只给 院区/地址/电话/门诊时间 四行；写 `:::hospital full` 或补一行
+    默认给 地址/电话/门诊时间 三行（表头就是医院全称，不单列「院区」）；写 `:::hospital full` 或补一行
     `科室：…` 时才带诊疗科室（问答体用不到整份科室清单）。
     """
     s = SITES[SITE_KEY[0]]
     rows = {
-        "院区": f'{s["city"]} · {s["label"]}',
         "地址": s["addr"],
         "电话": s["tel"],
         "门诊时间": s["hours"],
@@ -511,7 +510,7 @@ def render_hosp_card(title, lines, full=False):
     notes = []
     want_dept = full
     for x in lines:
-        m = re.match(r"^(院区|地址|电话|门诊时间|诊疗科室|科室|就诊科室)\s*[:：]\s*(.+)$", x)
+        m = re.match(r"^(医院|地址|电话|门诊时间|诊疗科室|科室|就诊科室)\s*[:：]\s*(.+)$", x)
         if m:
             k = m.group(1)
             if k in ("科室", "诊疗科室", "就诊科室"):
@@ -523,7 +522,7 @@ def render_hosp_card(title, lines, full=False):
             notes.append(re.sub(r"^备注\s*[:：]\s*", "", x.strip()))
     if want_dept and "诊疗科室" not in rows:
         rows["诊疗科室"] = s["dept"]
-    head = title or f'{s["name"]}（{s["label"]}）'
+    head = title or s["name"]
     body = "".join(
         f'<tr><td style="{S["hosp_k"]}">{k}</td><td style="{S["hosp_v"]}">{inline(v)}</td></tr>'
         for k, v in rows.items()
@@ -1036,7 +1035,7 @@ def _substitute(raw, site_key):
         "{addr}": s["addr"],
         "{hours}": s["hours"],
         "{hospital}": s["name"],
-        "{entity}": f'{s["name"]}（{s["label"]}）',
+        "{entity}": s["name"],
         "{label}": s["label"],
         "{city}": s["city"],
         "{dept}": s["dept"],

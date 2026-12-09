@@ -298,7 +298,8 @@ def field_row(label, value, hint, bad, key, mono=False):
 def read_page(path):
     """从一个已成品里把正文与四个字段读回来，供改过成品后重新压一次。"""
     s = open(path, encoding="utf-8").read()
-    m = re.search(r"<!--ART:BEGIN--><div id=\"art\">([\s\S]*?)</div><!--ART:END-->", s)
+    # 容器上可能被编辑器追加了属性（data-page-node-id 之类），只认 id="art" 这个锚点
+    m = re.search(r"<!--ART:BEGIN--><div id=\"art\"[^>]*>([\s\S]*?)</div><!--ART:END-->", s)
     if not m:
         sys.exit(f"[x] {path} 里找不到正文标记（<!--ART:BEGIN-->），不像是本脚本出的成品")
     body = m.group(1)

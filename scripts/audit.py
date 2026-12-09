@@ -167,7 +167,7 @@ def audit_offline(html, fields):
     head300 = plain[:300]
     ent = [x for x in ("普瑞", "番禺", "越秀") if x in head300]
     a.add("geo", "pass" if ent else "warn", "开头实体",
-          f"前 300 字出现：{'、'.join(ent)}" if ent else "开头 300 字没点院区/院名")
+          f"前 300 字出现：{'、'.join(ent)}" if ent else "开头 300 字没点医院全称")
 
     q = [h for h in h2s if h.rstrip().endswith(("？", "?"))]
     ratio = len(q) / max(len(h2s), 1)
