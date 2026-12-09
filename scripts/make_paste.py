@@ -4,7 +4,9 @@
 make_paste.py —— 把写好的正文压成一个「可直接复制」的单文件成品。
 
 交付形态：一篇稿只有一个 .html 文件，文件名就是标题，放在 普瑞稿件/<日期>/ 下。
-打开它 → 点「复制正文」→ 粘进后台编辑器源码模式。三个 SEO 字段在页面上也各有复制按钮。
+打开它 → 点「复制正文」→ 粘进后台编辑器源码模式。
+SEO 标题 / 关键词 / 摘要三个字段**在页面上原样显示出来**（带字数），旁边各有一个复制按钮，
+不用回别处找、也不用点一下才知道里面是什么。
 
 为什么是一步：
     后台 content 列是 MySQL TEXT，硬上限 65,535 **字节**。中文一字 3 字节，
@@ -18,7 +20,8 @@ make_paste.py —— 把写好的正文压成一个「可直接复制」的单�
     1. 量：UTF-8 字节数、占 64 KB 的百分比、汉字数；
     2. 洗：去掉浏览器带出来的 scrollbar-* / 字体栈 / 白底声明、块 ID、块间换行，
        表格 width 一律改 100%（否则移动端横向溢出）；
-    3. 出单页：正文只存一份，页面顶部一条工具条负责复制（正文 / SEO 标题 / 关键词 / 摘要）；
+    3. 出单页：正文只存一份，页面顶部一条工具条负责复制（正文 / SEO 标题 / 关键词 / 摘要），
+       三个字段的**文字内容直接摆在页面上**，一眼能看到是什么、多少字；
     4. 命名：文件名取标题，Windows 非法字符换成全角，超长截断。
 
 用法：
@@ -185,14 +188,25 @@ PAGE_TPL = """<!DOCTYPE html>
 <meta name="updated" content="__UPDATED__">
 <style>
 body{margin:0;background:#F5F7FA;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#3D3D3D;}
-.bar{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid #E3E9F0;padding:12px 20px;}
+.bar{background:#fff;border-bottom:1px solid #E3E9F0;padding:14px 20px 16px;}
 .bar .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
-.bar .ttl{font-size:15px;font-weight:700;color:#1B2733;margin-right:auto;}
+.bar .ttl{font-size:15px;font-weight:700;color:#1B2733;margin-right:auto;line-height:1.5;}
 .bar button{border:0;background:#E56600;color:#fff;font-size:14px;padding:8px 14px;border-radius:6px;cursor:pointer;}
 .bar button.ghost{background:#fff;color:#8A5A2B;border:1px solid #E56600;}
+.bar button.sm{font-size:12px;padding:4px 10px;flex:0 0 auto;}
 .bar .info{font-size:12px;color:#8A8A8A;margin-top:8px;line-height:1.7;}
-.bar .info b{color:#C0392B;font-weight:600;}
+.bar .info b{color:#3D3D3D;font-weight:600;}
 .bar .info .warn{color:#C0392B;font-weight:600;}
+.fields{margin-top:12px;border-top:1px dashed #E3E9F0;padding-top:8px;}
+.fields .f{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px dotted #EFF2F6;}
+.fields .f:last-child{border-bottom:0;}
+.fields .fk{flex:0 0 112px;font-size:12px;font-weight:600;color:#8A5A2B;line-height:1.8;}
+.fields .fk em{display:block;font-style:normal;font-weight:400;font-size:11px;color:#A9A9A9;white-space:nowrap;}
+.fields .fk em.bad{color:#C0392B;font-weight:600;}
+.fields .fv{flex:1 1 auto;font-size:13px;line-height:1.8;color:#1B2733;word-break:break-word;user-select:all;}
+.fields .fv.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#2C3E50;}
+.fields .fv .nil{color:#A9A9A9;}
+.bar button[disabled]{opacity:.4;cursor:default;}
 .page{max-width:760px;margin:24px auto 60px;background:#fff;padding:44px 48px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
 .page h1{font-size:28px;line-height:1.5;margin:0 0 26px;color:#1B2733;}
 #art a{color:#0081CC;text-decoration:none;}
@@ -203,11 +217,11 @@ body{margin:0;background:#F5F7FA;font-family:-apple-system,"PingFang SC","Micros
   <div class="row">
     <span class="ttl">__TITLE__</span>
     <button id="cpBody">复制正文</button>
-    <button class="ghost" id="cpSeo">复制 SEO 标题</button>
-    <button class="ghost" id="cpKw">复制关键词</button>
-    <button class="ghost" id="cpDesc">复制摘要</button>
   </div>
   <div class="info">__INFO__</div>
+  <div class="fields">
+__ROWS__
+  </div>
 </div>
 <div class="page">
   <h1>__TITLE__</h1>
@@ -215,9 +229,9 @@ body{margin:0;background:#F5F7FA;font-family:-apple-system,"PingFang SC","Micros
 </div>
 <script>
 var F={
-  seo:document.querySelector('meta[name="seotitle"]').content,
-  kw:document.querySelector('meta[name="keywords"]').content,
-  desc:document.querySelector('meta[name="description"]').content
+  seo:document.getElementById('vSeo'),
+  kw:document.getElementById('vKw'),
+  desc:document.getElementById('vDesc')
 };
 async function putHtml(){
   var el=document.getElementById('art');
@@ -252,18 +266,13 @@ document.getElementById('cpBody').onclick=async function(){
   var ok=await putHtml();
   flash(b, ok?'已复制正文':'复制失败，请手动全选', l);
 };
-document.getElementById('cpSeo').onclick=async function(){
-  var b=this,l=b.textContent; var ok=await putText(F.seo);
-  flash(b, ok?'已复制':'选中后 Ctrl+C', l);
-};
-document.getElementById('cpKw').onclick=async function(){
-  var b=this,l=b.textContent; var ok=await putText(F.kw);
-  flash(b, ok?'已复制':'选中后 Ctrl+C', l);
-};
-document.getElementById('cpDesc').onclick=async function(){
-  var b=this,l=b.textContent; var ok=await putText(F.desc);
-  flash(b, ok?'已复制':'选中后 Ctrl+C', l);
-};
+Array.prototype.forEach.call(document.querySelectorAll('.fields button'),function(b){
+  b.onclick=async function(){
+    var el=F[this.getAttribute('data-k')];
+    var ok=await putText((el?el.textContent:'').trim());
+    flash(this, ok?'已复制':'请手动选中', '复制');
+  };
+});
 </script>
 </body></html>
 """
@@ -271,6 +280,19 @@ document.getElementById('cpDesc').onclick=async function(){
 
 def esc(s):
     return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def field_row(label, value, hint, bad, key, mono=False):
+    """工具条里的一个字段：左标签 + 字数，中间是**原样显示的文字**，右边一个复制按钮。
+
+    字段内容必须看得见——只给按钮的话，用户点之前不知道里面是什么，也没法当场改字。
+    """
+    has = bool((value or "").strip())
+    val = esc(value) if has else '<span class="nil">（未填）</span>'
+    btn = (f'<button class="ghost sm" data-k="{key}">复制</button>' if has
+           else '<button class="ghost sm" disabled>未填</button>')
+    return (f'    <div class="f"><span class="fk">{label}<em class="{bad}">{esc(hint)}</em></span>'
+            f'<span class="fv{" mono" if mono else ""}" id="v{key.capitalize()}">{val}</span>{btn}</div>')
 
 
 def read_page(path):
@@ -335,15 +357,30 @@ def main():
     seo_total = len(seo) + 11          # 站点模板会在 SEO 标题后拼「 - 广州普瑞眼科医院」
     pct = n_body * 100.0 / LIMIT
 
-    info = (f"正文 {cjk} 汉字 · {kb(n_body)} · 占后台 content 列（65,535 B）{pct:.1f}% "
-            f"· 栏目 {esc(str(fields.get('channel_id','?')))} / 站点 {esc(fields.get('site','?'))}"
-            f" / 体裁 {esc(fields.get('genre','article'))}")
+    info = (f"正文 <b>{cjk}</b> 汉字 · <b>{kb(n_body)}</b> · 占后台 content 列（65,535 B）<b>{pct:.1f}%</b>"
+            f" · 栏目 {esc(str(fields.get('channel_id','?')))} / 站点 <b>{esc(str(fields.get('site','?')))}</b>"
+            f" / 体裁 {esc(str(fields.get('genre','article')))}"
+            f" · 更新 <b>{esc(str(fields.get('updated','?')))}</b>")
     if pct >= 85:
         info += ' <span class="warn">超过 85%，粘进已有文章会报 1406：删段或拆篇</span>'
     elif pct >= 55:
         info += ' <span class="warn">过大：粘之前必须先把编辑器里旧正文 Ctrl+A 删除</span>'
 
+    rows = "\n".join([
+        field_row("SEO 标题",
+                  seo,
+                  f"{len(seo)} 字（含后缀 {seo_total}）" if seo else "未填",
+                  "bad" if seo and seo_total > 30 else "", "seo"),
+        field_row("关键词", kw,
+                  f"{kw_n} 个" if kw_n else "未填",
+                  "bad" if kw_n and kw_n < 3 else "", "kw", mono=True),
+        field_row("摘要", desc,
+                  f"{len(desc)} 字" if desc else "未填",
+                  "bad" if desc and not (60 <= len(desc) <= 120) else "", "desc"),
+    ])
+
     page = (PAGE_TPL
+            .replace("__ROWS__", rows)
             .replace("__TITLE__", esc(title))
             .replace("__SEO__", esc(seo))
             .replace("__KW__", esc(kw))
@@ -354,6 +391,12 @@ def main():
             .replace("__UPDATED__", esc(str(fields.get("updated", ""))))
             .replace("__INFO__", info)
             .replace("__BODY__", body))
+
+    # 占位符没换干净就写盘，会把 __DESC__ 这种字符串当成摘要存进 meta，
+    # check.py 读回来就是「摘要 8 字符」——成品看着正常，字段全废。必须拦住。
+    left = sorted(set(re.findall(r"__[A-Z]+__", page)))
+    if left:
+        sys.exit("[x] 页面模板还有没替换的占位符：" + "、".join(left) + "——改 make_paste.py 的 PAGE_TPL")
 
     print("[体积] 后台 content 列上限 65,535 B（MySQL TEXT，按字节算，中文一字 3 B）")
     print(f"  正文（粘贴件）      {n_body:>7,} B  {pct:5.1f}%  {size_flag(n_body)}  汉字 {cjk}")
@@ -389,7 +432,7 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     open(out, "w", encoding="utf-8").write(page)
     print(f"\n成品（就这一个文件）：{os.path.abspath(out)}")
-    print("  打开后点「复制正文」，粘进后台编辑器「源码模式」；三个字段各有复制按钮")
+    print("  打开后点「复制正文」，粘进后台编辑器「源码模式」；三个字段的原文就摆在页面上，各自点「复制」")
 
 
 if __name__ == "__main__":
