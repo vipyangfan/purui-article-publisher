@@ -8,7 +8,7 @@
       "池里没有的主题，先用 PubMed esearch/efetch 查证，再把结果补进来",
       "正文引用必须带链接，且链接指向本文档 url 字段"
     ],
-    "updated": "2026-12-04",
+    "updated": "2026-12-23",
     "verify_cmd": "curl 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=<PMID>&retmode=json'"
   },
   "cataract": {
@@ -82,7 +82,48 @@
   },
   "dryeye": {
     "name": "干眼",
-    "refs": []
+    "refs": [
+      {
+        "key": "tfos-dews2-definition-2017",
+        "short": "TFOS DEWS II 定义 2017",
+        "cite": "Craig JP, Nichols KK, Akpek EK, et al. TFOS DEWS II Definition and Classification Report. Ocul Surf. 2017;15(3):276-283.",
+        "pmid": "28736335",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28736335/",
+        "level": "A",
+        "finding": "干眼是以泪膜稳态丧失为中心病理生理的多因素疾病；泪膜不稳定、高渗、眼表炎症与损伤为关键病因；神经感觉异常首次纳入定义。水液缺乏型与蒸发过强型是连续谱的两端，诊断需症状加体征阳性，治疗目标是恢复稳态。",
+        "usable_for": ["干眼定义", "不是单纯缺水", "水液缺乏与蒸发过强", "症状加体征诊断"]
+      },
+      {
+        "key": "tfos-dews2-pathophysiology-2017",
+        "short": "TFOS DEWS II 病理生理 2017",
+        "cite": "Bron AJ, de Paiva CS, Chauhan SK, et al. TFOS DEWS II pathophysiology report. Ocul Surf. 2017;15(3):438-510.",
+        "pmid": "28736340",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28736340/",
+        "level": "A",
+        "finding": "泪膜稳态失衡由泪液高渗、眼表炎症与损伤、泪膜不稳定与神经感觉异常构成的恶性循环驱动；蒸发过强与水液缺乏常同时存在。",
+        "usable_for": ["泪膜高渗", "炎症循环", "蒸发过强机制"]
+      },
+      {
+        "key": "tfos-dews2-diagnostic-2017",
+        "short": "TFOS DEWS II 诊断 2017",
+        "cite": "Wolffsohn JS, Arita R, Chalmers R, et al. TFOS DEWS II Diagnostic Methodology report. Ocul Surf. 2017;15(3):539-574.",
+        "pmid": "28736342",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28736342/",
+        "level": "A",
+        "finding": "诊断以症状问卷（如 OSDI）与多项体征联合判断；推荐体征包括泪膜破裂时间、泪液分泌试验、角膜荧光素染色与眼表染色、睑板腺评估等，单一检查不足以确诊。",
+        "usable_for": ["干眼检查项目", "症状问卷", "泪膜破裂时间", "单次检查不能确诊"]
+      },
+      {
+        "key": "tfos-dews2-management-2017",
+        "short": "TFOS DEWS II 治疗 2017",
+        "cite": "Jones L, Downie LE, Korb D, et al. TFOS DEWS II Management and Therapy Report. Ocul Surf. 2017;15(3):575-628.",
+        "pmid": "28736343",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28736343/",
+        "level": "A",
+        "finding": "综述指出许多干眼疗法缺乏 1 级证据支持，常因缺少盲法、随机、对照或样本量不足；据此提出按疾病严重程度分层推进的分阶段管理流程，区分水液缺乏型与蒸发过强型对选方案关键。",
+        "usable_for": ["阶梯治疗", "分阶段管理", "证据有限", "按类型选方案"]
+      }
+    ]
   },
   "glaucoma": {
     "name": "青光眼",
@@ -93,7 +134,7 @@
     "refs": []
   },
   "_todo": [
-    "屈光（全飞秒/半飞秒/ICL）、干眼、青光眼、近视防控四组为空，写对应主题前先用 PubMed 查证补入",
+    "屈光（全飞秒/半飞秒/ICL）、青光眼、近视防控三组为空，写对应主题前先用 PubMed 查证补入",
     "补入时保持字段一致，finding 只写摘要中明确出现的结论"
   ]
 }
