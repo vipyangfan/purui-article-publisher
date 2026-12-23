@@ -83,3 +83,33 @@
 2. **干净语义体**（常见问答栏目的多数文章）：`<p>` + `<h2>` + `<ul><li>` + `<em>温馨提示</em>`，结构清晰但没有内联样式，导致列表无圆点、表格无样式。
 
 本技能采用第 2 类的结构 + 第 1 类的可控内联样式，产出既干净又不依赖站点 CSS 的稿子。
+
+## 六、内链白名单（正文里链站内页面只用这些）
+
+原 `references/brand-facts.md` 已随旧知识库退役，内链白名单挪到这里（2026-12 实测 200）。
+
+两站都可用：
+
+| 用途 | 路径 |
+|---|---|
+| 预约挂号 | `/registration`（越秀为跳转链接，可用） |
+| 联系我们 | `/contact` |
+| 常见问答 | `/faq` |
+| 新闻列表 | `/company-news` |
+| 医院简介 | `/about-us` |
+| 设备 | `/equipment` |
+| 医院环境 | `/environment` |
+| 医保政策 | `/Medical-Insurance-Policies` |
+| 就医流程 | `/Medical-Visit-Process` |
+| 五心服务 | `/service` |
+| 屈光手术专科 | `/Refractive-Surgery` |
+| 白内障专科 | `/cataract` |
+| 眼底病专科 | `/Retinal-Diseases` |
+| 青光眼专科 | `/glaucoma` |
+| 角膜病专科 | `/Corneal-Disease` |
+| 斜弱视专科 | `/Strabismus-and-Amblyopia` |
+| 视光/验光配镜 | `/Eyeglass-Fitting` |
+| 综合眼病专科 | `/Comprehensive-Eye-Diseases` |
+
+仅越秀站可用：`/Lacrimal-duct`（泪道，番禺站 404）
+仅番禺站可用：`/honor`、`/public`、`/gongyihuodong`、`/video`、`/shebei.html`、`/Patients-Voices`、`/academicexchange`、`/Floor-Directory`（越秀站会 301 跳走，别链）

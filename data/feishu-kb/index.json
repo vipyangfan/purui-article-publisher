@@ -1,0 +1,1351 @@
+{
+ "_meta": {
+  "purpose": "院内事实唯一来源：飞书「广州普瑞内容知识库」（AI 语料库-医院科室医生）50 篇 docx 的离线镜像。写稿涉及医院/科室/医生/设备/资质时先读这里；价格表不在本库范围。",
+  "source": "https://dqqslxaq2y.feishu.cn/drive/folder/ODCWfX6vAlyCCUdXQIXcXEg3nYf",
+  "captured": "2026-12-23",
+  "docs": 51,
+  "attachments": 110,
+  "rules": [
+   "每条事实带来源级别：A=院方原件、B=院内知识库页、C=公开媒体报道；标「待补」「待核」的不得用于对外稿",
+   "两院独立执业（越秀=广州普瑞眼科医院，番禺=广州番禺普瑞眼科医院），不写「总院」「分院」「院区」",
+   "红线：不编造数据、病例、门诊场景、患者评价；不写竞品机构；不承诺疗效、不用绝对化表述",
+   "价格表（飞书「价格表」目录）不抓不引"
+  ],
+  "refresh": "node scripts/feishu_kb_sync.js → python scripts/feishu_kb_build.py → python scripts/feishu_kb_rosters.py"
+ },
+ "docs": [
+  {
+   "name": "04-广州-文晔",
+   "kind": "doctor",
+   "site": "广州",
+   "path": "04医生介绍-广州/04-广州-文晔",
+   "file": "docs/04医生介绍-广州/04-广州-文晔.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/ARK7dO52So03vhxQD8WcdOfLnJg",
+   "token": "ARK7dO52So03vhxQD8WcdOfLnJg",
+   "chars": 8405,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "04-广州-郑江",
+   "kind": "doctor",
+   "site": "广州",
+   "path": "04医生介绍-广州/04-广州-郑江",
+   "file": "docs/04医生介绍-广州/04-广州-郑江.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/AemXd1aFSozo0fxz4J5cbHNOn9c",
+   "token": "AemXd1aFSozo0fxz4J5cbHNOn9c",
+   "chars": 1783,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "02-广州-角膜及眼表疾病科",
+   "kind": "dept",
+   "site": "广州",
+   "path": "02科室介绍-广州/02-广州-角膜及眼表疾病科",
+   "file": "docs/02科室介绍-广州/02-广州-角膜及眼表疾病科.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/BcCudsW5CoC4q7xW9BUcUM07nMb",
+   "token": "BcCudsW5CoC4q7xW9BUcUM07nMb",
+   "chars": 2277,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "03-番禺-屈光科",
+   "kind": "dept",
+   "site": "番禺",
+   "path": "03科室介绍-番禺/03-番禺-屈光科",
+   "file": "docs/03科室介绍-番禺/03-番禺-屈光科.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/D3h4dSl4lo21pNxmhLncOB6vnAc",
+   "token": "D3h4dSl4lo21pNxmhLncOB6vnAc",
+   "chars": 2845,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "03-番禺-视光及儿童眼病专科",
+   "kind": "dept",
+   "site": "番禺",
+   "path": "03科室介绍-番禺/03-番禺-视光及儿童眼病专科",
+   "file": "docs/03科室介绍-番禺/03-番禺-视光及儿童眼病专科.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/EvpcdxO4gotEKoxfZabciWIanwf",
+   "token": "EvpcdxO4gotEKoxfZabciWIanwf",
+   "chars": 2106,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "04-广州-岳以英",
+   "kind": "doctor",
+   "site": "广州",
+   "path": "04医生介绍-广州/04-广州-岳以英",
+   "file": "docs/04医生介绍-广州/04-广州-岳以英.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/F1fWdEP2qoaEEQx58PMcz5plnTb",
+   "token": "F1fWdEP2qoaEEQx58PMcz5plnTb",
+   "chars": 1779,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "03-番禺-白内障科",
+   "kind": "dept",
+   "site": "番禺",
+   "path": "03科室介绍-番禺/03-番禺-白内障科",
+   "file": "docs/03科室介绍-番禺/03-番禺-白内障科.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/F2xTdr37doCxZMx2lVXcHF8anoe",
+   "token": "F2xTdr37doCxZMx2lVXcHF8anoe",
+   "chars": 2153,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "04-广州-费文雷",
+   "kind": "doctor",
+   "site": "广州",
+   "path": "04医生介绍-广州/04-广州-费文雷",
+   "file": "docs/04医生介绍-广州/04-广州-费文雷.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/Fk2udMr3KoDYCTxIGrCcvu36nQN",
+   "token": "Fk2udMr3KoDYCTxIGrCcvu36nQN",
+   "chars": 7990,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "02-广州-视光及小儿眼科",
+   "kind": "dept",
+   "site": "广州",
+   "path": "02科室介绍-广州/02-广州-视光及小儿眼科",
+   "file": "docs/02科室介绍-广州/02-广州-视光及小儿眼科.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/GO8odLpB0oVD4lxlZazcXz5rn9G",
+   "token": "GO8odLpB0oVD4lxlZazcXz5rn9G",
+   "chars": 2385,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "02-广州-眼底病科",
+   "kind": "dept",
+   "site": "广州",
+   "path": "02科室介绍-广州/02-广州-眼底病科",
+   "file": "docs/02科室介绍-广州/02-广州-眼底病科.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/GSHhdWQTBoIjBjxSu6JcdCIinwh",
+   "token": "GSHhdWQTBoIjBjxSu6JcdCIinwh",
+   "chars": 2708,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "05-番禺-刘斌",
+   "kind": "doctor",
+   "site": "番禺",
+   "path": "05医生介绍-番禺/05-番禺-刘斌",
+   "file": "docs/05医生介绍-番禺/05-番禺-刘斌.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/GuUld4V6notFnBxNvj3ccw5RnVh",
+   "token": "GuUld4V6notFnBxNvj3ccw5RnVh",
+   "chars": 2028,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "04-广州-姚瑶",
+   "kind": "doctor",
+   "site": "广州",
+   "path": "04医生介绍-广州/04-广州-姚瑶",
+   "file": "docs/04医生介绍-广州/04-广州-姚瑶.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/Gv2ndMrmno9Di1xoaracHKXrnNc",
+   "token": "Gv2ndMrmno9Di1xoaracHKXrnNc",
+   "chars": 1772,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "02-广州-眼整形与泪道疾病科",
+   "kind": "dept",
+   "site": "广州",
+   "path": "02科室介绍-广州/02-广州-眼整形与泪道疾病科",
+   "file": "docs/02科室介绍-广州/02-广州-眼整形与泪道疾病科.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/Gz9CdSMokoZy25xgblZcx0sknWT",
+   "token": "Gz9CdSMokoZy25xgblZcx0sknWT",
+   "chars": 1873,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "05-番禺-冯雁婷",
+   "kind": "doctor",
+   "site": "番禺",
+   "path": "05医生介绍-番禺/05-番禺-冯雁婷",
+   "file": "docs/05医生介绍-番禺/05-番禺-冯雁婷.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/H6FTdlPLZoybL1xIGjEcYdsLnvb",
+   "token": "H6FTdlPLZoybL1xIGjEcYdsLnvb",
+   "chars": 1772,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "02-广州-综合眼病专科",
+   "kind": "dept",
+   "site": "广州",
+   "path": "02科室介绍-广州/02-广州-综合眼病专科",
+   "file": "docs/02科室介绍-广州/02-广州-综合眼病专科.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/HC0HdJNPCoGkYXxL5NxcMAB8nDW",
+   "token": "HC0HdJNPCoGkYXxL5NxcMAB8nDW",
+   "chars": 1806,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "02-广州-中医眼科",
+   "kind": "dept",
+   "site": "广州",
+   "path": "02科室介绍-广州/02-广州-中医眼科",
+   "file": "docs/02科室介绍-广州/02-广州-中医眼科.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/HRjldRuTBoXpWfxbbW8coyN3n1b",
+   "token": "HRjldRuTBoXpWfxbbW8coyN3n1b",
+   "chars": 1810,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "03-番禺-综合眼病专科",
+   "kind": "dept",
+   "site": "番禺",
+   "path": "03科室介绍-番禺/03-番禺-综合眼病专科",
+   "file": "docs/03科室介绍-番禺/03-番禺-综合眼病专科.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/HiCFdbhjdozgySxHvBncdQAMnNe",
+   "token": "HiCFdbhjdozgySxHvBncdQAMnNe",
+   "chars": 1821,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "04-广州-高月",
+   "kind": "doctor",
+   "site": "广州",
+   "path": "04医生介绍-广州/04-广州-高月",
+   "file": "docs/04医生介绍-广州/04-广州-高月.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/JJZTdTOocoLYVBxh8PdcQttCnhe",
+   "token": "JJZTdTOocoLYVBxh8PdcQttCnhe",
+   "chars": 2089,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "05-番禺-邓一鹏",
+   "kind": "doctor",
+   "site": "番禺",
+   "path": "05医生介绍-番禺/05-番禺-邓一鹏",
+   "file": "docs/05医生介绍-番禺/05-番禺-邓一鹏.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/JWM5dMCRnoCI5qxeLXmcZvDenih",
+   "token": "JWM5dMCRnoCI5qxeLXmcZvDenih",
+   "chars": 1951,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "04-广州-朱斯平",
+   "kind": "doctor",
+   "site": "广州",
+   "path": "04医生介绍-广州/04-广州-朱斯平",
+   "file": "docs/04医生介绍-广州/04-广州-朱斯平.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/JdWOdllCMoVPqsxQL8vcRGRHn8e",
+   "token": "JdWOdllCMoVPqsxQL8vcRGRHn8e",
+   "chars": 1872,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "04-广州-禹斐",
+   "kind": "doctor",
+   "site": "广州",
+   "path": "04医生介绍-广州/04-广州-禹斐",
+   "file": "docs/04医生介绍-广州/04-广州-禹斐.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/KeuedEb9ioGDozxfpoac5XlPnuh",
+   "token": "KeuedEb9ioGDozxfpoac5XlPnuh",
+   "chars": 1735,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "05-番禺-李卓君",
+   "kind": "doctor",
+   "site": "番禺",
+   "path": "05医生介绍-番禺/05-番禺-李卓君",
+   "file": "docs/05医生介绍-番禺/05-番禺-李卓君.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/Kj8Wd6cBaoi2lmxBzqbcy1FZntb",
+   "token": "Kj8Wd6cBaoi2lmxBzqbcy1FZntb",
+   "chars": 1768,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "02-广州-屈光手术科",
+   "kind": "dept",
+   "site": "广州",
+   "path": "02科室介绍-广州/02-广州-屈光手术科",
+   "file": "docs/02科室介绍-广州/02-广州-屈光手术科.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/LI8xdoxj2ojGyexB8YocrKwhnwg",
+   "token": "LI8xdoxj2ojGyexB8YocrKwhnwg",
+   "chars": 3502,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "05-番禺-王静",
+   "kind": "doctor",
+   "site": "番禺",
+   "path": "05医生介绍-番禺/05-番禺-王静",
+   "file": "docs/05医生介绍-番禺/05-番禺-王静.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/LNDdd8Ff7o2kxNxnHMkcFNZUnFb",
+   "token": "LNDdd8Ff7o2kxNxnHMkcFNZUnFb",
+   "chars": 1795,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "04-广州-李云彤",
+   "kind": "doctor",
+   "site": "广州",
+   "path": "04医生介绍-广州/04-广州-李云彤",
+   "file": "docs/04医生介绍-广州/04-广州-李云彤.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/MV8wd554MouJucxwRSecMqmRngf",
+   "token": "MV8wd554MouJucxwRSecMqmRngf",
+   "chars": 1745,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "04-广州-黄新华",
+   "kind": "doctor",
+   "site": "广州",
+   "path": "04医生介绍-广州/04-广州-黄新华",
+   "file": "docs/04医生介绍-广州/04-广州-黄新华.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/NhQ1dWXF7oXvfrx2sQQce9x5nqf",
+   "token": "NhQ1dWXF7oXvfrx2sQQce9x5nqf",
+   "chars": 7351,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "02-广州-白内障科",
+   "kind": "dept",
+   "site": "广州",
+   "path": "02科室介绍-广州/02-广州-白内障科",
+   "file": "docs/02科室介绍-广州/02-广州-白内障科.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/OSBldDBLdoDHZ9xINYacAlGDnje",
+   "token": "OSBldDBLdoDHZ9xINYacAlGDnje",
+   "chars": 2966,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "02-广州-青光眼科",
+   "kind": "dept",
+   "site": "广州",
+   "path": "02科室介绍-广州/02-广州-青光眼科",
+   "file": "docs/02科室介绍-广州/02-广州-青光眼科.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/OWLtdnkadoQWzRxYKzkcKQESnph",
+   "token": "OWLtdnkadoQWzRxYKzkcKQESnph",
+   "chars": 2144,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "05-番禺-卢燕玲",
+   "kind": "doctor",
+   "site": "番禺",
+   "path": "05医生介绍-番禺/05-番禺-卢燕玲",
+   "file": "docs/05医生介绍-番禺/05-番禺-卢燕玲.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/Os9HdGTmFoR0NUx0ysgcxlbOnKd",
+   "token": "Os9HdGTmFoR0NUx0ysgcxlbOnKd",
+   "chars": 1777,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "03-番禺-医学验光配镜中心",
+   "kind": "dept",
+   "site": "番禺",
+   "path": "03科室介绍-番禺/03-番禺-医学验光配镜中心",
+   "file": "docs/03科室介绍-番禺/03-番禺-医学验光配镜中心.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/PHpwdK1tcosZlzxEZPBcZjtdnuf",
+   "token": "PHpwdK1tcosZlzxEZPBcZjtdnuf",
+   "chars": 1847,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "04-广州-罗光伟",
+   "kind": "doctor",
+   "site": "广州",
+   "path": "04医生介绍-广州/04-广州-罗光伟",
+   "file": "docs/04医生介绍-广州/04-广州-罗光伟.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/Qatjdlz6SoUZYBxOjU8cmYENnYb",
+   "token": "Qatjdlz6SoUZYBxOjU8cmYENnYb",
+   "chars": 1888,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "04-广州-李晓莉",
+   "kind": "doctor",
+   "site": "广州",
+   "path": "04医生介绍-广州/04-广州-李晓莉",
+   "file": "docs/04医生介绍-广州/04-广州-李晓莉.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/RpU2dtliBo4R1oxCr89cwueVnpL",
+   "token": "RpU2dtliBo4R1oxCr89cwueVnpL",
+   "chars": 1969,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "04-广州-沙翔垠",
+   "kind": "doctor",
+   "site": "广州",
+   "path": "04医生介绍-广州/04-广州-沙翔垠",
+   "file": "docs/04医生介绍-广州/04-广州-沙翔垠.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/RyFtdP6TMo3aBnxbPuycoiUhnGg",
+   "token": "RyFtdP6TMo3aBnxbPuycoiUhnGg",
+   "chars": 7282,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "04-广州-林英",
+   "kind": "doctor",
+   "site": "广州",
+   "path": "04医生介绍-广州/04-广州-林英",
+   "file": "docs/04医生介绍-广州/04-广州-林英.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/SOyqdmejmogUDqxNQkocJAzWnHh",
+   "token": "SOyqdmejmogUDqxNQkocJAzWnHh",
+   "chars": 1912,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "02-广州-眼眶病与眼肿瘤科",
+   "kind": "dept",
+   "site": "广州",
+   "path": "02科室介绍-广州/02-广州-眼眶病与眼肿瘤科",
+   "file": "docs/02科室介绍-广州/02-广州-眼眶病与眼肿瘤科.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/SRdIdRDcOoa38Qxg81scZ5wWnwc",
+   "token": "SRdIdRDcOoa38Qxg81scZ5wWnwc",
+   "chars": 1820,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "04-广州-杨为中",
+   "kind": "doctor",
+   "site": "广州",
+   "path": "04医生介绍-广州/04-广州-杨为中",
+   "file": "docs/04医生介绍-广州/04-广州-杨为中.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/SeSLdKPMzoRJmvxheTjcqUcEnQg",
+   "token": "SeSLdKPMzoRJmvxheTjcqUcEnQg",
+   "chars": 8348,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "01-广州-医院介绍",
+   "kind": "hospital",
+   "site": "广州",
+   "path": "01医院介绍/01-广州-医院介绍",
+   "file": "docs/01医院介绍/01-广州-医院介绍.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/SnVidizI8oDFqcx9zE8c9l0dnfd",
+   "token": "SnVidizI8oDFqcx9zE8c9l0dnfd",
+   "chars": 7540,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "05-番禺-潘远红",
+   "kind": "doctor",
+   "site": "番禺",
+   "path": "05医生介绍-番禺/05-番禺-潘远红",
+   "file": "docs/05医生介绍-番禺/05-番禺-潘远红.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/T7XmdTS9ZoG51oxwXSmcRaN7nLd",
+   "token": "T7XmdTS9ZoG51oxwXSmcRaN7nLd",
+   "chars": 1768,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "05-番禺-张少冲",
+   "kind": "doctor",
+   "site": "番禺",
+   "path": "05医生介绍-番禺/05-番禺-张少冲",
+   "file": "docs/05医生介绍-番禺/05-番禺-张少冲.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/TQSodmQWyo2ht3x5QS6csEg1nPV",
+   "token": "TQSodmQWyo2ht3x5QS6csEg1nPV",
+   "chars": 1797,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "04-广州-刘泉",
+   "kind": "doctor",
+   "site": "广州",
+   "path": "04医生介绍-广州/04-广州-刘泉",
+   "file": "docs/04医生介绍-广州/04-广州-刘泉.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/UF6idGjkbo4AHaxzv9scqFJQnjc",
+   "token": "UF6idGjkbo4AHaxzv9scqFJQnjc",
+   "chars": 3410,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "05-番禺-于强",
+   "kind": "doctor",
+   "site": "番禺",
+   "path": "05医生介绍-番禺/05-番禺-于强",
+   "file": "docs/05医生介绍-番禺/05-番禺-于强.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/UM56dDVnjoJCA7xZWZWciu9lnYg",
+   "token": "UM56dDVnjoJCA7xZWZWciu9lnYg",
+   "chars": 1843,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "05-番禺-聂昊辉",
+   "kind": "doctor",
+   "site": "番禺",
+   "path": "05医生介绍-番禺/05-番禺-聂昊辉",
+   "file": "docs/05医生介绍-番禺/05-番禺-聂昊辉.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/UdNMdacEsoFt9Xxc1Uec8pixn2c",
+   "token": "UdNMdacEsoFt9Xxc1Uec8pixn2c",
+   "chars": 1894,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "05-番禺-马海智",
+   "kind": "doctor",
+   "site": "番禺",
+   "path": "05医生介绍-番禺/05-番禺-马海智",
+   "file": "docs/05医生介绍-番禺/05-番禺-马海智.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/W83ddDVg8ogR4rxRUUBcSzMhnAd",
+   "token": "W83ddDVg8ogR4rxRUUBcSzMhnAd",
+   "chars": 1889,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "索引｜AI 语料库（医院·科室·医生）",
+   "kind": "index",
+   "site": "both",
+   "path": "索引｜AI 语料库（医院·科室·医生）",
+   "file": "docs/索引｜AI 语料库（医院·科室·医生）.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/WbKNdYFPDoN1CtxJYsxcbncNnaf",
+   "token": "WbKNdYFPDoN1CtxJYsxcbncNnaf",
+   "chars": 4762,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "05-番禺-刘影",
+   "kind": "doctor",
+   "site": "番禺",
+   "path": "05医生介绍-番禺/05-番禺-刘影",
+   "file": "docs/05医生介绍-番禺/05-番禺-刘影.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/WpaWdnrKyoiqq7xa0x4cU7eqns4",
+   "token": "WpaWdnrKyoiqq7xa0x4cU7eqns4",
+   "chars": 1920,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "05-番禺-颜建华",
+   "kind": "doctor",
+   "site": "番禺",
+   "path": "05医生介绍-番禺/05-番禺-颜建华",
+   "file": "docs/05医生介绍-番禺/05-番禺-颜建华.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/XGK1duwmboAOBxxEoQrccnxRnNe",
+   "token": "XGK1duwmboAOBxxEoQrccnxRnNe",
+   "chars": 1872,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "03-番禺-眼底病专科",
+   "kind": "dept",
+   "site": "番禺",
+   "path": "03科室介绍-番禺/03-番禺-眼底病专科",
+   "file": "docs/03科室介绍-番禺/03-番禺-眼底病专科.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/XK5RdbEIAoPNtCxrtOJcsXq8nae",
+   "token": "XK5RdbEIAoPNtCxrtOJcsXq8nae",
+   "chars": 2295,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "01-番禺-医院介绍",
+   "kind": "hospital",
+   "site": "番禺",
+   "path": "01医院介绍/01-番禺-医院介绍",
+   "file": "docs/01医院介绍/01-番禺-医院介绍.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/Xdp5dsflLoR9eGxS8JLcNMiZnbc",
+   "token": "Xdp5dsflLoR9eGxS8JLcNMiZnbc",
+   "chars": 5643,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "04-广州-戴慧",
+   "kind": "doctor",
+   "site": "广州",
+   "path": "04医生介绍-广州/04-广州-戴慧",
+   "file": "docs/04医生介绍-广州/04-广州-戴慧.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/Y2Ead63Y5o92VvxyAgvcmwJCnAc",
+   "token": "Y2Ead63Y5o92VvxyAgvcmwJCnAc",
+   "chars": 1810,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "04-广州-林丽勉",
+   "kind": "doctor",
+   "site": "广州",
+   "path": "04医生介绍-广州/04-广州-林丽勉",
+   "file": "docs/04医生介绍-广州/04-广州-林丽勉.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/YM58dazWno22f3xDCpjcoaVVnXd",
+   "token": "YM58dazWno22f3xDCpjcoaVVnXd",
+   "chars": 1837,
+   "captured": "2026-12-23"
+  },
+  {
+   "name": "05-番禺-吴唐",
+   "kind": "doctor",
+   "site": "番禺",
+   "path": "05医生介绍-番禺/05-番禺-吴唐",
+   "file": "docs/05医生介绍-番禺/05-番禺-吴唐.md",
+   "url": "https://dqqslxaq2y.feishu.cn/docx/Yw39dXnAIoCDRgxsdFAc7cMPnSc",
+   "token": "Yw39dXnAIoCDRgxsdFAc7cMPnSc",
+   "chars": 1810,
+   "captured": "2026-12-23"
+  }
+ ],
+ "attachments": [
+  {
+   "name": "腾讯乐享空间资料采集清单-374条.pdf",
+   "folder": "广州普瑞眼科医院",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/M9pcbUAdGolOrcxclZTcVxgTn5X",
+   "token": "M9pcbUAdGolOrcxclZTcVxgTn5X"
+  },
+  {
+   "name": "腾讯乐享资料归档说明与原件缺失清单.md",
+   "folder": "广州普瑞眼科医院",
+   "ext": "md",
+   "url": "https://dqqslxaq2y.feishu.cn/file/RBf1boutBocQ2mxAw9NcU8gMn4g",
+   "token": "RBf1boutBocQ2mxAw9NcU8gMn4g"
+  },
+  {
+   "name": "番禺落地页长图-02.png",
+   "folder": "广州番禺普瑞眼科医院/01 医院介绍",
+   "ext": "png",
+   "url": "https://dqqslxaq2y.feishu.cn/file/NzfUbiGgTo64WoxWuTvcsqRonAe",
+   "token": "NzfUbiGgTo64WoxWuTvcsqRonAe"
+  },
+  {
+   "name": "番禺普瑞眼科简介26年41院.pdf",
+   "folder": "广州番禺普瑞眼科医院/01 医院介绍",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/M4PObSH0hoMFfyxJaphcbqiSnqc",
+   "token": "M4PObSH0hoMFfyxJaphcbqiSnqc"
+  },
+  {
+   "name": "医疗机构执业许可证-番禺普瑞.pdf",
+   "folder": "广州番禺普瑞眼科医院/01 医院介绍",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/MvLCbbWvLoHOjPx41TCcVeQYnuc",
+   "token": "MvLCbbWvLoHOjPx41TCcVeQYnuc"
+  },
+  {
+   "name": "番禺落地页长图-01.png",
+   "folder": "广州番禺普瑞眼科医院/02 科室介绍",
+   "ext": "png",
+   "url": "https://dqqslxaq2y.feishu.cn/file/BtdLbx31foyXRexJTPZc8M5qnXf",
+   "token": "BtdLbx31foyXRexJTPZc8M5qnXf"
+  },
+  {
+   "name": "番禺落地页长图-03.png",
+   "folder": "广州番禺普瑞眼科医院/02 科室介绍",
+   "ext": "png",
+   "url": "https://dqqslxaq2y.feishu.cn/file/XudDbDNatoKppNx8h9vc2zaSnUb",
+   "token": "XudDbDNatoKppNx8h9vc2zaSnUb"
+  },
+  {
+   "name": "番禺落地页长图-04.png",
+   "folder": "广州番禺普瑞眼科医院/02 科室介绍",
+   "ext": "png",
+   "url": "https://dqqslxaq2y.feishu.cn/file/UCC8b1kMioDZ2GxyCz8cOfXMnZe",
+   "token": "UCC8b1kMioDZ2GxyCz8cOfXMnZe"
+  },
+  {
+   "name": "番禺落地页长图-05.png",
+   "folder": "广州番禺普瑞眼科医院/02 科室介绍",
+   "ext": "png",
+   "url": "https://dqqslxaq2y.feishu.cn/file/Di6Vb9H6xobMJMxsboUcioLbnmc",
+   "token": "Di6Vb9H6xobMJMxsboUcioLbnmc"
+  },
+  {
+   "name": "番禺落地页长图-06.png",
+   "folder": "广州番禺普瑞眼科医院/02 科室介绍",
+   "ext": "png",
+   "url": "https://dqqslxaq2y.feishu.cn/file/W8TSbM0pPoBhL6xsU92cRtrvnmb",
+   "token": "W8TSbM0pPoBhL6xsU92cRtrvnmb"
+  },
+  {
+   "name": "番禺落地页长图-07.png",
+   "folder": "广州番禺普瑞眼科医院/02 科室介绍",
+   "ext": "png",
+   "url": "https://dqqslxaq2y.feishu.cn/file/NInXb52FIobK2exYjLqcJr4enWf",
+   "token": "NInXb52FIobK2exYjLqcJr4enWf"
+  },
+  {
+   "name": "番禺落地页长图-08.png",
+   "folder": "广州番禺普瑞眼科医院/02 科室介绍",
+   "ext": "png",
+   "url": "https://dqqslxaq2y.feishu.cn/file/ZQwhbX7kHoCdYPxxKA9c5OdCnje",
+   "token": "ZQwhbX7kHoCdYPxxKA9c5OdCnje"
+  },
+  {
+   "name": "屈光手术术前检查项目明细240219.xl x",
+   "folder": "广州番禺普瑞眼科医院/03 专科检查",
+   "ext": "xl x",
+   "url": "https://dqqslxaq2y.feishu.cn/file/OyCQb8yJ3okqGCxwKMscpUFwnKf",
+   "token": "OyCQb8yJ3okqGCxwKMscpUFwnKf"
+  },
+  {
+   "name": "261125番禺普瑞设备清单-官网公众号链接核对.xl x",
+   "folder": "广州番禺普瑞眼科医院/04 设备介绍",
+   "ext": "xl x",
+   "url": "https://dqqslxaq2y.feishu.cn/file/MwmYbXhLlov3ooxEdKxcLcsCnEf",
+   "token": "MwmYbXhLlov3ooxEdKxcLcsCnEf"
+  },
+  {
+   "name": "广州番禺普瑞眼科医院设备介绍.docx",
+   "folder": "广州番禺普瑞眼科医院/04 设备介绍",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/GTEVbT04aoSq84xeeqccocnQnzA",
+   "token": "GTEVbT04aoSq84xeeqccocnQnzA"
+  },
+  {
+   "name": "261130 三项医院授牌·四项专家荣誉丨广州番禺普瑞眼科于屈光年会载誉而归.docx",
+   "folder": "广州番禺普瑞眼科医院/05 医院荣誉",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/RoWsbd1KlohUJExmOXDchT2Cnyh",
+   "token": "RoWsbd1KlohUJExmOXDchT2Cnyh"
+  },
+  {
+   "name": "261118 番禺普瑞眼科摘镜科普丨降温后，近视手术还能如期安排吗？.docx",
+   "folder": "广州番禺普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/MdvEbllGZoAR92xJj2zcTgednNd",
+   "token": "MdvEbllGZoAR92xJj2zcTgednNd"
+  },
+  {
+   "name": "261118 甜蜜盲区・糖浸的眼眸｜番禺普瑞眼科糖网眼健康科普活动暖心开启.docx",
+   "folder": "广州番禺普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/TQ5IbgeU6og8DUx0ZI2crcfRnle",
+   "token": "TQ5IbgeU6og8DUx0ZI2crcfRnle"
+  },
+  {
+   "name": "261119 广州番禺普瑞眼科丨国际最新共识 DEWS III 告诉你，炎症与长期管理才是关键.docx",
+   "folder": "广州番禺普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/CXZ9bITcVoekNrxKb7Xc6URpnlb",
+   "token": "CXZ9bITcVoekNrxKb7Xc6URpnlb"
+  },
+  {
+   "name": "261120 广州番禺普瑞眼科丨校园视力检查报告怎么查看？这份指引请收好.docx",
+   "folder": "广州番禺普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/HDfYb6Ja5oFBFXx0tuIc1al6ntb",
+   "token": "HDfYb6Ja5oFBFXx0tuIc1al6ntb"
+  },
+  {
+   "name": "261126 番禺普瑞眼科摘镜科普丨考研倒计时 30 天：做近视手术来得及吗？.docx",
+   "folder": "广州番禺普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/A8uLbJxkxoPQnzxrGjlcTVYmnVv",
+   "token": "A8uLbJxkxoPQnzxrGjlcTVYmnVv"
+  },
+  {
+   "name": "261127 番禺普瑞眼科摘镜科普丨干眼星人摘镜前，先把这 3 件事做对.docx",
+   "folder": "广州番禺普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/E0AqbnMLgouCDTxP8t5cLqhanzc",
+   "token": "E0AqbnMLgouCDTxP8t5cLqhanzc"
+  },
+  {
+   "name": "261202 9年首次，由9支改14支丨广州番禺普瑞眼科提醒您，黄斑病变治疗别再因医保报销犹豫.docx",
+   "folder": "广州番禺普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/Njo4bTnL8oLPrVxlON8cZZG1nvg",
+   "token": "Njo4bTnL8oLPrVxlON8cZZG1nvg"
+  },
+  {
+   "name": "261202 近视三四百度的她，为什么选 “全飞秒精准4.0”｜广州番禺普瑞眼科摘镜故事.docx",
+   "folder": "广州番禺普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/YD4mbTkyeoErvTxAgp4c6yvynsd",
+   "token": "YD4mbTkyeoErvTxAgp4c6yvynsd"
+  },
+  {
+   "name": "261204 寒假摘镜，先停镜还是先检查？广州番禺普瑞眼科一次说清.docx",
+   "folder": "广州番禺普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/NNKJbsJUzo5NVaxXrCmccRx5nPb",
+   "token": "NNKJbsJUzo5NVaxXrCmccRx5nPb"
+  },
+  {
+   "name": "261205 智汇湾区，共探光明｜广州番禺普瑞眼科刘斌院长受邀出席2026光明论坛.docx",
+   "folder": "广州番禺普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/Hoi4bKQm0o2cmlxVGGncnjxLngg",
+   "token": "Hoi4bKQm0o2cmlxVGGncnjxLngg"
+  },
+  {
+   "name": "261207 广州番禺普瑞眼科屈光手术科再添管理力量丨刘影出任科室副主任.docx",
+   "folder": "广州番禺普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/I0vDb1AYkohW5BxDTnFc8XKZnSb",
+   "token": "I0vDb1AYkohW5BxDTnFc8XKZnSb"
+  },
+  {
+   "name": "261209 质量引领，专家赋能丨张良教授莅临广州番禺普瑞眼科医院交流指导.docx",
+   "folder": "广州番禺普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/BaOFb1SfmolITDxgNhOc6hOWnUd",
+   "token": "BaOFb1SfmolITDxgNhOc6hOWnUd"
+  },
+  {
+   "name": "261211 火锅自由安排上！广州番禺普瑞眼科第七届摘镜答谢会年终专场来啦.docx",
+   "folder": "广州番禺普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/T7TqbQJTzoIyBNxnTcHcne8cnkd",
+   "token": "T7TqbQJTzoIyBNxnTcHcne8cnkd"
+  },
+  {
+   "name": "261217 全国首批 番禺首台丨新一代机器人全飞秒落户番禺普瑞眼科医院.docx",
+   "folder": "广州番禺普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/CUjdb6heWogehix6g8xcm6uznYf",
+   "token": "CUjdb6heWogehix6g8xcm6uznYf"
+  },
+  {
+   "name": "261218 情暖冬至・睛彩银龄丨番禺普瑞眼科开展冬至护眼专题眼健康活动.docx",
+   "folder": "广州番禺普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/TKVUb9kWvoNH99x2euJcRjpenJY",
+   "token": "TKVUb9kWvoNH99x2euJcRjpenJY"
+  },
+  {
+   "name": "261219 连续七届举办！番禺普瑞眼科自由男神女神摘镜年终答谢会圆满落幕.docx",
+   "folder": "广州番禺普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/ZtYqbtXpzotgZzx1YUQc4Y7Enhg",
+   "token": "ZtYqbtXpzotgZzx1YUQc4Y7Enhg"
+  },
+  {
+   "name": "聚焦银龄视界 共绘清晰未来.docx",
+   "folder": "广州番禺普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/DBu0bTcBUojR3gxvqXVc1Px1nwf",
+   "token": "DBu0bTcBUojR3gxvqXVc1Px1nwf"
+  },
+  {
+   "name": "番禺普瑞眼科医生20260518更新.docx",
+   "folder": "广州番禺普瑞眼科医院/08 医生介绍",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/W9R4bmmWYoAbW5xdMxGcC12Hnug",
+   "token": "W9R4bmmWYoAbW5xdMxGcC12Hnug"
+  },
+  {
+   "name": "广州普瑞眼科医院简介.docx",
+   "folder": "广州普瑞眼科医院/01 医院介绍",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/MEYCbFrBAok2Ytx5Pa4cJBpxnFf",
+   "token": "MEYCbFrBAok2Ytx5Pa4cJBpxnFf"
+  },
+  {
+   "name": "集团发展历程长图.png",
+   "folder": "广州普瑞眼科医院/01 医院介绍",
+   "ext": "png",
+   "url": "https://dqqslxaq2y.feishu.cn/file/CVVAbeTCCoX5RWx19pmcjrnOn4d",
+   "token": "CVVAbeTCCoX5RWx19pmcjrnOn4d"
+  },
+  {
+   "name": "集团连锁布局地图.png",
+   "folder": "广州普瑞眼科医院/01 医院介绍",
+   "ext": "png",
+   "url": "https://dqqslxaq2y.feishu.cn/file/EL4DbwS97o07z9xUNKZcQKU5nTb",
+   "token": "EL4DbwS97o07z9xUNKZcQKU5nTb"
+  },
+  {
+   "name": "医院及科室介绍0104-旧资料.docx",
+   "folder": "广州普瑞眼科医院/01 医院介绍",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/OlBkbufmCoa6Fgxl8fCcKrmKnuc",
+   "token": "OlBkbufmCoa6Fgxl8fCcKrmKnuc"
+  },
+  {
+   "name": "科室介绍-乐享6篇科室稿索引.pdf",
+   "folder": "广州普瑞眼科医院/02 科室介绍",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/W655bamn1o4U5zxj1jfcsg00nhf",
+   "token": "W655bamn1o4U5zxj1jfcsg00nhf"
+  },
+  {
+   "name": "科室介绍1219.docx",
+   "folder": "广州普瑞眼科医院/02 科室介绍",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/YmJQbcM1Nof9CDxtMNgcHESUnKe",
+   "token": "YmJQbcM1Nof9CDxtMNgcHESUnKe"
+  },
+  {
+   "name": "屈光手术术前检查项目明细240219.xl x",
+   "folder": "广州普瑞眼科医院/03 专科检查",
+   "ext": "xl x",
+   "url": "https://dqqslxaq2y.feishu.cn/file/Z41bbxh26oyRyHxqFWJcJCoKnCf",
+   "token": "Z41bbxh26oyRyHxqFWJcJCoKnCf"
+  },
+  {
+   "name": "广州普瑞设备目录1214.xl x",
+   "folder": "广州普瑞眼科医院/04 设备介绍",
+   "ext": "xl x",
+   "url": "https://dqqslxaq2y.feishu.cn/file/YyWLby0eXoTXowxbJDXcMdSanPc",
+   "token": "YyWLby0eXoTXowxbJDXcMdSanPc"
+  },
+  {
+   "name": "广州普瑞眼科医院设备介绍.docx",
+   "folder": "广州普瑞眼科医院/04 设备介绍",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/O4rab4vqQofjXJx0rDgcmx5lndd",
+   "token": "O4rab4vqQofjXJx0rDgcmx5lndd"
+  },
+  {
+   "name": "广州眼底病治疗设备哪家完善？广州普瑞眼科设备清单.docx",
+   "folder": "广州普瑞眼科医院/04 设备介绍",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/DtF8bMVDYoRMuaxVmaccHTYBnue",
+   "token": "DtF8bMVDYoRMuaxVmaccHTYBnue"
+  },
+  {
+   "name": "技术设备-乐享26项设备与9项术式索引.pdf",
+   "folder": "广州普瑞眼科医院/04 设备介绍",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/BoyUbPjfyouAkgxKdgYcVDVhnyc",
+   "token": "BoyUbPjfyouAkgxKdgYcVDVhnyc"
+  },
+  {
+   "name": "以此为准 广州普瑞---固定资产2025盘点明细更新至 2026.6.29 TO田园 .xl x",
+   "folder": "广州普瑞眼科医院/04 设备介绍",
+   "ext": "xl x",
+   "url": "https://dqqslxaq2y.feishu.cn/file/WH6CbLGq7oUWZlxf8yBcDlLbnEd",
+   "token": "WH6CbLGq7oUWZlxf8yBcDlLbnEd"
+  },
+  {
+   "name": "广州普瑞眼科医院建院以来行业认可及社会荣誉获得情况统计表-2606.xl",
+   "folder": "广州普瑞眼科医院/05 医院荣誉",
+   "ext": "xl",
+   "url": "https://dqqslxaq2y.feishu.cn/file/BhRzb1xD5o7ZjAxgJebc5BtPnGc",
+   "token": "BhRzb1xD5o7ZjAxgJebc5BtPnGc"
+  },
+  {
+   "name": "全国首批｜刘泉教授斩获「百无近忧」认证！广州普瑞老视矫正体系再升级.docx",
+   "folder": "广州普瑞眼科医院/05 医院荣誉",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/MoatbPnm6osgUPxXHJgczz0Rngh",
+   "token": "MoatbPnm6osgUPxXHJgczz0Rngh"
+  },
+  {
+   "name": "荣誉牌-27×39cm-260g珠光纸（14份）(2).pdf",
+   "folder": "广州普瑞眼科医院/05 医院荣誉",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/BRhIbmpNpoXKdqxPf1Cc15XonRb",
+   "token": "BRhIbmpNpoXKdqxPf1Cc15XonRb"
+  },
+  {
+   "name": "喜报！广州普瑞眼科医院荣登“2025年第五届广东医院高水平专科巡礼-广州日报最强科室推荐”名单.docx",
+   "folder": "广州普瑞眼科医院/05 医院荣誉",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/Ov53bb5dvoq3qJx6eJMce2lCnRb",
+   "token": "Ov53bb5dvoq3qJx6eJMce2lCnRb"
+  },
+  {
+   "name": "医院荣誉-乐享荣誉全表72条.pdf",
+   "folder": "广州普瑞眼科医院/05 医院荣誉",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/T1JDbpfwBo0ED2xp77Mc9Qk4nrd",
+   "token": "T1JDbpfwBo0ED2xp77Mc9Qk4nrd"
+  },
+  {
+   "name": "最强科室.docx",
+   "folder": "广州普瑞眼科医院/05 医院荣誉",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/MoOXbXsy7oqufAxSyMbceFHSnYb",
+   "token": "MoOXbXsy7oqufAxSyMbceFHSnYb"
+  },
+  {
+   "name": "（1）0928新闻稿.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/Rz75bQcKhohL3CxUgmoc3mb0n1c",
+   "token": "Rz75bQcKhohL3CxUgmoc3mb0n1c"
+  },
+  {
+   "name": "【终稿】天真无斜稿.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/RmLrb21vFoSRHGx6y0FcKn8vn5Z",
+   "token": "RmLrb21vFoSRHGx6y0FcKn8vn5Z"
+  },
+  {
+   "name": "9.5科普月新闻稿.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/ZMa9bve2koUmtGxkP8hcX9Tbnof",
+   "token": "ZMa9bve2koUmtGxkP8hcX9Tbnof"
+  },
+  {
+   "name": "0605红棉惠爱-【区委社工部确认版】.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/CMaRbEnvIodRfJxFInOc53sMnge",
+   "token": "CMaRbEnvIodRfJxFInOc53sMnge"
+  },
+  {
+   "name": "1126人民街糖网活动(1).docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/K8zZbMkY0og7wxxjmNUc0PkbnWX",
+   "token": "K8zZbMkY0og7wxxjmNUc0PkbnWX"
+  },
+  {
+   "name": "2025屈光性白内障新技术研讨会暨广东省医学会眼科学分会周三学术活动在广州普瑞眼科医院圆满举行.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/P3gobsSkkoUNGqxZa1Sco66Mnzf",
+   "token": "P3gobsSkkoUNGqxZa1Sco66Mnzf"
+  },
+  {
+   "name": "SMILE Pro一周年0524.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/Y2AZbXEsjoUJtwxhQEccxy2JnRe",
+   "token": "Y2AZbXEsjoUJtwxhQEccxy2JnRe"
+  },
+  {
+   "name": "别让眼睛的“油路”堵了！广州普瑞眼科医院干眼诊疗迎来新升级.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/TEblb2XTLoOSPyxOq6OcBYL2nte",
+   "token": "TEblb2XTLoOSPyxOq6OcBYL2nte"
+  },
+  {
+   "name": "从国内示范到国际交流！广州普瑞眼科医院干眼诊疗实力获国际同行关注.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/BW73be6YDo5BYMxzWIjcvbJwnEe",
+   "token": "BW73be6YDo5BYMxzWIjcvbJwnEe"
+  },
+  {
+   "name": "德国SCHWIND与高视医疗到访交流，共筑高品质眼健康服务新生态.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/LpfUb1fozoJLs4xVzdWc3jLVnsd",
+   "token": "LpfUb1fozoJLs4xVzdWc3jLVnsd"
+  },
+  {
+   "name": "共襄学术盛宴丨我院沙翔垠院长受邀出席中山眼科中心60周年系列学术活动.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/KAocbBeLhodbzNxBnPocXZ1Mn3d",
+   "token": "KAocbBeLhodbzNxBnPocXZ1Mn3d"
+  },
+  {
+   "name": "关注慢病与眼病防治，科学守护眼健康｜广州普瑞开展世界糖尿病日主题公益活动.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/M0PDbWq3douS5axOP3hcWfbFn3g",
+   "token": "M0PDbWq3douS5axOP3hcWfbFn3g"
+  },
+  {
+   "name": "广州普瑞眼科医院助力越秀区中小学科技活动周，沙翔垠院长获聘“越秀墨子讲堂”科普讲师.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/OuhCb0XeeojxNCxezqRcXswkndb",
+   "token": "OuhCb0XeeojxNCxezqRcXswkndb"
+  },
+  {
+   "name": "解锁“睛”彩研学！海印实验学校师生走进广州普瑞眼科医院丨全国近视防控宣传教育月.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/YgK6b29dnoC05WxtRAJc9doFnUf",
+   "token": "YgK6b29dnoC05WxtRAJc9doFnUf"
+  },
+  {
+   "name": "金秋筑善 与爱童行 广州普瑞眼科医院护航越秀区“护苗联盟”关爱体验活动温情启幕.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/MrYSbfM7no69dWxefABc1l1Cnvc",
+   "token": "MrYSbfM7no69dWxefABc1l1Cnvc"
+  },
+  {
+   "name": "睛彩少年0606.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/MSFrbvmInoWSoYxyuxpcctVunmj",
+   "token": "MSFrbvmInoWSoYxyuxpcctVunmj"
+  },
+  {
+   "name": "聚焦白内障诊疗前沿 共探学科创新发展丨广东省医学会眼科学分会白内障学组学术年会成功举办.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/MjFVbeSNfouSG6x14fPcGxo2nZf",
+   "token": "MjFVbeSNfouSG6x14fPcGxo2nZf"
+  },
+  {
+   "name": "聚焦屈光前沿 共绘清晰未来：2026年普瑞眼科医院集团屈光学组学术年会圆满举办.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/IlGebY9tDobXJIxRTgocQ2o3n6d",
+   "token": "IlGebY9tDobXJIxRTgocQ2o3n6d"
+  },
+  {
+   "name": "聚焦眼科前沿 共话学术新篇丨广州市医师协会眼科医师分会学术年会暨第十一届羊城眼科论坛新技术新进展研讨会盛大举行.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/Ry3Mb6hteojSjXxyxXWcw2XWnRh",
+   "token": "Ry3Mb6hteojSjXxyxXWcw2XWnRh"
+  },
+  {
+   "name": "聚势而立 向新而行丨2025年普瑞眼科医院集团屈光学组学术年会圆满举行.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/MV2rbBcXWoa7ioxUIV6cu23Cned",
+   "token": "MV2rbBcXWoa7ioxUIV6cu23Cned"
+  },
+  {
+   "name": "全国首批 广州首家！广州普瑞眼科医院率先引进SMILE pro散光矫正增强版，机器人全飞秒™ 散光矫正迈入“1°精准时代”.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/Xsq9bsMNFoqmbzxuWeGcyicjnKh",
+   "token": "Xsq9bsMNFoqmbzxuWeGcyicjnKh"
+  },
+  {
+   "name": "全国首批！广州普瑞眼科医院正式装机并启用普瑞金字塔全眼像差个性化屈光矫正手术.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/I7x7buBmXotwNWx8rqicHbthnMg",
+   "token": "I7x7buBmXotwNWx8rqicHbthnMg"
+  },
+  {
+   "name": "为孩子清晰视界“拆招”！广州普瑞眼科医院《三维一体暑期近视防控攻略》正式发布.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/KRlIb4SleopDlexTrzKcX9XfnLf",
+   "token": "KRlIb4SleopDlexTrzKcX9XfnLf"
+  },
+  {
+   "name": "新全飞稿件7.2头条(2).docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/OJbJbYdrwonQOhxU7Rbc3H0NnLc",
+   "token": "OJbJbYdrwonQOhxU7Rbc3H0NnLc"
+  },
+  {
+   "name": "医院新闻-乐享15篇媒体报道索引.pdf",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/QX3Tb02U4oQ4tex8vRXchZ9PnSd",
+   "token": "QX3Tb02U4oQ4tex8vRXchZ9PnSd"
+  },
+  {
+   "name": "以学术引领发展，以专业赋能临床｜沙翔垠院长带队亮相广东省医学会眼科学术年会，广州普瑞眼科多项成果获认可.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/PkOEbiAAjo9oIWx0RK1cv4Hankc",
+   "token": "PkOEbiAAjo9oIWx0RK1cv4Hankc"
+  },
+  {
+   "name": "这个暑假，一起“玩转”护眼知识！广州普瑞眼科医院携手越秀区人民街道工会为职工子女送上暑期护眼课堂.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/NRfSbbtZuoxsQUx00U4cmrQenqg",
+   "token": "NRfSbbtZuoxsQUx00U4cmrQenqg"
+  },
+  {
+   "name": "专业引领 权威赋能丨沙翔垠院长亮相“华南区'晶'英缔造：ICL选片艺术培训班”，分享ICL规范化诊疗经验.docx",
+   "folder": "广州普瑞眼科医院/06 医院新闻",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/PVHmbhClcoz6ZwxwEwGcHI2fnqg",
+   "token": "PVHmbhClcoz6ZwxwEwGcHI2fnqg"
+  },
+  {
+   "name": "2026年广州普瑞大事件.xl x",
+   "folder": "广州普瑞眼科医院/07 医院大事件",
+   "ext": "xl x",
+   "url": "https://dqqslxaq2y.feishu.cn/file/XvRXbatXxocSnTxndBuctcjMndc",
+   "token": "XvRXbatXxocSnTxndBuctcjMndc"
+  },
+  {
+   "name": "医院大事件-2026时间线52行.pdf",
+   "folder": "广州普瑞眼科医院/07 医院大事件",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/U85Mbmcs4oSIJtxJ7jFc05Lnnob",
+   "token": "U85Mbmcs4oSIJtxJ7jFc05Lnnob"
+  },
+  {
+   "name": "2、普瑞眼科医生简版20230118.docx",
+   "folder": "广州普瑞眼科医院/08 医生介绍",
+   "ext": "docx",
+   "url": "https://dqqslxaq2y.feishu.cn/file/Sj9RbB8DKoG92WxCRDwcrw79npb",
+   "token": "Sj9RbB8DKoG92WxCRDwcrw79npb"
+  },
+  {
+   "name": "白内障医生费文雷介绍.doc",
+   "folder": "广州普瑞眼科医院/08 医生介绍",
+   "ext": "doc",
+   "url": "https://dqqslxaq2y.feishu.cn/file/X3avbT4iWowZGBxcBkwcaa8on5b",
+   "token": "X3avbT4iWowZGBxcBkwcaa8on5b"
+  },
+  {
+   "name": "白内障医生介绍.doc",
+   "folder": "广州普瑞眼科医院/08 医生介绍",
+   "ext": "doc",
+   "url": "https://dqqslxaq2y.feishu.cn/file/UnnbbE5BHoVMifxGY6ScTTr9nCe",
+   "token": "UnnbbE5BHoVMifxGY6ScTTr9nCe"
+  },
+  {
+   "name": "刘泉-2024地形图筛查专家共识-参与单位截图.png",
+   "folder": "广州普瑞眼科医院/08 医生介绍",
+   "ext": "png",
+   "url": "https://dqqslxaq2y.feishu.cn/file/NzAebHFyDoKilexSti4cdhzVnyh",
+   "token": "NzAebHFyDoKilexSti4cdhzVnyh"
+  },
+  {
+   "name": "刘泉-2026KLEX患教专家共识-参与专家名单截图.png",
+   "folder": "广州普瑞眼科医院/08 医生介绍",
+   "ext": "png",
+   "url": "https://dqqslxaq2y.feishu.cn/file/WXZ4b9OHRoC9Fsx0v45ce8jYnYc",
+   "token": "WXZ4b9OHRoC9Fsx0v45ce8jYnYc"
+  },
+  {
+   "name": "沙翔垠简介.doc",
+   "folder": "广州普瑞眼科医院/08 医生介绍",
+   "ext": "doc",
+   "url": "https://dqqslxaq2y.feishu.cn/file/YGxCbejEfoyxNXxVHpmcKUxOneh",
+   "token": "YGxCbejEfoyxNXxVHpmcKUxOneh"
+  },
+  {
+   "name": "医生介绍-乐享12项专家团队索引.pdf",
+   "folder": "广州普瑞眼科医院/08 医生介绍",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/XXRabB5QPoZpI5xnG8OcOExfnQc",
+   "token": "XXRabB5QPoZpI5xnG8OcOExfnQc"
+  },
+  {
+   "name": "5.28广州普瑞.pdf",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/C8KLbjt25oDbOBxU3OfclbfbnR2",
+   "token": "C8KLbjt25oDbOBxU3OfclbfbnR2"
+  },
+  {
+   "name": "0417蔡司来访.rar",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "rar",
+   "url": "https://dqqslxaq2y.feishu.cn/file/F3qvb6H7LoxNc6xXRc4cwb5enSd",
+   "token": "F3qvb6H7LoxNc6xXRc4cwb5enSd"
+  },
+  {
+   "name": "1125选图.rar",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "rar",
+   "url": "https://dqqslxaq2y.feishu.cn/file/SUEqbmixHoDWBpxWbzrchzycnsf",
+   "token": "SUEqbmixHoDWBpxWbzrchzycnsf"
+  },
+  {
+   "name": "1126已修.rar",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "rar",
+   "url": "https://dqqslxaq2y.feishu.cn/file/NpD3bluRWoxae4x00Dsc3nqAnSc",
+   "token": "NpD3bluRWoxae4x00Dsc3nqAnSc"
+  },
+  {
+   "name": "20261121-陈力-视界新生海报.jpg",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "jpg",
+   "url": "https://dqqslxaq2y.feishu.cn/file/PvOFbB7WNojsixxflcCck5g9nXf",
+   "token": "PvOFbB7WNojsixxflcCck5g9nXf"
+  },
+  {
+   "name": "20261121-近视手术科普封面01.jpg",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "jpg",
+   "url": "https://dqqslxaq2y.feishu.cn/file/YhCJblmXCoRP4Zx7lINcXeVnnfb",
+   "token": "YhCJblmXCoRP4Zx7lINcXeVnnfb"
+  },
+  {
+   "name": "20261121-近视手术科普封面02.jpg",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "jpg",
+   "url": "https://dqqslxaq2y.feishu.cn/file/ZonhbtWDQoKcdqxoFWdcsSPvnyf",
+   "token": "ZonhbtWDQoKcdqxoFWdcsSPvnyf"
+  },
+  {
+   "name": "20261121-近视手术科普封面03.jpg",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "jpg",
+   "url": "https://dqqslxaq2y.feishu.cn/file/B7RvbJKbGoxUuuxLucAcAEmOnwg",
+   "token": "B7RvbJKbGoxUuuxLucAcAEmOnwg"
+  },
+  {
+   "name": "20261130-双12护眼钜惠海报-仅对内.jpg",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "jpg",
+   "url": "https://dqqslxaq2y.feishu.cn/file/WEtsb9INuoZxSGxKDhucTf6pnte",
+   "token": "WEtsb9INuoZxSGxKDhucTf6pnte"
+  },
+  {
+   "name": "疾病科普-00-栏目说明与进度.pdf",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/VLn8b2tQtoREsVxpQuzc9QBqnmb",
+   "token": "VLn8b2tQtoREsVxpQuzc9QBqnmb"
+  },
+  {
+   "name": "疾病科普-01-白内障18篇.pdf",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/HCgRbX9DsoWIkkxjci0cQWE9nab",
+   "token": "HCgRbX9DsoWIkkxjci0cQWE9nab"
+  },
+  {
+   "name": "疾病科普-02-眼底病10篇.pdf",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/LoZmbcRJZoviVZxkJCXcZABqnZe",
+   "token": "LoZmbcRJZoviVZxkJCXcZABqnZe"
+  },
+  {
+   "name": "疾病科普-03-青光眼4篇.pdf",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/VoLnbl2xUoljGsxnpsJcN9HSnsc",
+   "token": "VoLnbl2xUoljGsxnpsJcN9HSnsc"
+  },
+  {
+   "name": "疾病科普-04-综合眼病18篇.pdf",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/BhORbb4q6o3VrjxUms9cMjK5n3b",
+   "token": "BhORbb4q6o3VrjxUms9cMjK5n3b"
+  },
+  {
+   "name": "疾病科普-05-屈光手术39篇.pdf",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/QRrXbfD4co7mWtxkZrccIhdhncH",
+   "token": "QRrXbfD4co7mWtxkZrccIhdhncH"
+  },
+  {
+   "name": "疾病科普-06-视光科上01-33.pdf",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/SoIqbZoEhopOJGxnK6ycxRoZnRd",
+   "token": "SoIqbZoEhopOJGxnK6ycxRoZnRd"
+  },
+  {
+   "name": "疾病科普-07-视光科下34-66.pdf",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "pdf",
+   "url": "https://dqqslxaq2y.feishu.cn/file/Pm6UbCta2oMiPZxRYo0cwZhcnZc",
+   "token": "Pm6UbCta2oMiPZxRYo0cwZhcnZc"
+  },
+  {
+   "name": "群资料采集清点_20261210.md",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "md",
+   "url": "https://dqqslxaq2y.feishu.cn/file/R9b0bHdH3ooJYExbbqechQTEn26",
+   "token": "R9b0bHdH3ooJYExbbqechQTEn26"
+  },
+  {
+   "name": "沙教授眼科年会.zip",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "zip",
+   "url": "https://dqqslxaq2y.feishu.cn/file/VRzMb5g42o5Pl2xBIpYcxDPznYb",
+   "token": "VRzMb5g42o5Pl2xBIpYcxDPznYb"
+  },
+  {
+   "name": "素材全量清单.c v",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "c v",
+   "url": "https://dqqslxaq2y.feishu.cn/file/V2bSbiRPco7gzNxF2yEckbIcnde",
+   "token": "V2bSbiRPco7gzNxF2yEckbIcnde"
+  },
+  {
+   "name": "研学活动0425.rar",
+   "folder": "广州普瑞眼科医院/09 待分类素材",
+   "ext": "rar",
+   "url": "https://dqqslxaq2y.feishu.cn/file/PgdSb1Um3ozfNUx7YgGcGSglnaf",
+   "token": "PgdSb1Um3ozfNUx7YgGcGSglnaf"
+  }
+ ]
+}

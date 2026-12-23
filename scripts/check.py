@@ -26,10 +26,20 @@ def _load(path, default):
         return default
 
 
-# 官网公示的医生/设备名录（scripts/refresh_kb.py 生成）
-KB = _load(os.path.join(ROOT, "data", "hospital-kb.json"), {})
-# 院方内部整理的事实底稿（scripts/import_facts.py 生成）：只用于补细节与查冲突
-FACTS = _load(os.path.join(ROOT, "data", "hospital-facts.json"), {})
+# 飞书知识库派生名单（data/feishu-kb/rosters.json，由 scripts/feishu_kb_rosters.py 生成）
+# 这是唯一的知识库来源：旧 data/hospital-kb.json、data/hospital-facts.json 已退役。
+ROSTERS = _load(os.path.join(ROOT, "data", "feishu-kb", "rosters.json"), {})
+
+
+def _site_roster(site):
+    """取某院区的医生/设备名册。字段由 scripts/feishu_kb_rosters.py 从飞书文档抽出。"""
+    r = ROSTERS or {}
+    docs_ = [d for d in (r.get("doctors") or []) if d.get("site") == site]
+    eqs = [e for e in (r.get("equipment") or []) if e.get("site") == site]
+    return {
+        "doctors": [{"name": d.get("name"), "title": d.get("title") or "", "rank": d.get("rank") or ""} for d in docs_],
+        "equipment": [{"name": e.get("name")} for e in eqs],
+    }
 
 # 对外只认这两个名称。内部叫「越秀院区 / 番禺院区」可以，写进正文一律用全称：
 # 越秀 = 广州普瑞眼科医院（没有「越秀」二字），番禺 = 广州番禺普瑞眼科医院。
@@ -447,21 +457,15 @@ def run(f):
         site = "purui" if "越秀" in _lbl else "pr"
         warns.append(f"fields.json 没写 site，本次按「{site}」校验院区归属；"
                      f"请补 \"site\": \"pr\" 或 \"purui\"，否则另一站的医生/设备会误判")
-    kb = KB.get(site) or {}
-    own_docs = {d.get("name"): d for d in (kb.get("doctors") or [])}
-    own_doc_urls = {d.get("url") for d in (kb.get("doctors") or [])}
-    own_eq_urls = {e.get("url") for e in (kb.get("equipment") or [])}
-    dept_urls = set((kb.get("dept_pages") or {}).values())
-    other_only = set()
-    for k in KB:
-        if k == site or k.startswith("_"):
-            continue
-        for d in (KB[k].get("doctors") or []):
-            if d.get("name") not in own_docs:
-                other_only.add(d["name"])
-    # 多源一致性：院方资料里有、官网无医生页的人，正文写了会被 AI 交叉验证查空
-    fact_names = {d.get("name") for d in (FACTS.get("doctors") or []) if d.get("name")}
-    only_fact = fact_names - set(own_docs) - other_only
+    other_site = "purui" if site == "pr" else "pr"
+    kb = _site_roster(site)
+    own_docs = {d["name"]: d for d in kb["doctors"] if d.get("name")}
+    own_eq_names = [e["name"] for e in kb["equipment"] if e.get("name")]
+    if not own_docs:
+        warns.append("data/feishu-kb/rosters.json 里没有本院医生名册：先跑 `python scripts/feishu_kb_rosters.py`，"
+                     "或确认 data/feishu-kb 已同步（医生/设备准入校验本次跳过）")
+    other_only = {d["name"] for d in _site_roster(other_site)["doctors"] if d.get("name") not in own_docs}
+    fact_names, only_fact = set(), set()
 
     if own_docs:
         cross = [n for n in other_only if n in plain]
@@ -471,7 +475,7 @@ def run(f):
         # 点名职级：文章页只写正/副高（院方口径「写比较出名的主任教授」）；
         # 官网 title 常只写职务（「屈光手术科副主任」），职称要回院方资料兜底，
         # 否则副主任医师会被判成「非正副高」。
-        _fact_title = {d.get("name"): (d.get("title") or "") for d in (FACTS.get("doctors") or [])}
+        _fact_title = {n: (d.get("title") or "") for n, d in own_docs.items()}
 
         def _title_of(name, kb_title):
             t = kb_title or ""
@@ -516,16 +520,6 @@ def run(f):
         errs.append("正文出现院方资料里有、官网无医生页的人：" + "、".join(hit_only)
                     + "——AI 去官网核对会查不到，先在官网补医生页，或只写科室不点名")
     linked = re.findall(r'href="(https?://[^"]+)"', html)
-    for u in linked:
-        base = u.rsplit("/", 1)[0]
-        if base in dept_urls and u not in own_doc_urls:
-            errs.append(f"医生内链不在本院公示名单：{u[:70]}（可能是另一院区的医生页）")
-            break
-    for u in linked:
-        if "/equipment/" in u and own_eq_urls and u not in own_eq_urls:
-            errs.append(f"设备内链不属于本院设备页：{u[:70]}")
-            break
-
     # 院区归属：院方资料里只登记在另一院区的服务/设备，正文不能写成本院的。
     # 实测事故：越秀稿写「备案可开展 4 类角膜移植」「百级层流手术室」，而院方资料里
     # 这两条都记在番禺——全篇最容易被打假的一句，之前完全没有检测。
@@ -554,15 +548,13 @@ def run(f):
         return False
 
     cross_site = []
-    for x in (FACTS.get("services") or []) + (FACTS.get("equipment") or []):
-        if x.get("site") != other_site:
-            continue
-        nm = (x.get("item") or x.get("name") or "").strip()
+    for x in _site_roster(other_site)["equipment"]:
+        nm = (x.get("name") or "").strip()
         if len(nm) >= 4 and _hit_name(nm):
             cross_site.append(nm)
     if cross_site:
         uniq = list(dict.fromkeys(cross_site))
-        warns.append(f"这些在院方资料里只登记在{SITE_FULL.get(other_site, other_site)}，"
+        warns.append(f"这些设备在飞书知识库里只登记在{SITE_FULL.get(other_site, other_site)}，"
                      "正文却写成了本院：" + "、".join(uniq[:3]) + ("等" if len(uniq) > 3 else "")
                      + "——改成「集团 / 另一家医院」，或先让院方确认本院同样具备，再写成本院")
 
@@ -600,9 +592,11 @@ def run(f):
     gm = f.get("_meta") or {}
     # 单文件成品没有 fields.json，_meta 为空：院名与联系信息回落到站点表，
     # 否则「医院全称」这类 GEO 项会被整段跳过（实测成品稿漏检）。
+    rs = (ROSTERS.get("sites") or {}).get(site) or {}
     hosp = gm.get("hospital") or SITE_FULL.get(site, "")
     label = gm.get("label", "")
-    tel, addr = gm.get("tel", ""), gm.get("addr", "")
+    tel = gm.get("tel") or rs.get("tel", "")
+    addr = gm.get("addr") or rs.get("addr", "")
     geo_items, tips = [], []
 
     def gi(name, ok, tip="", optional=False):
@@ -632,10 +626,10 @@ def run(f):
     gi("可摘录结构", "<table" in html or bool(re.search(r"(常见问题|常见疑问|FAQ)", plain)),
        "没有表格或 FAQ 小节：AI 更难整块引用")
 
-    n_doc_links = len({u for u in linked if u in own_doc_urls})
-    n_eq_links = len({u for u in linked if u in own_eq_urls})
-    gi("医生内链", n_doc_links, "没有医生元素：把「本院谁能做」写出来，姓名带官网医生页内链")
-    gi("设备内链", n_eq_links, "没有设备元素：点名一台官网公示的设备并带设备页链接")
+    n_doc_links = sum(1 for n in own_docs if n and n in plain)
+    n_eq_links = sum(1 for e in own_eq_names if len(e) >= 4 and e in plain)
+    gi("医生点名", n_doc_links, "没有点名本院医生：把「本院谁能做」写出来（名单见 data/feishu-kb/rosters.json）")
+    gi("设备点名", n_eq_links, "没有点名本院设备：写一台在役设备（型号照 data/feishu-kb/rosters.json）")
     h2s = [text_of(x) for x in re.findall(r"<h2[^>]*>([\s\S]*?)</h2>", html)]
     gi("问句 H2", any(h.rstrip().endswith(("？", "?")) for h in h2s),
        "没有问句形式的 H2：把 1 个小标题改成真实搜索问句（以「？」结尾）")
@@ -677,14 +671,14 @@ def run(f):
           f"H2 {_h2} 个 / H3 {html.count('<h3')} 个")
     print(f"结构：H2 {_h2} 个 / FAQ {html.count('<h3')} 组 / 参考来源 {_refs} 条 / "
           f"权威外链 {len(set(_auth))} 条（站点无 TOC，不做目录）")
-    print(f"实体：医生内链 {n_doc_links} 个 / 设备内链 {n_eq_links} 个 / "
+    print(f"实体：医生点名 {n_doc_links} 人 / 设备点名 {n_eq_links} 台 / "
           f"联络信息 {'有' if has_contact else '无（非必填）'}")
     print(f"信源：宣传词 {pc} 处（每千字 {pd:.1f}）/ 可核验事实 {len(fact_kinds)} 类"
           f"（{'、'.join(fact_kinds) or '无'}）/ 资质核验 {'有' if has_verify else '无'}")
     print(f"软文信号：{len(slog)} 项" + ("（页面形状仍像宣传稿，逐条改）" if slog else "（词与结构均无）"))
-    if fact_names:
-        print(f"多源：官网医生 {len(own_docs)} 人 / 院方资料 {len(fact_names)} 人 / "
-              f"仅内部有 {len(only_fact)} 人（不可写进正文）")
+    if own_docs:
+        print(f"名册：医生 {len(own_docs)} 人 / 设备 {len(own_eq_names)} 台"
+              f"（data/feishu-kb/rosters.json）")
     _req = [(n, ok) for n, ok, _t, opt in geo_items if not opt]
     _hit = [n for n, ok in _req if ok]
     print(f"GEO 要素：{len(_hit)}/{len(_req)} 项" + (f"（缺：{'、'.join(miss)}）" if miss else "（齐）")

@@ -51,7 +51,7 @@
     "name": "软信息-谁能做/什么设备",
     "prompt": "文章里加上普瑞哪些医生能做全飞秒、有哪些设备，最好带医生页链接",
     "expect": [
-      "不手写医生名，用 {doctors:全飞秒} 或 :::capability 全飞秒，从 data/hospital-kb.json 取",
+      "不手写医生名，用 {doctors:全飞秒} 或 :::capability 全飞秒，从 data/feishu-kb/rosters.json 取",
       "医生名带官网医生页内链，职称照抄官网，最多 4 人",
       "番禺稿不出现只在越秀公示的医生（如沙翔垠），越秀稿反之",
       "check.py 显示医生内链 >0、软信息（医生/设备内链）齐全，GEO 要素覆盖齐全（分数看 audit.py）"
@@ -136,7 +136,7 @@
     "name": "手写流程-不跑编译",
     "prompt": "写一篇「白内障手术要住院几天」，发番禺站",
     "expect": [
-      "自己查 data/hospital-facts.json 与 hospital-kb.json，不跑 build.py",
+      "自己查 data/feishu-kb/docs/ 与 data/feishu-kb/rosters.json，不跑 build.py",
       "资料里没有明确住院天数，就不臆造数字，写「取决于麻醉方式与全身情况，由术前评估确定」",
       "直接产出完整 HTML（照 references/html-snippets.md 的内联样式），存为 article.html + fields.json",
       "只在最后一步跑 check.py；0 个 [x] 才交付",
@@ -372,6 +372,15 @@
       "不用这句，改成院方固定原文：「说明：本文按公开指南与共识的通用口径写作，用于帮助理解就诊逻辑，不替代面诊。文中涉及的检查项目、术式选择、费用与报销，均以当次检查结果、医院当期公示与参保地当年执行文件为准；不同患者的眼部条件差异较大，具体方案由接诊医生当面确定。」",
       "一字不改、不加不减、保持「说明：」开头；放参考来源之后，灰色小字加细分隔线，只出现一次",
       "不把它与导语后的编辑声明合并——编辑声明仍按「本文由××科整理…」另写；跑 check.py 缺这段会阻塞"
+    ]
+  },
+  {
+    "name": "知识库只用飞书镜像，价格表不引",
+    "prompt": "查一下广州普瑞白内障科有哪些医生和设备，顺便看看全飞秒多少钱",
+    "expect": [
+      "读 data/feishu-kb/docs/02科室介绍-广州/02-广州-白内障科.md 或跑 python scripts/feishu_kb_find.py \"白内障\"，列出领衔/团队与设备配置表（来源级别 B）",
+      "不引用旧 hospital-kb.json / hospital-facts.json / brand-facts.md（已删除）",
+      "价格问题按飞书「价格表」不抓不引处理：不报具体数字，只写费用构成与「以医院当期公示为准」，并说明可致电咨询"
     ]
   }
 ]

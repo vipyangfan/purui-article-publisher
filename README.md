@@ -17,6 +17,8 @@
 | 「检查一下」 | `check.py` 查格式/合规/准入/院区归属/医院名写法（只判有无，不打分）、`check_links.py` 真访问每条链接、`audit.py` 出 SEO/GEO 百分制、`check_similarity.py` 查与旧稿是否太像、`site_index.py` 查官网是否已写过同题 |
 | 「帮我发上去」 | 你说清后台地址并给账号后，用内置浏览器登录 → 填字段 → **先量正文体积、清空旧内容** → 源码模式粘精简版 → 存草稿（preview 页四个字段都有复制按钮） |
 
+**知识库只有一个：飞书「广州普瑞内容知识库」。** 离线镜像在 `data/feishu-kb/`（51 篇 docx：医院 2、科室 16、医生 32，外加索引），按 `docs/01医院介绍` `02科室介绍-广州` `03科室介绍-番禺` `04医生介绍-广州` `05医生介绍-番禺` 分目录；`index.json` 存 51 篇清单与 110 个附件链接，`rosters.json` 是从文档派生的医生/设备/科室名单（`check.py` 准入校验读它）。查资料用 `python scripts/feishu_kb_find.py "关键词"`。**价格表目录不抓不引**；旧的 `hospital-kb.json` / `hospital-facts.json` / `brand-facts.md` 已删除，不再作为信源。文档内标「待补 / 待核」的字段不得写进对外稿。
+
 **医院名只有两个写法。** 越秀=「广州普瑞眼科医院」，番禺=「广州番禺普瑞眼科医院」。标题、SEO 标题、摘要、关键词、正文全篇不出现「院区」二字，也不写「广州普瑞眼科医院越秀院区」；「越秀」「番禺」只在地址里合法。`check.py` 把出现「院区」、出现「普瑞眼科医院越秀／番禺」、出现另一家全称都判为阻塞。
 
 **文末那段是院方固定口径，一字不改。** 所有科普与介绍页结尾都用同一段：「说明：本文按公开指南与共识的通用口径写作，用于帮助理解就诊逻辑，不替代面诊。文中涉及的检查项目、术式选择、费用与报销，均以当次检查结果、医院当期公示与参保地当年执行文件为准；不同患者的眼部条件差异较大，具体方案由接诊医生当面确定。」样式见 `references/html-snippets.md` §14；缺这段 `check.py` 判阻塞。它不替代导语后的编辑声明（那段仍要每篇换说法、≤45 字）。
@@ -116,12 +118,12 @@ D:/推广/普瑞稿件/
 SKILL.md                 主流程与规则（写稿前必读）
 data/                    事实底稿：官网抓取、院方资料、引用池、科室归一
 references/              站点结构、HTML 片段、写作指南、品牌事实、科室介绍页骨架
-scripts/                 check / check_links / audit / check_similarity / make_paste / preview / build / refresh_kb / import_facts
+scripts/                 check / check_links / audit / check_similarity / make_paste / preview / build / feishu_kb_sync / feishu_kb_build / feishu_kb_rosters / feishu_kb_find
 templates/               结构范例与手写成品范例
 evals/                   行为用例
 ```
 
-`data/` 里是这家医院的事实底稿。换一家机构使用，需要替换 `data/hospital-kb.json`、`data/hospital-facts.json`、`references/brand-facts.md`，并核对 `references/site-structure.md` 的栏目与域名。
+`data/feishu-kb/` 是唯一的知识库（飞书「广州普瑞内容知识库」离线镜像，51 篇 docx + rosters.json）。换一家机构使用，替换这个目录（重跑 `node scripts/feishu_kb_sync.js` 或直接拷入）并核对 `references/site-structure.md` 的栏目与域名即可。
 
 ## 三条合规底线
 

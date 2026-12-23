@@ -165,7 +165,7 @@ body, html { font-size: 0.8333333333vw; }                                  /* >1
 
 ## 7. 边界段（术前排除项）
 
-替代「只讲好」的那一段，AI 自己从 `data/hospital-facts.json` 的 `diseases[].contraindication` 取，写 3—5 条。
+替代「只讲好」的那一段，AI 自己从 `data/feishu-kb/docs/` 科室文档的「禁忌 / 不适宜人群」与指南共识取，写 3—5 条。
 
 ```html
 <div style="margin:0 0 22px;padding:14px 16px;background:#F4F9FF;border:1px solid #D6E8F8;border-left:4px solid #0081CC;border-radius:8px;font-size:1rem;line-height:1.7;color:#27485F;">
@@ -242,7 +242,7 @@ body, html { font-size: 0.8333333333vw; }                                  /* >1
 </div>
 ```
 
-资料从 `data/hospital-facts.json` 的 `doctors[]` 取（`former` / `society` / `volume` / `cert`），**学会任职最多写 2 条**，写多了像人物宣传页。
+资料从 `data/feishu-kb/docs/04医生介绍-广州/`、`05医生介绍-番禺/` 对应医生文档取（原单位 / 履历时间线 / 学会任职 / 手术量公开口径 / 可用句），**学会任职最多写 2 条**，写多了像人物宣传页。
 
 ## 13. 参考来源（学术格式）
 

@@ -250,7 +250,7 @@ SITE_BASE = [SITES["pr"]["base"]]
 SITE_KEY = ["pr"]
 
 # ---------------------------------------------------------------- 知识库
-# data/hospital-kb.json 由 scripts/refresh_kb.py 抓官网生成；data/topics.json 手工维护
+# 名单来自 data/feishu-kb/rosters.json（飞书知识库派生）；data/topics.json 手工维护
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(_HERE)
 
@@ -263,10 +263,22 @@ def _load_json(path, default):
         return default
 
 
-KB = _load_json(os.path.join(_ROOT, "data", "hospital-kb.json"), {"pr": {}, "purui": {}})
+# 知识库唯一来源：飞书「广州普瑞内容知识库」派生名单（data/feishu-kb/rosters.json）。
+# 旧的 hospital-kb.json / hospital-facts.json 已退役；飞书文档不带官网医生页 URL，
+# url 字段留空，走 build.py 的医生卡需在成稿后手工补内链。
+_ROSTERS = _load_json(os.path.join(_ROOT, "data", "feishu-kb", "rosters.json"), {})
+KB = {"pr": {}, "purui": {}}
+for _s in ("pr", "purui"):
+    KB[_s] = {
+        "doctors": [{"name": d.get("name"), "title": d.get("title") or "", "dept": d.get("dept") or "",
+                     "url": "", "tags": []}
+                    for d in (_ROSTERS.get("doctors") or []) if d.get("site") == _s],
+        "equipment": [{"name": e.get("name"), "url": "", "tags": []}
+                      for e in (_ROSTERS.get("equipment") or []) if e.get("site") == _s],
+    }
 TOPICS = _load_json(os.path.join(_ROOT, "data", "topics.json"), {}).get("topics", {})
-# 院方内部整理的事实底稿（scripts/import_facts.py 生成）：只补官网没写的细节，不改变医生准入
-FACTS = _load_json(os.path.join(_ROOT, "data", "hospital-facts.json"), {})
+# 飞书文档没有旧 facts 的结构化字段（教育背景/执业段/疾病库），保留空字典让占位符优雅跳过
+FACTS = {}
 DEPT_MAP = _load_json(os.path.join(_ROOT, "data", "dept-map.json"), {})
 
 

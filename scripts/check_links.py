@@ -149,10 +149,12 @@ def collect(args):
                 for u in urls_from_json(f):
                     add(u, "data/citations.json")
     if args.kb:
-        for f in [os.path.join(ROOT, "data", "hospital-kb.json")]:
+        # 旧 data/hospital-kb.json 已随飞书知识库替换退役；飞书文档不带官网页 URL，
+        # 这里改读新名单，取不到 URL 就是空集（保留参数只为不破坏老命令）。
+        for f in [os.path.join(ROOT, "data", "feishu-kb", "rosters.json")]:
             if os.path.exists(f):
                 for u in urls_from_json(f):
-                    add(u, "data/hospital-kb.json")
+                    add(u, "data/feishu-kb/rosters.json")
     return urls
 
 
@@ -161,7 +163,7 @@ def main():
     ap.add_argument("files", nargs="*")
     ap.add_argument("--all", action="store_true", help="成品 + 模板 + 引用池")
     ap.add_argument("--citations", action="store_true", help="只查 data/citations.json")
-    ap.add_argument("--kb", action="store_true", help="加查官网知识库里的医生页/设备页")
+    ap.add_argument("--kb", action="store_true", help="(兼容保留) 读 data/feishu-kb/rosters.json 里的 URL")
     ap.add_argument("--lenient", action="store_true", help="403/429 视为可达（站点反爬）")
     ap.add_argument("--timeout", type=int, default=20)
     args = ap.parse_args()
